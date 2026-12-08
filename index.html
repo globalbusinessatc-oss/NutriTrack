@@ -395,23 +395,113 @@
                 </div>
             </section>
 
+            <!-- ================= VISTA 5: PLANIFICACIÓN SEMANAL ================= -->
+            <section id="view-plan" class="hidden space-y-4 fade-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold">Planificación Semanal</h2>
+                        <p class="text-xs text-slate-400">Menú adaptado a tus alimentos habituales</p>
+                    </div>
+                    <button onclick="generateShoppingListFromPlan()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> Pasar a Compras
+                    </button>
+                </div>
+
+                <!-- Selector de Enfoque Dietético -->
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i> Enfoque:
+                    </span>
+                    <select id="plan-diet-type" onchange="changeDietType()" class="bg-slate-100 dark:bg-slate-800 text-xs font-bold rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="balanced">Equilibrada / Sin Lactosa</option>
+                        <option value="high_protein">Alta en Proteínas</option>
+                        <option value="mediterranean">Mediterránea Clásica</option>
+                        <option value="low_carb">Baja en Carbohidratos</option>
+                    </select>
+                </div>
+
+                <!-- Selector de Día de la Semana (Lunes a Domingo) -->
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="plan-days-tabs"></div>
+
+                <!-- Resumen Nutricional del Día Planificado -->
+                <div id="plan-day-summary" class="bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 rounded-2xl p-3 flex justify-between items-center text-xs">
+                    <span class="font-bold text-brand-800 dark:text-brand-300">Total del día planificado:</span>
+                    <span id="plan-day-macros" class="font-extrabold text-brand-700 dark:text-brand-400">0 kcal • 0g P</span>
+                </div>
+
+                <!-- Comidas del Día Seleccionado -->
+                <div id="plan-meals-container" class="space-y-3"></div>
+            </section>
+
+            <!-- ================= VISTA 6: LISTA DE COMPRAS Y PRESUPUESTO ================= -->
+            <section id="view-shopping" class="hidden space-y-4 fade-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold">Lista de Compras</h2>
+                        <p class="text-xs text-slate-400">Control de cantidades y presupuesto (€)</p>
+                    </div>
+                    <button onclick="loadDefaultHabitualShopping()" class="text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-3 py-2 rounded-xl flex items-center gap-1">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Base Habitual
+                    </button>
+                </div>
+
+                <!-- Tarjeta de Presupuesto Semanal en Euros -->
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase text-slate-400">Gasto Estimado / Carrito</span>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span id="shop-total-cost" class="text-2xl font-extrabold text-slate-900 dark:text-white">0,00 €</span>
+                                <span class="text-xs text-slate-400">de <span id="shop-budget-display">85,00</span> €</span>
+                            </div>
+                        </div>
+                        <button onclick="editWeeklyBudget()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Presupuesto
+                        </button>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="shop-budget-bar" class="h-full bg-brand-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                        <span id="shop-items-count">0 productos</span>
+                        <span id="shop-checked-cost">En carrito: 0,00 €</span>
+                    </div>
+                </div>
+
+                <!-- Añadir producto manual rápido -->
+                <form onsubmit="addShoppingItemManual(event)" class="flex gap-2">
+                    <input type="text" id="shop-new-name" placeholder="Añadir producto (ej. Kiwi 6 uds)..." required class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="number" step="0.1" id="shop-new-price" placeholder="€" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2 py-2.5 text-xs font-bold text-center outline-none focus:ring-2 focus:ring-brand-500">
+                    <button type="submit" class="bg-brand-600 text-white px-3.5 rounded-xl font-bold text-xs flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Listado de Productos Agrupados -->
+                <div id="shopping-list-container" class="space-y-3"></div>
+            </section>
+
         </main>
 
-        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex justify-around items-center z-40">
-            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-brand-600 dark:text-brand-400 transition-colors">
+        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA (5 Pestañas del Prompt Maestro) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-1 py-2 flex justify-around items-center z-40">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-brand-600 dark:text-brand-400 transition-colors">
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 <span class="text-[10px] font-bold">Inicio</span>
             </button>
-            <button onclick="switchTab('diary')" id="nav-diary" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+            <button onclick="switchTab('diary')" id="nav-diary" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
                 <i data-lucide="utensils" class="w-5 h-5"></i>
                 <span class="text-[10px] font-semibold">Diario</span>
             </button>
-            <button onclick="switchTab('progress')" id="nav-progress" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
-                <span class="text-[10px] font-semibold">Progreso</span>
+            <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Plan</span>
             </button>
-            <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+            <button onclick="switchTab('shopping')" id="nav-shopping" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Compras</span>
+            </button>
+            <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
                 <i data-lucide="user-cog" class="w-5 h-5"></i>
                 <span class="text-[10px] font-semibold">Perfil</span>
             </button>
@@ -561,10 +651,87 @@
             { id: 'f27', name: 'Proteína Whey / Aislada sin lactosa', cat: 'Suplementos', kcal: 385, prot: 78.0, carb: 6.5, fat: 5.2, fiber: 0, unitName: 'cazo / scoop (30g)', unitGrams: 30, defaultUnit: 'unit' }
         ];
 
+        // PLANTILLA BASE DE MENÚ SEMANAL CON TUS ALIMENTOS HABITUALES
+        const WEEKLY_PLAN_TEMPLATE = {
+            Lunes: [
+                { meal: 'Desayuno', title: 'Porridge de avena, chía y kiwi', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f43', grams: 75 }] },
+                { meal: 'Almuerzo', title: 'Pollo a la plancha con arroz y pimientos', items: [{ foodId: 'f1', grams: 180 }, { foodId: 'f4', grams: 80 }, { foodId: 'f42', grams: 100 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Yogur proteico sin lactosa con nueces', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f25', grams: 20 }] },
+                { meal: 'Cena', title: 'Tortilla francesa con espinacas y pan tolerado', items: [{ foodId: 'f2', grams: 180 }, { foodId: 'f20', grams: 80 }, { foodId: 'f37', grams: 35 }, { foodId: 'f8', grams: 10 }] }
+            ],
+            Martes: [
+                { meal: 'Desayuno', title: 'Tostadas con huevos revueltos y naranja', items: [{ foodId: 'f37', grams: 70 }, { foodId: 'f2', grams: 120 }, { foodId: 'f17', grams: 180 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Almuerzo', title: 'Salmón al horno con boniato asado', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f38', grams: 200 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Plátano de Canarias y batido proteico', items: [{ foodId: 'f15', grams: 110 }, { foodId: 'f27', grams: 30 }] },
+                { meal: 'Cena', title: 'Pescado blanco con berenjena asada', items: [{ foodId: 'f10', grams: 180 }, { foodId: 'f41', grams: 150 }, { foodId: 'f22', grams: 120 }, { foodId: 'f8', grams: 10 }] }
+            ],
+            Miércoles: [
+                { meal: 'Desayuno', title: 'Yogur proteico con avena, fresas y chía', items: [{ foodId: 'f32', grams: 250 }, { foodId: 'f6', grams: 40 }, { foodId: 'f46', grams: 100 }, { foodId: 'f29', grams: 10 }] },
+                { meal: 'Almuerzo', title: 'Ternera magra con pasta de arroz y zanahoria', items: [{ foodId: 'f30', grams: 160 }, { foodId: 'f36', grams: 80 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Mandarinas y nueces', items: [{ foodId: 'f44', grams: 150 }, { foodId: 'f25', grams: 25 }] },
+                { meal: 'Cena', title: 'Ensalada templada de cottage, remolacha y huevo', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f40', grams: 100 }, { foodId: 'f2', grams: 120 }, { foodId: 'f8', grams: 10 }] }
+            ],
+            Jueves: [
+                { meal: 'Desayuno', title: 'Leche sin lactosa con avena y plátano', items: [{ foodId: 'f33', grams: 250 }, { foodId: 'f6', grams: 50 }, { foodId: 'f15', grams: 110 }] },
+                { meal: 'Almuerzo', title: 'Pavo salteado con patata cocida y espinacas', items: [{ foodId: 'f1', grams: 180 }, { foodId: 'f22', grams: 200 }, { foodId: 'f20', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Papaya fresca con yogur proteico', items: [{ foodId: 'f45', grams: 150 }, { foodId: 'f32', grams: 125 }] },
+                { meal: 'Cena', title: 'Sardinas o caballa con pimientos asados', items: [{ foodId: 'f31', grams: 150 }, { foodId: 'f42', grams: 150 }, { foodId: 'f37', grams: 35 }] }
+            ],
+            Viernes: [
+                { meal: 'Desayuno', title: 'Tostadas con mozzarella y kiwi', items: [{ foodId: 'f37', grams: 70 }, { foodId: 'f35', grams: 60 }, { foodId: 'f43', grams: 150 }] },
+                { meal: 'Almuerzo', title: 'Arroz con pollo y verduras variadas', items: [{ foodId: 'f4', grams: 80 }, { foodId: 'f1', grams: 170 }, { foodId: 'f39', grams: 60 }, { foodId: 'f42', grams: 60 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Yogur alto en proteína y nueces', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f25', grams: 20 }] },
+                { meal: 'Cena', title: 'Merluza a la plancha con boniato', items: [{ foodId: 'f10', grams: 180 }, { foodId: 'f38', grams: 180 }, { foodId: 'f8', grams: 10 }] }
+            ],
+            Sábado: [
+                { meal: 'Desayuno', title: 'Tortitas de avena, huevo y plátano', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f2', grams: 120 }, { foodId: 'f15', grams: 110 }] },
+                { meal: 'Almuerzo', title: 'Solomillo de vacuno con patatas y ensalada', items: [{ foodId: 'f30', grams: 180 }, { foodId: 'f22', grams: 200 }, { foodId: 'f40', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Fresas con yogur proteico sin lactosa', items: [{ foodId: 'f46', grams: 150 }, { foodId: 'f32', grams: 125 }] },
+                { meal: 'Cena', title: 'Revuelto de huevos con berenjena y mozzarella', items: [{ foodId: 'f2', grams: 120 }, { foodId: 'f41', grams: 150 }, { foodId: 'f35', grams: 40 }, { foodId: 'f8', grams: 10 }] }
+            ],
+            Domingo: [
+                { meal: 'Desayuno', title: 'Porridge de avena, chía y naranja', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f17', grams: 180 }] },
+                { meal: 'Almuerzo', title: 'Salmón a la plancha con arroz y espinacas', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f4', grams: 75 }, { foodId: 'f20', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Snacks', title: 'Batido de proteína con mandarinas', items: [{ foodId: 'f27', grams: 30 }, { foodId: 'f44', grams: 150 }] },
+                { meal: 'Cena', title: 'Queso cottage con aguacate, huevo y pan tolerado', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f18', grams: 75 }, { foodId: 'f2', grams: 60 }, { foodId: 'f37', grams: 35 }] }
+            ]
+        };
+
+        // LISTA DE COMPRA BASE HABITUAL DEL USUARIO (Con precios medios orientativos editable por usuario)
+        const DEFAULT_SHOPPING_ITEMS = [
+            { id: 's1', cat: 'Aceites y Semillas', name: 'Aceite de oliva virgen extra (250 ml)', qty: '1 bot.', price: 3.50, checked: false },
+            { id: 's2', cat: 'Aceites y Semillas', name: 'Nueces peladas (150 g)', qty: '1 paq.', price: 2.40, checked: false },
+            { id: 's3', cat: 'Aceites y Semillas', name: 'Semillas de chía (100 g)', qty: '1 paq.', price: 1.80, checked: false },
+            { id: 's4', cat: 'Carnes, Pescados y Huevos', name: 'Huevos talla L (6 unidades)', qty: '1 doc/6u', price: 2.20, checked: false },
+            { id: 's5', cat: 'Carnes, Pescados y Huevos', name: 'Pechuga de pollo o pavo (600 g)', qty: '600 g', price: 4.80, checked: false },
+            { id: 's6', cat: 'Carnes, Pescados y Huevos', name: 'Salmón, sardinas o caballa (350 g)', qty: '350 g', price: 5.50, checked: false },
+            { id: 's7', cat: 'Carnes, Pescados y Huevos', name: 'Pescado blanco (300 g)', qty: '300 g', price: 3.90, checked: false },
+            { id: 's8', cat: 'Carnes, Pescados y Huevos', name: 'Carne de vacuno magra (250 g)', qty: '250 g', price: 4.20, checked: false },
+            { id: 's9', cat: 'Lácteos Sin Lactosa', name: 'Yogur alto en proteína sin lactosa (6 uds)', qty: '6 uds', price: 4.50, checked: false },
+            { id: 's10', cat: 'Lácteos Sin Lactosa', name: 'Leche entera sin lactosa (1 L)', qty: '1 L', price: 1.25, checked: false },
+            { id: 's11', cat: 'Lácteos Sin Lactosa', name: 'Queso cottage o mozzarella (250 g)', qty: '250 g', price: 2.30, checked: false },
+            { id: 's12', cat: 'Cereales y Pan', name: 'Arroz (500 g)', qty: '500 g', price: 1.10, checked: false },
+            { id: 's13', cat: 'Cereales y Pan', name: 'Copos de avena (400 g)', qty: '400 g', price: 1.20, checked: false },
+            { id: 's14', cat: 'Cereales y Pan', name: 'Pasta de arroz o maíz (250 g)', qty: '250 g', price: 1.90, checked: false },
+            { id: 's15', cat: 'Cereales y Pan', name: 'Pan adecuado a tolerancia (1 paq.)', qty: '1 paq.', price: 2.60, checked: false },
+            { id: 's16', cat: 'Verduras y Tubérculos', name: 'Patatas y boniatos (1,2 kg)', qty: '1,2 kg', price: 2.40, checked: false },
+            { id: 's17', cat: 'Verduras y Tubérculos', name: 'Zanahorias (500 g)', qty: '500 g', price: 0.90, checked: false },
+            { id: 's18', cat: 'Verduras y Tubérculos', name: 'Espinacas frescas (250 g)', qty: '250 g', price: 1.30, checked: false },
+            { id: 's19', cat: 'Verduras y Tubérculos', name: 'Remolacha o berenjena (350 g)', qty: '350 g', price: 1.40, checked: false },
+            { id: 's20', cat: 'Verduras y Tubérculos', name: 'Pimientos (2 unidades)', qty: '2 uds', price: 1.20, checked: false },
+            { id: 's21', cat: 'Frutas', name: 'Kiwis (6 unidades)', qty: '6 uds', price: 2.80, checked: false },
+            { id: 's22', cat: 'Frutas', name: 'Plátanos (5 unidades)', qty: '5 uds', price: 1.60, checked: false },
+            { id: 's23', cat: 'Frutas', name: 'Naranjas o mandarinas (5 unidades)', qty: '5 uds', price: 1.80, checked: false },
+            { id: 's24', cat: 'Frutas', name: 'Papaya o fresas (400 g)', qty: '400 g', price: 2.90, checked: false }
+        ];
+
         // 2. ESTADO GLOBAL DE LA APLICACIÓN (Persistente en localStorage)
         let appState = {
             currentDate: new Date().toISOString().split('T')[0],
             theme: 'light',
+            selectedPlanDay: 'Lunes',
+            dietType: 'balanced',
+            weeklyBudget: 75.00,
             profile: {
                 name: 'Usuario NutriTrack',
                 sex: 'male',
@@ -589,7 +756,9 @@
             // Registro diario indexado por fecha: { "2026-12-06": { meals: [], water: 0 } }
             dailyLogs: {},
             // Historial de peso: [ { date: "2026-12-06", weight: 76.0 } ]
-            weightHistory: []
+            weightHistory: [],
+            // Lista de compras activa
+            shoppingList: [...DEFAULT_SHOPPING_ITEMS]
         };
 
         let selectedModalMeal = 'Desayuno';
@@ -618,6 +787,9 @@
                     // Fusionar nuevos alimentos del catálogo manteniendo los personalizados del usuario
                     const customFoods = appState.foods.filter(f => f.id.startsWith('custom_'));
                     appState.foods = [...customFoods, ...DEFAULT_FOODS];
+                    if (!appState.shoppingList || appState.shoppingList.length === 0) {
+                        appState.shoppingList = [...DEFAULT_SHOPPING_ITEMS];
+                    }
                 } catch (e) {
                     console.error("Error cargando datos locales", e);
                 }
@@ -801,6 +973,8 @@
         function renderAll() {
             renderDashboard();
             renderDiary();
+            renderPlan();
+            renderShopping();
             renderProgress();
             lucide.createIcons();
         }
@@ -1183,119 +1357,313 @@
         }
 
         function switchTab(tabName) {
-            ['dashboard', 'diary', 'progress', 'profile'].forEach(t => {
-                document.getElementById(`view-${t}`).classList.add('hidden');
+            ['dashboard', 'diary', 'plan', 'shopping', 'progress', 'profile'].forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                if (viewEl) viewEl.classList.add('hidden');
                 const btn = document.getElementById(`nav-${t}`);
-                btn.classList.remove('text-brand-600', 'dark:text-brand-400');
-                btn.classList.add('text-slate-400');
+                if (btn) {
+                    btn.classList.remove('text-brand-600', 'dark:text-brand-400');
+                    btn.classList.add('text-slate-400');
+                }
             });
 
             document.getElementById(`view-${tabName}`).classList.remove('hidden');
             const activeBtn = document.getElementById(`nav-${tabName}`);
-            activeBtn.classList.remove('text-slate-400');
-            activeBtn.classList.add('text-brand-600', 'dark:text-brand-400');
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-brand-600', 'dark:text-brand-400');
+            }
             
             renderAll();
         }
 
-        function setupDatePicker() {
-            const picker = document.getElementById('date-picker');
-            picker.value = appState.currentDate;
-            updateHeaderDateText(appState.currentDate);
-
-            picker.addEventListener('change', (e) => {
-                if (e.target.value) {
-                    appState.currentDate = e.target.value;
-                    updateHeaderDateText(appState.currentDate);
-                    renderAll();
-                }
-            });
+        // ================= LÓGICA DE PLANIFICACIÓN SEMANAL (FASE 2) =================
+        function getDietMultiplier() {
+            const type = appState.dietType || 'balanced';
+            if (type === 'high_protein') return { prot: 1.25, carb: 0.85, fat: 0.95 };
+            if (type === 'low_carb') return { prot: 1.15, carb: 0.55, fat: 1.2 };
+            return { prot: 1.0, carb: 1.0, fat: 1.0 };
         }
 
-        function updateHeaderDateText(dateStr) {
-            const today = new Date().toISOString().split('T')[0];
-            const label = document.getElementById('header-date');
-            if (dateStr === today) {
-                label.textContent = 'Hoy';
-            } else {
-                const dateObj = new Date(dateStr + 'T12:00:00');
-                label.textContent = dateObj.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-            }
-        }
-
-        // 11. UTILIDADES (Tema, Toasts, Exportación, PWA Manifest dinámico)
-        function toggleTheme() {
-            const newTheme = appState.theme === 'light' ? 'dark' : 'light';
-            applyTheme(newTheme);
-            appState.theme = newTheme;
+        function changeDietType() {
+            appState.dietType = document.getElementById('plan-diet-type').value;
             saveState();
+            renderPlan();
+            showToast('Enfoque de dieta actualizado');
         }
 
-        function applyTheme(theme) {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (theme === 'dark') {
-                html.classList.add('dark');
-                icon.setAttribute('data-lucide', 'sun');
-            } else {
-                html.classList.remove('dark');
-                icon.setAttribute('data-lucide', 'moon');
-            }
+        function selectPlanDay(day) {
+            appState.selectedPlanDay = day;
+            renderPlan();
             lucide.createIcons();
         }
 
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = "bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold px-4 py-2.5 rounded-2xl shadow-lg text-center fade-in";
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.remove();
-            }, 2500);
+        function renderPlan() {
+            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+            const tabsEl = document.getElementById('plan-days-tabs');
+            if (!tabsEl) return;
+
+            document.getElementById('plan-diet-type').value = appState.dietType || 'balanced';
+
+            tabsEl.innerHTML = days.map(day => {
+                const isSelected = day === appState.selectedPlanDay;
+                return `
+                    <button onclick="selectPlanDay('${day}')" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${isSelected ? 'bg-brand-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-500 border border-slate-100 dark:border-slate-800'}">
+                        ${day.slice(0, 3)}
+                    </button>
+                `;
+            }).join('');
+
+            const dayMeals = WEEKLY_PLAN_TEMPLATE[appState.selectedPlanDay] || [];
+            const mult = getDietMultiplier();
+            let dayTotalKcal = 0;
+            let dayTotalProt = 0;
+
+            const container = document.getElementById('plan-meals-container');
+            container.innerHTML = dayMeals.map((m, idx) => {
+                let mealKcal = 0;
+                let mealProt = 0;
+                const resolvedItems = m.items.map(it => {
+                    const food = appState.foods.find(f => f.id === it.foodId);
+                    if (!food) return null;
+                    // Ajustar gramos ligeramente según el tipo de dieta seleccionado
+                    let adjGrams = it.grams;
+                    if (food.cat === 'Carnes' || food.cat === 'Pescados' || food.cat === 'Huevos' || food.cat === 'Suplementos') {
+                        adjGrams = Math.round(it.grams * mult.prot);
+                    } else if (food.cat === 'Cereales' || food.cat === 'Tubérculos') {
+                        adjGrams = Math.round(it.grams * mult.carb);
+                    }
+                    const ratio = adjGrams / 100;
+                    mealKcal += Math.round(food.kcal * ratio);
+                    mealProt += +(food.prot * ratio).toFixed(1);
+                    return { food, grams: adjGrams };
+                }).filter(Boolean);
+
+                dayTotalKcal += mealKcal;
+                dayTotalProt += mealProt;
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${m.meal}</span>
+                                <h3 class="text-sm font-extrabold leading-snug">${m.title}</h3>
+                            </div>
+                            <span class="text-xs font-extrabold bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg shrink-0">${mealKcal} kcal</span>
+                        </div>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1">
+                            ${resolvedItems.map(ri => `
+                                <li class="flex justify-between">
+                                    <span>• ${ri.food.name}</span>
+                                    <span class="font-semibold text-slate-700 dark:text-slate-300">${ri.grams}g</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">Proteína: ${Math.round(mealProt)}g</span>
+                            <button onclick="logPlannedMealToDiary(${idx})" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Enviar al Diario de Hoy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('plan-day-macros').textContent = `${dayTotalKcal} kcal • ${Math.round(dayTotalProt)}g Proteína`;
         }
 
-        function exportData() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", `nutritrack_backup_${appState.currentDate}.json`);
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
-            showToast('Copia de seguridad descargada');
+        function logPlannedMealToDiary(mealIndex) {
+            const dayMeals = WEEKLY_PLAN_TEMPLATE[appState.selectedPlanDay] || [];
+            const planned = dayMeals[mealIndex];
+            if (!planned) return;
+
+            const mult = getDietMultiplier();
+            const log = getDayLog(appState.currentDate);
+
+            planned.items.forEach(it => {
+                const food = appState.foods.find(f => f.id === it.foodId);
+                if (!food) return;
+                let adjGrams = it.grams;
+                if (['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.prot);
+                if (['Cereales', 'Tubérculos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.carb);
+
+                const ratio = adjGrams / 100;
+                log.meals.push({
+                    id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    meal: planned.meal,
+                    foodId: food.id,
+                    name: food.name,
+                    grams: adjGrams,
+                    displayMeasure: `${adjGrams}g`,
+                    kcal: Math.round(food.kcal * ratio),
+                    prot: +(food.prot * ratio).toFixed(1),
+                    carb: +(food.carb * ratio).toFixed(1),
+                    fat: +(food.fat * ratio).toFixed(1),
+                    fiber: +(food.fiber * ratio).toFixed(1)
+                });
+            });
+
+            saveState();
+            renderAll();
+            showToast(`"${planned.title}" añadido a tu Diario de hoy`);
         }
 
-        function resetApp() {
-            localStorage.removeItem('nutritrack_mvp_v1');
-            location.reload();
+        // ================= LÓGICA DE LISTA DE COMPRAS Y PRESUPUESTO (FASE 2) =================
+        function generateShoppingListFromPlan() {
+            const totalsMap = {};
+            const mult = getDietMultiplier();
+
+            Object.values(WEEKLY_PLAN_TEMPLATE).forEach(dayMeals => {
+                dayMeals.forEach(m => {
+                    m.items.forEach(it => {
+                        const food = appState.foods.find(f => f.id === it.foodId);
+                        if (!food) return;
+                        let adjGrams = it.grams;
+                        if (['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.prot);
+                        if (['Cereales', 'Tubérculos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.carb);
+
+                        if (!totalsMap[food.id]) {
+                            totalsMap[food.id] = { food, totalGrams: 0 };
+                        }
+                        totalsMap[food.id].totalGrams += adjGrams;
+                    });
+                });
+            });
+
+            appState.shoppingList = Object.values(totalsMap).map((entry, i) => {
+                const g = entry.totalGrams;
+                const qtyLabel = g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${g} g`;
+                // Estimación base conservadora editable por el usuario
+                const estPrice = +(Math.max(1.20, (g / 1000) * 6.5)).toFixed(2);
+                return {
+                    id: 'plan_shop_' + i,
+                    cat: entry.food.cat,
+                    name: `${entry.food.name} (${qtyLabel})`,
+                    qty: qtyLabel,
+                    price: estPrice,
+                    checked: false
+                };
+            });
+
+            saveState();
+            switchTab('shopping');
+            showToast('Lista generada desde el menú semanal');
         }
 
-        // Generación dinámica del Web App Manifest para instalación PWA
-        function registerPWA() {
-            const manifest = {
-                name: "NutriTrack AI",
-                short_name: "NutriTrack",
-                start_url: ".",
-                display: "standalone",
-                background_color: "#0f172a",
-                theme_color: "#10b981",
-                description: "Asistente personal de nutrición y seguimiento diario",
-                icons: [{
-                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M50 22c-15 0-26 11-26 26 0 18 26 32 26 32s26-14 26-32c0-15-11-26-26-26zm0 36c-5.5 0-10-4.5-10-10s4.5-10 10-10 10 4.5 10 10-4.5 10-10 10z' fill='white'/></svg>",
-                    sizes: "192x192",
-                    type: "image/svg+xml"
-                }]
-            };
-            const stringManifest = JSON.stringify(manifest);
-            const blob = new Blob([stringManifest], {type: 'application/json'});
-            const manifestURL = URL.createObjectURL(blob);
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = manifestURL;
-            document.head.appendChild(link);
+        function loadDefaultHabitualShopping() {
+            appState.shoppingList = DEFAULT_SHOPPING_ITEMS.map(item => ({ ...item, checked: false }));
+            saveState();
+            renderShopping();
+            showToast('Lista base habitual restaurada');
         }
-    </script>
-</body>
-</html>
+
+        function renderShopping() {
+            const container = document.getElementById('shopping-list-container');
+            if (!container) return;
+
+            const list = appState.shoppingList || [];
+            const totalCost = list.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+            const checkedCost = list.filter(i => i.checked).reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+            const budget = appState.weeklyBudget || 75.00;
+
+            document.getElementById('shop-total-cost').textContent = `${totalCost.toFixed(2).replace('.', ',')} €`;
+            document.getElementById('shop-budget-display').textContent = budget.toFixed(2).replace('.', ',');
+            document.getElementById('shop-items-count').textContent = `${list.filter(i => i.checked).length}/${list.length} completados`;
+            document.getElementById('shop-checked-cost').textContent = `En carrito: ${checkedCost.toFixed(2).replace('.', ',')} €`;
+
+            const pct = Math.min(100, Math.round((totalCost / budget) * 100));
+            const bar = document.getElementById('shop-budget-bar');
+            bar.style.width = `${pct}%`;
+            bar.className = totalCost > budget ? "h-full bg-rose-500 rounded-full transition-all duration-300" : "h-full bg-brand-500 rounded-full transition-all duration-300";
+
+            // Agrupar por categoría
+            const grouped = list.reduce((acc, item) => {
+                if (!acc[item.cat]) acc[item.cat] = [];
+                acc[item.cat].push(item);
+                return acc;
+            }, {});
+
+            container.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${cat}</h3>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                        ${items.map(item => `
+                            <div class="py-2.5 first:pt-1 last:pb-0 flex items-center justify-between gap-2">
+                                <button onclick="toggleShoppingItem('${item.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                                    <div class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${item.checked ? 'bg-brand-500 border-brand-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                                        ${item.checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                                    </div>
+                                    <span class="text-xs font-semibold truncate ${item.checked ? 'line-through text-slate-400' : ''}">${item.name}</span>
+                                </button>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <input type="number" step="0.10" value="${item.price.toFixed(2)}" onchange="updateShoppingPrice('${item.id}', this.value)" class="w-16 bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 text-xs font-bold text-right outline-none focus:ring-1 focus:ring-brand-500">
+                                    <span class="text-xs text-slate-400">€</span>
+                                    <button onclick="deleteShoppingItem('${item.id}')" class="p-1 text-slate-400 hover:text-rose-500">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleShoppingItem(id) {
+            const item = appState.shoppingList.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveState();
+                renderShopping();
+                lucide.createIcons();
+            }
+        }
+
+        function updateShoppingPrice(id, val) {
+            const item = appState.shoppingList.find(i => i.id === id);
+            if (item) {
+                item.price = Math.max(0, parseFloat(val) || 0);
+                saveState();
+                renderShopping();
+                lucide.createIcons();
+            }
+        }
+
+        function deleteShoppingItem(id) {
+            appState.shoppingList = appState.shoppingList.filter(i => i.id !== id);
+            saveState();
+            renderShopping();
+            lucide.createIcons();
+        }
+
+        function addShoppingItemManual(e) {
+            e.preventDefault();
+            const name = document.getElementById('shop-new-name').value.trim();
+            const price = parseFloat(document.getElementById('shop-new-price').value) || 0;
+            if (!name) return;
+
+            appState.shoppingList.unshift({
+                id: 'shop_' + Date.now(),
+                cat: 'Añadidos Manuales',
+                name,
+                qty: '1 ud',
+                price,
+                checked: false
+            });
+            saveState();
+            e.target.reset();
+            renderShopping();
+            lucide.createIcons();
+            showToast('Producto añadido a la lista');
+        }
+
+        function editWeeklyBudget() {
+            const current = appState.weeklyBudget || 75;
+            const next = current === 75 ? 90 : current === 90 ? 110 : current === 110 ? 60 : 75;
+            appState.weeklyBudget = next;
+            saveState();
+            renderShopping();
+            lucide.createIcons();
+            showToast(`Presupuesto semanal ajustado a ${next},00 €`);
+        }
 ```
