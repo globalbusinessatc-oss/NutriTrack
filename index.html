@@ -448,15 +448,30 @@
                 <div id="food-list-results" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[200px]"></div>
 
                 <!-- Panel de Cantidad (Aparece al seleccionar un alimento) -->
-                <div id="food-quantity-panel" class="hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl">
-                    <div class="flex justify-between items-center mb-2">
-                        <span id="selected-food-name" class="font-bold text-sm text-brand-600 dark:text-brand-400">Alimento</span>
-                        <span id="selected-food-preview" class="text-xs font-semibold text-slate-500">0 kcal</span>
+                <div id="food-quantity-panel" class="hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <span id="selected-food-name" class="font-bold text-sm text-brand-600 dark:text-brand-400 truncate pr-2">Alimento</span>
+                        <span id="selected-food-preview" class="text-xs font-extrabold text-slate-700 dark:text-slate-200 shrink-0">0 kcal</span>
                     </div>
+                    
                     <div class="flex items-center gap-2">
-                        <input type="number" id="food-grams-input" value="100" min="1" max="2000" oninput="updateFoodPreview()" class="w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-center outline-none focus:ring-2 focus:ring-brand-500">
-                        <span class="text-xs font-semibold text-slate-500">gramos / ml</span>
-                        <button onclick="confirmAddFood()" class="ml-auto bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors">
+                        <input type="number" id="food-qty-input" value="1" step="0.5" min="0.1" max="2000" oninput="updateFoodPreview()" class="w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-sm font-bold text-center outline-none focus:ring-2 focus:ring-brand-500">
+                        
+                        <select id="food-unit-select" onchange="onUnitChange()" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="g">Gramos / ml</option>
+                            <option value="unit">Unidad(es)</option>
+                            <option value="tbsp">Cucharada(s) (10g)</option>
+                            <option value="cup">Vaso(s) (250ml)</option>
+                            <option value="portion">Porción estándar</option>
+                        </select>
+                    </div>
+
+                    <!-- Botones rápidos según unidad -->
+                    <div id="quick-qty-buttons" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <span id="selected-food-grams-equiv" class="text-[11px] text-slate-400 font-medium">Equivale a 100g</span>
+                        <button onclick="confirmAddFood()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors shadow-sm">
                             Añadir al Diario
                         </button>
                     </div>
@@ -491,36 +506,59 @@
 
     <!-- ================= LÓGICA DE NEGOCIO Y DATOS ================= -->
     <script>
-        // 1. BASE DE DATOS INICIAL DE ALIMENTOS (Valores por 100g/100ml - Referencia BEDCA/España)
+        // 1. BASE DE DATOS AMPLIADA DE ALIMENTOS (Valores por 100g/100ml + equivalencias de unidad real)
         const DEFAULT_FOODS = [
-            { id: 'f1', name: 'Pechuga de pollo (plancha/cruda)', cat: 'Carnes', kcal: 113, prot: 23.1, carb: 0, fat: 2.1, fiber: 0 },
-            { id: 'f2', name: 'Huevo entero de gallina', cat: 'Huevos', kcal: 150, prot: 12.5, carb: 0.7, fat: 11.1, fiber: 0 },
-            { id: 'f3', name: 'Clara de huevo', cat: 'Huevos', kcal: 49, prot: 11.1, carb: 0.7, fat: 0.2, fiber: 0 },
-            { id: 'f4', name: 'Arroz blanco (en seco)', cat: 'Cereales', kcal: 364, prot: 6.7, carb: 81.6, fat: 0.9, fiber: 1.4 },
-            { id: 'f5', name: 'Arroz integral cocido', cat: 'Cereales', kcal: 123, prot: 2.7, carb: 25.6, fat: 1.0, fiber: 1.6 },
-            { id: 'f6', name: 'Copos de avena', cat: 'Cereales', kcal: 372, prot: 13.5, carb: 58.7, fat: 7.0, fiber: 10.1 },
-            { id: 'f7', name: 'Pan integral de trigo', cat: 'Cereales', kcal: 247, prot: 13.0, carb: 41.0, fat: 3.4, fiber: 7.0 },
-            { id: 'f8', name: 'Aceite de oliva virgen extra', cat: 'Aceites', kcal: 884, prot: 0, carb: 0, fat: 100, fiber: 0 },
-            { id: 'f9', name: 'Salmón fresco', cat: 'Pescados', kcal: 208, prot: 20.4, carb: 0, fat: 13.4, fiber: 0 },
-            { id: 'f10', name: 'Merluza fresca', cat: 'Pescados', kcal: 71, prot: 15.9, carb: 0, fat: 0.8, fiber: 0 },
-            { id: 'f11', name: 'Atún al natural (lata escurrida)', cat: 'Pescados', kcal: 108, prot: 24.0, carb: 0, fat: 1.0, fiber: 0 },
-            { id: 'f12', name: 'Leche semidesnatada', cat: 'Lácteos', kcal: 46, prot: 3.2, carb: 4.8, fat: 1.6, fiber: 0 },
-            { id: 'f13', name: 'Yogur natural sin azúcar', cat: 'Lácteos', kcal: 61, prot: 3.8, carb: 4.7, fat: 3.2, fiber: 0 },
-            { id: 'f14', name: 'Queso fresco batido 0%', cat: 'Lácteos', kcal: 47, prot: 8.0, carb: 3.5, fat: 0.1, fiber: 0 },
-            { id: 'f15', name: 'Plátano de Canarias', cat: 'Frutas', kcal: 89, prot: 1.1, carb: 22.8, fat: 0.3, fiber: 2.6 },
-            { id: 'f16', name: 'Manzana con piel', cat: 'Frutas', kcal: 52, prot: 0.3, carb: 13.8, fat: 0.2, fiber: 2.4 },
-            { id: 'f17', name: 'Naranja', cat: 'Frutas', kcal: 47, prot: 0.9, carb: 11.8, fat: 0.1, fiber: 2.4 },
-            { id: 'f18', name: 'Aguacate', cat: 'Frutas', kcal: 160, prot: 2.0, carb: 8.5, fat: 14.7, fiber: 6.7 },
-            { id: 'f19', name: 'Brócoli fresco', cat: 'Verduras', kcal: 34, prot: 2.8, carb: 6.6, fat: 0.4, fiber: 2.6 },
-            { id: 'f20', name: 'Espinacas frescas', cat: 'Verduras', kcal: 23, prot: 2.9, carb: 3.6, fat: 0.4, fiber: 2.2 },
-            { id: 'f21', name: 'Tomate ensalada', cat: 'Verduras', kcal: 18, prot: 0.9, carb: 3.9, fat: 0.2, fiber: 1.2 },
-            { id: 'f22', name: 'Patata cocida / asada', cat: 'Tubérculos', kcal: 87, prot: 1.9, carb: 20.1, fat: 0.1, fiber: 1.8 },
-            { id: 'f23', name: 'Lentejas cocidas', cat: 'Legumbres', kcal: 116, prot: 9.0, carb: 20.1, fat: 0.4, fiber: 7.9 },
-            { id: 'f24', name: 'Garbanzos cocidos', cat: 'Legumbres', kcal: 164, prot: 8.9, carb: 27.4, fat: 2.6, fiber: 7.6 },
-            { id: 'f25', name: 'Nueces peladas', cat: 'Frutos secos', kcal: 654, prot: 15.2, carb: 13.7, fat: 65.2, fiber: 6.7 },
-            { id: 'f26', name: 'Almendras crudas', cat: 'Frutos secos', kcal: 579, prot: 21.2, carb: 21.6, fat: 49.9, fiber: 12.5 },
-            { id: 'f27', name: 'Proteína Whey (concentrado)', cat: 'Suplementos', kcal: 385, prot: 78.0, carb: 6.5, fat: 5.2, fiber: 0 },
-            { id: 'f28', name: 'Jamón serrano (sin grasa visible)', cat: 'Carnes', kcal: 195, prot: 30.5, carb: 0, fat: 8.0, fiber: 0 }
+            // Aceites y Grasas Saludables
+            { id: 'f8', name: 'Aceite de oliva virgen extra', cat: 'Aceites', kcal: 884, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp' },
+            { id: 'f25', name: 'Nueces peladas', cat: 'Frutos secos', kcal: 654, prot: 15.2, carb: 13.7, fat: 65.2, fiber: 6.7, unitName: 'puñado (30g)', unitGrams: 30, defaultUnit: 'g' },
+            { id: 'f29', name: 'Semillas de chía', cat: 'Frutos secos', kcal: 486, prot: 16.5, carb: 42.1, fat: 30.7, fiber: 34.4, unitName: 'cucharada', unitGrams: 12, defaultUnit: 'tbsp' },
+            { id: 'f18', name: 'Aguacate', cat: 'Frutas', kcal: 160, prot: 2.0, carb: 8.5, fat: 14.7, fiber: 6.7, unitName: 'unidad media', unitGrams: 150, defaultUnit: 'unit' },
+
+            // Huevos y Carnes
+            { id: 'f2', name: 'Huevo entero de gallina (talla L)', cat: 'Huevos', kcal: 150, prot: 12.5, carb: 0.7, fat: 11.1, fiber: 0, unitName: 'unidad', unitGrams: 60, defaultUnit: 'unit' },
+            { id: 'f3', name: 'Clara de huevo', cat: 'Huevos', kcal: 49, prot: 11.1, carb: 0.7, fat: 0.2, fiber: 0, unitName: 'clara', unitGrams: 35, defaultUnit: 'unit' },
+            { id: 'f1', name: 'Pechuga de pollo o pavo', cat: 'Carnes', kcal: 113, prot: 23.1, carb: 0, fat: 2.1, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f30', name: 'Carne de vacuno magra (solomillo/ternera)', cat: 'Carnes', kcal: 135, prot: 21.5, carb: 0, fat: 5.0, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f28', name: 'Jamón serrano (sin grasa visible)', cat: 'Carnes', kcal: 195, prot: 30.5, carb: 0, fat: 8.0, fiber: 0, unitName: 'loncha', unitGrams: 20, defaultUnit: 'unit' },
+
+            // Pescados
+            { id: 'f9', name: 'Salmón fresco', cat: 'Pescados', kcal: 208, prot: 20.4, carb: 0, fat: 13.4, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f31', name: 'Sardinas o caballa fresca', cat: 'Pescados', kcal: 205, prot: 24.0, carb: 0, fat: 11.5, fiber: 0, unitName: 'ración', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f10', name: 'Pescado blanco (merluza, bacalao, lubina)', cat: 'Pescados', kcal: 78, prot: 17.0, carb: 0, fat: 0.9, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f11', name: 'Atún al natural (lata escurrida)', cat: 'Pescados', kcal: 108, prot: 24.0, carb: 0, fat: 1.0, fiber: 0, unitName: 'lata', unitGrams: 56, defaultUnit: 'unit' },
+
+            // Lácteos Sin Lactosa / Proteicos
+            { id: 'f32', name: 'Yogur alto en proteína sin lactosa', cat: 'Lácteos', kcal: 58, prot: 10.0, carb: 3.5, fat: 0.2, fiber: 0, unitName: 'unidad (125g)', unitGrams: 125, defaultUnit: 'unit' },
+            { id: 'f33', name: 'Leche entera sin lactosa', cat: 'Lácteos', kcal: 63, prot: 3.1, carb: 4.7, fat: 3.5, fiber: 0, unitName: 'vaso (250ml)', unitGrams: 250, defaultUnit: 'cup' },
+            { id: 'f34', name: 'Queso cottage', cat: 'Lácteos', kcal: 98, prot: 11.1, carb: 3.4, fat: 4.3, fiber: 0, unitName: 'tarrina (200g)', unitGrams: 200, defaultUnit: 'g' },
+            { id: 'f35', name: 'Queso mozzarella', cat: 'Lácteos', kcal: 250, prot: 18.0, carb: 2.2, fat: 19.0, fiber: 0, unitName: 'bola (125g)', unitGrams: 125, defaultUnit: 'g' },
+
+            // Cereales, Pasta y Pan (Sin gluten / Tolerancia)
+            { id: 'f4', name: 'Arroz blanco (en seco)', cat: 'Cereales', kcal: 364, prot: 6.7, carb: 81.6, fat: 0.9, fiber: 1.4, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
+            { id: 'f5', name: 'Arroz cocido', cat: 'Cereales', kcal: 130, prot: 2.7, carb: 28.0, fat: 0.3, fiber: 0.4, unitName: 'vaso/bol', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f6', name: 'Copos de avena', cat: 'Cereales', kcal: 372, prot: 13.5, carb: 58.7, fat: 7.0, fiber: 10.1, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'g' },
+            { id: 'f36', name: 'Pasta de arroz o maíz (en seco)', cat: 'Cereales', kcal: 355, prot: 7.0, carb: 78.0, fat: 1.2, fiber: 1.8, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
+            { id: 'f37', name: 'Pan sin gluten / espelta / tolerancia', cat: 'Cereales', kcal: 245, prot: 6.5, carb: 44.0, fat: 3.5, fiber: 5.5, unitName: 'rebanada', unitGrams: 35, defaultUnit: 'unit' },
+
+            // Tubérculos y Verduras
+            { id: 'f22', name: 'Patata cocida o asada', cat: 'Tubérculos', kcal: 87, prot: 1.9, carb: 20.1, fat: 0.1, fiber: 1.8, unitName: 'unidad media', unitGrams: 180, defaultUnit: 'g' },
+            { id: 'f38', name: 'Boniato / Batata asada', cat: 'Tubérculos', kcal: 90, prot: 2.0, carb: 20.7, fat: 0.2, fiber: 3.3, unitName: 'unidad media', unitGrams: 200, defaultUnit: 'g' },
+            { id: 'f39', name: 'Zanahoria', cat: 'Verduras', kcal: 41, prot: 0.9, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 80, defaultUnit: 'unit' },
+            { id: 'f20', name: 'Espinacas frescas', cat: 'Verduras', kcal: 23, prot: 2.9, carb: 3.6, fat: 0.4, fiber: 2.2, unitName: 'puñado grande', unitGrams: 50, defaultUnit: 'g' },
+            { id: 'f40', name: 'Remolacha cocida', cat: 'Verduras', kcal: 43, prot: 1.6, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 120, defaultUnit: 'g' },
+            { id: 'f41', name: 'Berenjena', cat: 'Verduras', kcal: 25, prot: 1.0, carb: 5.9, fat: 0.2, fiber: 3.0, unitName: 'unidad media', unitGrams: 250, defaultUnit: 'g' },
+            { id: 'f42', name: 'Pimiento (rojo o verde)', cat: 'Verduras', kcal: 26, prot: 0.9, carb: 6.0, fat: 0.2, fiber: 1.8, unitName: 'unidad media', unitGrams: 150, defaultUnit: 'unit' },
+
+            // Frutas
+            { id: 'f43', name: 'Kiwi', cat: 'Frutas', kcal: 61, prot: 1.1, carb: 14.7, fat: 0.5, fiber: 3.0, unitName: 'unidad', unitGrams: 75, defaultUnit: 'unit' },
+            { id: 'f15', name: 'Plátano de Canarias', cat: 'Frutas', kcal: 89, prot: 1.1, carb: 22.8, fat: 0.3, fiber: 2.6, unitName: 'unidad', unitGrams: 110, defaultUnit: 'unit' },
+            { id: 'f17', name: 'Naranja', cat: 'Frutas', kcal: 47, prot: 0.9, carb: 11.8, fat: 0.1, fiber: 2.4, unitName: 'unidad', unitGrams: 180, defaultUnit: 'unit' },
+            { id: 'f44', name: 'Mandarina', cat: 'Frutas', kcal: 53, prot: 0.8, carb: 13.3, fat: 0.3, fiber: 1.8, unitName: 'unidad', unitGrams: 75, defaultUnit: 'unit' },
+            { id: 'f45', name: 'Papaya', cat: 'Frutas', kcal: 43, prot: 0.5, carb: 10.8, fat: 0.3, fiber: 1.7, unitName: 'rodaja/bol', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f46', name: 'Fresas', cat: 'Frutas', kcal: 32, prot: 0.7, carb: 7.7, fat: 0.3, fiber: 2.0, unitName: 'bol (150g)', unitGrams: 150, defaultUnit: 'g' },
+
+            // Suplementos
+            { id: 'f27', name: 'Proteína Whey / Aislada sin lactosa', cat: 'Suplementos', kcal: 385, prot: 78.0, carb: 6.5, fat: 5.2, fiber: 0, unitName: 'cazo / scoop (30g)', unitGrams: 30, defaultUnit: 'unit' }
         ];
 
         // 2. ESTADO GLOBAL DE LA APLICACIÓN (Persistente en localStorage)
@@ -575,8 +613,11 @@
                 try {
                     const parsed = JSON.parse(saved);
                     appState = { ...appState, ...parsed };
-                    // Asegurar que la fecha actual esté activa al abrir
                     appState.currentDate = new Date().toISOString().split('T')[0];
+                    
+                    // Fusionar nuevos alimentos del catálogo manteniendo los personalizados del usuario
+                    const customFoods = appState.foods.filter(f => f.id.startsWith('custom_'));
+                    appState.foods = [...customFoods, ...DEFAULT_FOODS];
                 } catch (e) {
                     console.error("Error cargando datos locales", e);
                 }
@@ -665,8 +706,15 @@
 
         function confirmAddFood() {
             if (!selectedFoodItem) return;
-            const grams = parseFloat(document.getElementById('food-grams-input').value) || 100;
+            const grams = getCalculatedGrams();
+            const qty = parseFloat(document.getElementById('food-qty-input').value) || 1;
+            const unitSelect = document.getElementById('food-unit-select');
+            const unitLabel = unitSelect.options[unitSelect.selectedIndex].text;
             const ratio = grams / 100;
+
+            const displayMeasure = unitSelect.value === 'g' 
+                ? `${grams}g` 
+                : `${qty} ${unitLabel.split(' ')[0]} (${grams}g)`;
 
             const entry = {
                 id: 'entry_' + Date.now(),
@@ -674,6 +722,7 @@
                 foodId: selectedFoodItem.id,
                 name: selectedFoodItem.name,
                 grams: grams,
+                displayMeasure: displayMeasure,
                 // Guardar copia exacta de nutrientes consumidos
                 kcal: Math.round(selectedFoodItem.kcal * ratio),
                 prot: +(selectedFoodItem.prot * ratio).toFixed(1),
@@ -688,7 +737,7 @@
             
             closeFoodModal();
             renderAll();
-            showToast(`${entry.name} (${grams}g) añadido a ${selectedModalMeal}`);
+            showToast(`${entry.name} (${displayMeasure}) añadido`);
         }
 
         function deleteFoodEntry(entryId) {
@@ -846,7 +895,7 @@
                                     <div class="pt-2 first:pt-0 flex items-center justify-between gap-2">
                                         <div class="min-w-0 flex-1">
                                             <p class="text-xs font-semibold truncate">${item.name}</p>
-                                            <p class="text-[11px] text-slate-400">${item.grams}g • P: ${item.prot}g | C: ${item.carb}g | G: ${item.fat}g</p>
+                                            <p class="text-[11px] text-slate-400">${item.displayMeasure || item.grams + 'g'} • P: ${item.prot}g | C: ${item.carb}g | G: ${item.fat}g</p>
                                         </div>
                                         <div class="flex items-center gap-2 shrink-0">
                                             <span class="text-xs font-bold">${item.kcal} kcal</span>
@@ -976,15 +1025,87 @@
             const filtered = appState.foods.filter(f => f.name.toLowerCase().includes(query) || f.cat.toLowerCase().includes(query));
             const resultsEl = document.getElementById('food-list-results');
 
-            resultsEl.innerHTML = filtered.map(f => `
+            resultsEl.innerHTML = filtered.map(f => {
+                const unitInfo = f.unitName ? ` • 1 ${f.unitName} ≈ ${f.unitGrams}g` : '';
+                return `
                 <div onclick="selectFoodForEntry('${f.id}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-transparent hover:border-brand-500/30 cursor-pointer flex justify-between items-center transition-colors">
-                    <div>
+                    <div class="pr-2">
                         <p class="text-xs font-bold">${f.name}</p>
-                        <p class="text-[10px] text-slate-400">${f.cat} • P: ${f.prot}g | C: ${f.carb}g | G: ${f.fat}g (100g)</p>
+                        <p class="text-[10px] text-slate-400">${f.cat}${unitInfo}</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">P: ${f.prot}g | C: ${f.carb}g | G: ${f.fat}g (100g)</p>
                     </div>
-                    <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400">${f.kcal} kcal</span>
+                    <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400 shrink-0">${f.kcal} kcal</span>
                 </div>
-            `).join('');
+            `}).join('');
+        }
+
+        function selectFoodForEntry(foodId) {
+            selectedFoodItem = appState.foods.find(f => f.id === foodId);
+            if (!selectedFoodItem) return;
+            
+            document.getElementById('food-quantity-panel').classList.remove('hidden');
+            document.getElementById('selected-food-name').textContent = selectedFoodItem.name;
+            
+            // Actualizar etiqueta de unidad específica del alimento
+            const unitSelect = document.getElementById('food-unit-select');
+            const unitOption = unitSelect.querySelector('option[value="unit"]');
+            if (selectedFoodItem.unitName) {
+                unitOption.textContent = `${selectedFoodItem.unitName} (${selectedFoodItem.unitGrams}g)`;
+            } else {
+                unitOption.textContent = `Unidad (100g)`;
+            }
+
+            // Seleccionar automáticamente la unidad más natural para ese alimento
+            const prefUnit = selectedFoodItem.defaultUnit || 'g';
+            unitSelect.value = prefUnit;
+            onUnitChange();
+        }
+
+        function onUnitChange() {
+            const unit = document.getElementById('food-unit-select').value;
+            const qtyInput = document.getElementById('food-qty-input');
+            const quickBtnsEl = document.getElementById('quick-qty-buttons');
+
+            if (unit === 'g') {
+                qtyInput.value = 100;
+                qtyInput.step = 5;
+                quickBtnsEl.innerHTML = [30, 50, 100, 150, 200, 250].map(v => 
+                    `<button type="button" onclick="setQuickQty(${v})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold shrink-0">${v}g</button>`
+                ).join('');
+            } else {
+                qtyInput.value = 1;
+                qtyInput.step = 0.5;
+                quickBtnsEl.innerHTML = [0.5, 1, 1.5, 2, 3, 4].map(v => 
+                    `<button type="button" onclick="setQuickQty(${v})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold shrink-0">${v}</button>`
+                ).join('');
+            }
+            updateFoodPreview();
+        }
+
+        function setQuickQty(val) {
+            document.getElementById('food-qty-input').value = val;
+            updateFoodPreview();
+        }
+
+        function getCalculatedGrams() {
+            if (!selectedFoodItem) return 0;
+            const qty = parseFloat(document.getElementById('food-qty-input').value) || 0;
+            const unit = document.getElementById('food-unit-select').value;
+
+            if (unit === 'g') return Math.round(qty);
+            if (unit === 'unit') return Math.round(qty * (selectedFoodItem.unitGrams || 100));
+            if (unit === 'tbsp') return Math.round(qty * 10);
+            if (unit === 'cup') return Math.round(qty * 250);
+            if (unit === 'portion') return Math.round(qty * 150);
+            return Math.round(qty);
+        }
+
+        function updateFoodPreview() {
+            if (!selectedFoodItem) return;
+            const grams = getCalculatedGrams();
+            const kcal = Math.round((selectedFoodItem.kcal * grams) / 100);
+            document.getElementById('selected-food-preview').textContent = `${kcal} kcal`;
+            document.getElementById('selected-food-grams-equiv').textContent = `Equivale a ${grams} g/ml`;
         }
 
         function selectFoodForEntry(foodId) {
