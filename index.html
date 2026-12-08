@@ -1282,23 +1282,6 @@
             document.getElementById('selected-food-grams-equiv').textContent = `Equivale a ${grams} g/ml`;
         }
 
-        function selectFoodForEntry(foodId) {
-            selectedFoodItem = appState.foods.find(f => f.id === foodId);
-            if (!selectedFoodItem) return;
-            
-            document.getElementById('food-quantity-panel').classList.remove('hidden');
-            document.getElementById('selected-food-name').textContent = selectedFoodItem.name;
-            document.getElementById('food-grams-input').value = 100;
-            updateFoodPreview();
-        }
-
-        function updateFoodPreview() {
-            if (!selectedFoodItem) return;
-            const grams = parseFloat(document.getElementById('food-grams-input').value) || 0;
-            const kcal = Math.round((selectedFoodItem.kcal * grams) / 100);
-            document.getElementById('selected-food-preview').textContent = `${kcal} kcal`;
-        }
-
         function openCustomFoodModal() {
             document.getElementById('custom-food-modal').classList.remove('hidden');
         }
@@ -1666,4 +1649,109 @@
             lucide.createIcons();
             showToast(`Presupuesto semanal ajustado a ${next},00 €`);
         }
+
+        // 11. UTILIDADES, TEMA, FECHA, EXPORTACIÓN Y PWA
+        function setupDatePicker() {
+            const picker = document.getElementById('date-picker');
+            if (!picker) return;
+            picker.value = appState.currentDate;
+            updateHeaderDateLabel();
+
+            picker.addEventListener('change', (e) => {
+                if (e.target.value) {
+                    appState.currentDate = e.target.value;
+                    updateHeaderDateLabel();
+                    renderAll();
+                }
+            });
+        }
+
+        function updateHeaderDateLabel() {
+            const today = new Date().toISOString().split('T')[0];
+            const label = document.getElementById('header-date');
+            if (!label) return;
+            if (appState.currentDate === today) {
+                label.textContent = 'Hoy';
+            } else {
+                const dateObj = new Date(appState.currentDate + 'T12:00:00');
+                label.textContent = dateObj.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+            }
+        }
+
+        function toggleTheme() {
+            appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+            applyTheme(appState.theme);
+            saveState();
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center justify-center text-center fade-in';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `nutritrack_backup_${appState.currentDate}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('Copia de seguridad descargada');
+        }
+
+        function resetApp() {
+            localStorage.removeItem('nutritrack_mvp_v1');
+            showToast('Datos borrados. Reiniciando...');
+            setTimeout(() => location.reload(), 800);
+        }
+
+        function registerPWA() {
+            // Generación dinámica del Manifest PWA en un único archivo
+            const manifest = {
+                name: "NutriTrack AI",
+                short_name: "NutriTrack",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#10b981",
+                icons: [{
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M50 22c-15 0-26 11-26 26 0 18 26 32 26 32s26-14 26-32c0-15-11-26-26-26zm0 36c-5.5 0-10-4.5-10-10s4.5-10 10-10 10 4.5 10 10-4.5 10-10 10z' fill='white'/></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                }]
+            };
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestURL;
+            document.head.appendChild(link);
+        }
+    </script>
+</body>
+</html>
 ```
