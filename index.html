@@ -211,35 +211,62 @@
                     </div>
                 </div>
 
-                <!-- Asistente de Recomendaciones Automáticas (Reglas) -->
-                <div class="bg-gradient-to-br from-brand-500/10 to-emerald-500/5 dark:from-brand-500/20 dark:to-slate-900 rounded-3xl p-4 border border-brand-500/20">
-                    <div class="flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <!-- Tarjeta Resumen Rápido: Evolución Corporal y Suplementos -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="switchTab('progress')" class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 cursor-pointer hover:border-brand-500/40 transition-all active:scale-95">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </div>
-                        <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">Análisis Inteligente</h4>
-                            <p id="ai-recommendation-text" class="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
-                                Registra tu primera comida del día para recibir recomendaciones personalizadas sobre tus macronutrientes.
-                            </p>
+                        <span class="text-[11px] font-semibold text-slate-400 block">Peso Actual</span>
+                        <span id="dash-quick-weight" class="text-base font-extrabold">-- kg</span>
+                        <span id="dash-quick-bmi" class="text-[10px] font-bold text-purple-600 dark:text-purple-400 block mt-0.5">IMC: --</span>
+                    </div>
+
+                    <div onclick="switchTab('diary')" class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 cursor-pointer hover:border-brand-500/40 transition-all active:scale-95">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="pill" class="w-4 h-4"></i>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </div>
+                        <span class="text-[11px] font-semibold text-slate-400 block">Suplementación</span>
+                        <span id="dash-quick-supps" class="text-base font-extrabold">0 / 0</span>
+                        <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 block mt-0.5">Tomas de hoy</span>
                     </div>
                 </div>
 
-                <!-- Botón Acceso Rápido Registrar Alimento -->
-                <button onclick="openFoodModal('Desayuno')" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
-                    <i data-lucide="plus-circle" class="w-5 h-5"></i> Registrar Alimento Rápido
-                </button>
-            </section>
-
-
-            <!-- ================= VISTA 2: DIARIO ALIMENTARIO ================= -->
+                <!-- Asistente de Recomendaciones Automáticas (Reglas) -->
+                <div class="bg-gradient-to-br from-brand-500/10 to-emerald-500/5 dark:from-brand-500/20 dark:to-slate-900 rounded-3xl p-4 border border-brand-500/20">
+                    <div class="flex items-start gap-3">
+            <!-- ================= VISTA 2: DIARIO ALIMENTARIO Y SUPLEMENTACIÓN ================= -->
             <section id="view-diary" class="hidden space-y-4 fade-in">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-lg font-extrabold">Diario de Comidas</h2>
+                    <h2 class="text-lg font-extrabold">Diario y Suplementos</h2>
                     <button onclick="openCustomFoodModal()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-3 py-1.5 rounded-xl flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Crear Alimento
                     </button>
+                </div>
+
+                <!-- Módulo Independiente de Suplementación Diaria -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-amber-200/70 dark:border-amber-500/20 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="pill" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm">Suplementación Diaria</h3>
+                                <p class="text-[11px] text-slate-400">Toca para registrar toma (suma macros si aplica)</p>
+                            </div>
+                        </div>
+                        <button onclick="openAddSupplementModal()" class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Añadir
+                        </button>
+                    </div>
+                    <div id="diary-supplements-list" class="space-y-2"></div>
                 </div>
 
                 <!-- Contenedor donde se renderizan las 4 comidas del día -->
@@ -249,7 +276,12 @@
 
             <!-- ================= VISTA 3: PROGRESO CORPORAL ================= -->
             <section id="view-progress" class="hidden space-y-5 fade-in">
-                <h2 class="text-lg font-extrabold">Evolución Corporal</h2>
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold">Evolución Corporal</h2>
+                    <button onclick="switchTab('dashboard')" class="text-xs font-bold text-slate-500 bg-slate-200/70 dark:bg-slate-800 px-3 py-1.5 rounded-xl flex items-center gap-1">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Volver
+                    </button>
+                </div>
 
                 <!-- Resumen de Peso -->
                 <div class="grid grid-cols-3 gap-3">
@@ -651,6 +683,44 @@
             </div>
         </div>
 
+        <!-- ================= MODAL: AÑADIR SUPLEMENTO AL PROTOCOLO ================= -->
+        <div id="supplement-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-extrabold text-base">Nuevo Suplemento</h3>
+                    <button onclick="closeAddSupplementModal()" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="saveNewSupplement(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nombre del Suplemento</label>
+                        <input type="text" id="sup-name" placeholder="Ej. Colágeno Hidrolizado, Zinc..." required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Dosis</label>
+                            <input type="text" id="sup-dose" placeholder="Ej. 10 g / 1 cápsula" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Horario</label>
+                            <select id="sup-timing" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-2.5 py-2 text-xs font-semibold outline-none">
+                                <option value="Mañana / Desayuno">Mañana / Desayuno</option>
+                                <option value="Pre / Post Entreno">Pre / Post Entreno</option>
+                                <option value="Comida Principal">Comida Principal</option>
+                                <option value="Noche / Antes de dormir">Noche / Antes de dormir</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="sup-kcal" placeholder="Calorías (kcal) - 0 si no aporta" class="bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none">
+                        <input type="number" step="0.1" id="sup-prot" placeholder="Proteínas (g) - 0 si no aporta" class="bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">Guardar en Mi Protocolo</button>
+                </form>
+            </div>
+        </div>
+
     </div>
 
     <!-- ================= LÓGICA DE NEGOCIO Y DATOS ================= -->
@@ -848,6 +918,17 @@
             { id: 'ss7', cat: 'Suplementos y vitaminas', name: 'Multivitamínico (Según producto)', price: 0.50, store: 'Farmacia / Online', checked: false }
         ];
 
+        // PROTOCOLO DE SUPLEMENTACIÓN PRECARGADO
+        const DEFAULT_SUPPLEMENTS = [
+            { id: 'sup1', name: 'Whey Protein Isolate', dose: '1 scoop (30 g)', timing: 'Pre / Post Entreno', kcal: 115, prot: 25.2, carb: 0.8, fat: 0.5 },
+            { id: 'sup2', name: 'Creatina Monohidrato', dose: '5 g diarios', timing: 'Pre / Post Entreno', kcal: 0, prot: 0, carb: 0, fat: 0 },
+            { id: 'sup3', name: 'Omega-3 EPA/DHA', dose: '2 perlas (2 g)', timing: 'Comida Principal', kcal: 18, prot: 0, carb: 0, fat: 2.0 },
+            { id: 'sup4', name: 'Vitamina D3', dose: '1 cápsula', timing: 'Mañana / Desayuno', kcal: 0, prot: 0, carb: 0, fat: 0 },
+            { id: 'sup5', name: 'Vitamina B12', dose: '1 comprimido', timing: 'Mañana / Desayuno', kcal: 0, prot: 0, carb: 0, fat: 0 },
+            { id: 'sup6', name: 'Magnesio', dose: '1 cápsula', timing: 'Noche / Antes de dormir', kcal: 0, prot: 0, carb: 0, fat: 0 },
+            { id: 'sup7', name: 'Multivitamínico', dose: '1 comprimido', timing: 'Mañana / Desayuno', kcal: 0, prot: 0, carb: 0, fat: 0 }
+        ];
+
         // 2. ESTADO GLOBAL DE LA APLICACIÓN (Persistente en localStorage)
         let appState = {
             currentDate: new Date().toISOString().split('T')[0],
@@ -878,7 +959,8 @@
                 water: 2660
             },
             foods: [...DEFAULT_FOODS],
-            // Registro diario indexado por fecha: { "2026-12-06": { meals: [], water: 0 } }
+            supplements: [...DEFAULT_SUPPLEMENTS],
+            // Registro diario indexado por fecha: { "2026-12-06": { meals: [], water: 0, takenSupplements: [] } }
             dailyLogs: {},
             // Historial de peso: [ { date: "2026-12-06", weight: 76.0 } ]
             weightHistory: [],
@@ -925,6 +1007,9 @@
                     if (!appState.shoppingList || appState.shoppingList.length === 0) {
                         appState.shoppingList = [...DEFAULT_SHOPPING_ITEMS];
                     }
+                    if (!appState.supplements || appState.supplements.length === 0) {
+                        appState.supplements = [...DEFAULT_SUPPLEMENTS];
+                    }
                 } catch (e) {
                     console.error("Error cargando datos locales", e);
                 }
@@ -936,7 +1021,10 @@
 
         function getDayLog(dateStr) {
             if (!appState.dailyLogs[dateStr]) {
-                appState.dailyLogs[dateStr] = { meals: [], water: 0 };
+                appState.dailyLogs[dateStr] = { meals: [], water: 0, takenSupplements: [] };
+            }
+            if (!appState.dailyLogs[dateStr].takenSupplements) {
+                appState.dailyLogs[dateStr].takenSupplements = [];
             }
             return appState.dailyLogs[dateStr];
         }
@@ -1152,9 +1240,24 @@
             // Score y Recomendación
             document.getElementById('dash-score').textContent = calculateNutritionScore(totals, t);
             document.getElementById('ai-recommendation-text').textContent = generateSmartRecommendation(totals, t);
+
+            // Tarjetas rápidas de Peso y Suplementos en Inicio
+            const p = appState.profile;
+            const heightM = p.height / 100;
+            const bmi = (p.weight / (heightM * heightM)).toFixed(1);
+            const qwEl = document.getElementById('dash-quick-weight');
+            const qbmiEl = document.getElementById('dash-quick-bmi');
+            if (qwEl) qwEl.textContent = `${p.weight} kg`;
+            if (qbmiEl) qbmiEl.textContent = `IMC: ${bmi}`;
+
+            const totalSups = (appState.supplements || []).length;
+            const takenCount = (log.takenSupplements || []).length;
+            const qsupEl = document.getElementById('dash-quick-supps');
+            if (qsupEl) qsupEl.textContent = `${takenCount} / ${totalSups}`;
         }
 
         function renderDiary() {
+            renderSupplementsInDiary();
             const container = document.getElementById('diary-meals-container');
             const log = getDayLog(appState.currentDate);
             const mealTypes = ['Desayuno', 'Almuerzo', 'Cena', 'Snacks'];
@@ -1198,6 +1301,130 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        // ================= LÓGICA DE SUPLEMENTACIÓN (FASE 3) =================
+        function renderSupplementsInDiary() {
+            const listEl = document.getElementById('diary-supplements-list');
+            if (!listEl) return;
+            const log = getDayLog(appState.currentDate);
+            const sups = appState.supplements || [];
+
+            if (sups.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 italic">No hay suplementos configurados.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = sups.map(s => {
+                const isTaken = log.takenSupplements.includes(s.id);
+                const macroBadge = (s.kcal > 0 || s.prot > 0) 
+                    ? `<span class="text-[10px] font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded">+${s.kcal} kcal • ${s.prot}g P</span>` 
+                    : `<span class="text-[10px] text-slate-400">0 kcal</span>`;
+
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl transition-colors ${isTaken ? 'bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20' : 'bg-slate-50 dark:bg-slate-800/50'}">
+                        <button onclick="toggleSupplementTaken('${s.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                            <div class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${isTaken ? 'bg-amber-500 border-amber-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                                ${isTaken ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold truncate ${isTaken ? 'line-through text-slate-400' : ''}">${s.name}</p>
+                                <p class="text-[10px] text-slate-500 truncate">${s.dose} • ${s.timing}</p>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${macroBadge}
+                            <button onclick="deleteSupplementFromProtocol('${s.id}')" class="p-1 text-slate-400 hover:text-rose-500" title="Eliminar suplemento">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleSupplementTaken(supId) {
+            const log = getDayLog(appState.currentDate);
+            const sup = appState.supplements.find(s => s.id === supId);
+            if (!sup) return;
+
+            const idx = log.takenSupplements.indexOf(supId);
+            const entryMarkerId = `sup_entry_${supId}`;
+
+            if (idx === -1) {
+                // Marcar como tomado
+                log.takenSupplements.push(supId);
+                // Si aporta calorías o macros, añadirlo automáticamente al diario (en Snacks) sin duplicar
+                if (sup.kcal > 0 || sup.prot > 0 || sup.fat > 0) {
+                    log.meals = log.meals.filter(m => m.id !== entryMarkerId);
+                    log.meals.push({
+                        id: entryMarkerId,
+                        meal: 'Snacks',
+                        foodId: sup.id,
+                        name: `💊 ${sup.name}`,
+                        grams: 30,
+                        displayMeasure: sup.dose,
+                        kcal: Math.round(sup.kcal || 0),
+                        prot: +(sup.prot || 0).toFixed(1),
+                        carb: +(sup.carb || 0).toFixed(1),
+                        fat: +(sup.fat || 0).toFixed(1),
+                        fiber: 0
+                    });
+                }
+                showToast(`${sup.name} registrado`);
+            } else {
+                // Desmarcar
+                log.takenSupplements.splice(idx, 1);
+                log.meals = log.meals.filter(m => m.id !== entryMarkerId);
+                showToast(`${sup.name} desmarcado`);
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        function openAddSupplementModal() {
+            document.getElementById('supplement-modal').classList.remove('hidden');
+        }
+
+        function closeAddSupplementModal() {
+            document.getElementById('supplement-modal').classList.add('hidden');
+        }
+
+        function saveNewSupplement(e) {
+            e.preventDefault();
+            const name = document.getElementById('sup-name').value.trim();
+            const dose = document.getElementById('sup-dose').value.trim();
+            const timing = document.getElementById('sup-timing').value;
+            const kcal = parseFloat(document.getElementById('sup-kcal').value) || 0;
+            const prot = parseFloat(document.getElementById('sup-prot').value) || 0;
+
+            if (!name) return;
+            appState.supplements.push({
+                id: 'sup_' + Date.now(),
+                name,
+                dose,
+                timing,
+                kcal,
+                prot,
+                carb: 0,
+                fat: 0
+            });
+            saveState();
+            closeAddSupplementModal();
+            e.target.reset();
+            renderAll();
+            showToast(`Suplemento "${name}" añadido`);
+        }
+
+        function deleteSupplementFromProtocol(supId) {
+            appState.supplements = appState.supplements.filter(s => s.id !== supId);
+            const log = getDayLog(appState.currentDate);
+            log.takenSupplements = log.takenSupplements.filter(id => id !== supId);
+            log.meals = log.meals.filter(m => m.id !== `sup_entry_${supId}`);
+            saveState();
+            renderAll();
+            showToast('Suplemento eliminado del protocolo');
         }
 
         function renderProgress() {
