@@ -261,11 +261,16 @@
 
             <!-- ================= VISTA 2: DIARIO ALIMENTARIO Y SUPLEMENTACIÓN ================= -->
             <section id="view-diary" class="hidden space-y-4 fade-in">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <h2 class="text-lg font-extrabold">Diario y Suplementos</h2>
-                    <button onclick="openCustomFoodModal()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-3 py-1.5 rounded-xl flex items-center gap-1">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Crear Alimento
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openRecipeModal()" class="text-xs font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-500/10 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="chef-hat" class="w-3.5 h-3.5"></i> Receta
+                        </button>
+                        <button onclick="openCustomFoodModal()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Alimento
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Módulo Independiente de Suplementación Diaria -->
@@ -405,6 +410,29 @@
                             <option value="maintain">Mantener peso (TDEE exacto)</option>
                             <option value="gain">Ganar masa muscular (+300 kcal)</option>
                         </select>
+                    </div>
+
+                    <!-- Alergias, Intolerancias y Exclusiones -->
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <label class="block text-xs font-semibold text-slate-500 mb-2">Intolerancias y Exclusiones Dietéticas</label>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl cursor-pointer">
+                                <input type="checkbox" id="excl-lactose" class="rounded text-brand-600 focus:ring-brand-500">
+                                <span class="font-medium">Sin Lactosa</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl cursor-pointer">
+                                <input type="checkbox" id="excl-gluten" class="rounded text-brand-600 focus:ring-brand-500">
+                                <span class="font-medium">Sin Gluten</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl cursor-pointer">
+                                <input type="checkbox" id="excl-nuts" class="rounded text-brand-600 focus:ring-brand-500">
+                                <span class="font-medium">Sin Frutos Secos</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl cursor-pointer">
+                                <input type="checkbox" id="excl-fish" class="rounded text-brand-600 focus:ring-brand-500">
+                                <span class="font-medium">Sin Pescado</span>
+                            </label>
+                        </div>
                     </div>
 
                     <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all active:scale-95">
@@ -739,10 +767,54 @@
             </div>
         </div>
 
+        <!-- ================= MODAL: CREAR RECETA PROPIA (COMBINACIÓN DE INGREDIENTES) ================= -->
+        <div id="recipe-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
+            <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] flex flex-col shadow-2xl fade-in">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-extrabold text-base">Crear Receta Propia</h3>
+                        <p class="text-xs text-purple-500 font-bold" id="recipe-macro-summary">0 kcal • 0g P • 0g C • 0g G</p>
+                    </div>
+                    <button onclick="closeRecipeModal()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="recipe-name-input" placeholder="Nombre de la receta (ej. Bowl Proteico Post-Entreno)" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <!-- Ingredientes añadidos a la receta -->
+                <div class="mb-3">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ingredientes de la Receta</label>
+                    <div id="recipe-draft-items" class="space-y-1.5 max-h-32 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Buscador de alimentos para la receta -->
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3 flex-1 flex flex-col min-h-0">
+                    <input type="text" id="recipe-food-search" oninput="filterRecipeFoods()" placeholder="Buscar ingrediente para añadir..." class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-purple-500 mb-2">
+                    <div id="recipe-food-results" class="flex-1 overflow-y-auto space-y-1.5 max-h-36 pr-1"></div>
+                </div>
+
+                <button onclick="saveCustomRecipe()" class="mt-3 w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md">
+                    Guardar Receta en Catálogo
+                </button>
+            </div>
+        </div>
+
     </div>
 
     <!-- ================= LÓGICA DE NEGOCIO Y DATOS ================= -->
     <script>
+        // FUNCIÓN DE FECHA LOCAL EXACTA (Evita desfase UTC)
+        function getLocalTodayStr() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         // 1. BASE DE DATOS AMPLIADA DE ALIMENTOS (Valores por 100g/100ml + equivalencias de unidad real)
         const DEFAULT_FOODS = [
             // Proteínas (Carnes, Pescados, Huevos, Lácteos)
@@ -949,13 +1021,19 @@
 
         // 2. ESTADO GLOBAL DE LA APLICACIÓN (Persistente en localStorage)
         let appState = {
-            currentDate: new Date().toISOString().split('T')[0],
+            currentDate: getLocalTodayStr(),
             theme: 'light',
             selectedPlanDay: 'Lunes',
             dietType: 'balanced',
             customWeeklyPlan: JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE)),
             shoppingPeriod: 1, // 1 = Semanal, 2 = Quincenal, 4 = Mensual
             weeklyBudget: 110.00,
+            exclusions: {
+                lactose: false,
+                gluten: false,
+                nuts: false,
+                fish: false
+            },
             profile: {
                 name: 'Usuario NutriTrack',
                 sex: 'male',
@@ -991,10 +1069,13 @@
         let editingPlanDay = null;
         let editingPlanMealIdx = null;
         let editingPlanDraft = null;
+        let recipeDraftItems = [];
 
         // 3. INICIALIZACIÓN Y PERSISTENCIA LOCAL
         window.onload = function () {
             loadState();
+            // Forzar siempre la fecha local real al iniciar la app
+            appState.currentDate = getLocalTodayStr();
             applyTheme(appState.theme);
             setupDatePicker();
             populateProfileForm();
@@ -1002,6 +1083,21 @@
             renderAll();
             registerPWA();
         };
+
+        // Detectar cambio de día cuando la PWA vuelve de segundo plano en el móvil
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                const realToday = getLocalTodayStr();
+                const picker = document.getElementById('date-picker');
+                if (picker && picker.dataset.lastAutoToday !== realToday) {
+                    appState.currentDate = realToday;
+                    picker.value = realToday;
+                    picker.dataset.lastAutoToday = realToday;
+                    updateHeaderDateLabel();
+                    renderAll();
+                }
+            }
+        });
 
         function saveState() {
             try {
@@ -1017,8 +1113,13 @@
                 try {
                     const parsed = JSON.parse(saved);
                     appState = { ...appState, ...parsed };
-                    const customFoods = (appState.foods || []).filter(f => f.id && f.id.startsWith('custom_'));
+                    // Siempre actualizar currentDate al día real actual
+                    appState.currentDate = getLocalTodayStr();
+                    const customFoods = (appState.foods || []).filter(f => f.id && (f.id.startsWith('custom_') || f.id.startsWith('recipe_')));
                     appState.foods = [...customFoods, ...DEFAULT_FOODS];
+                    if (!appState.exclusions) {
+                        appState.exclusions = { lactose: false, gluten: false, nuts: false, fish: false };
+                    }
                     if (!appState.customWeeklyPlan) {
                         appState.customWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
                     }
@@ -2025,16 +2126,28 @@
 
             resultsEl.innerHTML = filtered.map(f => {
                 const unitInfo = f.unitName ? ` • 1 ${f.unitName} ≈ ${f.unitGrams}g` : '';
+                const warning = checkFoodExclusionWarning(f);
+                const warningBadge = warning ? `<span class="text-[10px] font-bold text-rose-600 bg-rose-50 dark:bg-rose-500/10 px-1.5 py-0.5 rounded ml-1">⚠️ ${warning}</span>` : '';
                 return `
                 <div onclick="selectFoodForEntry('${f.id}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-transparent hover:border-brand-500/30 cursor-pointer flex justify-between items-center transition-colors">
                     <div class="pr-2">
-                        <p class="text-xs font-bold">${f.name}</p>
+                        <p class="text-xs font-bold">${f.name}${warningBadge}</p>
                         <p class="text-[10px] text-slate-400">${f.cat}${unitInfo}</p>
                         <p class="text-[10px] text-slate-500 mt-0.5">P: ${f.prot}g | C: ${f.carb}g | G: ${f.fat}g (100g)</p>
                     </div>
                     <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400 shrink-0">${f.kcal} kcal</span>
                 </div>
             `}).join('');
+        }
+
+        function checkFoodExclusionWarning(food) {
+            const excl = appState.exclusions || {};
+            const nameL = food.name.toLowerCase();
+            if (excl.lactose && food.cat === 'Lácteos' && !nameL.includes('sin lactosa')) return 'Contiene lactosa';
+            if (excl.gluten && (nameL.includes('espelta') || nameL.includes('centeno') || nameL.includes('pasta integral') || nameL.includes('avena'))) return 'Posible gluten';
+            if (excl.nuts && (food.cat === 'Frutos secos' && !nameL.includes('chía') && !nameL.includes('coco') && !nameL.includes('chocolate'))) return 'Frutos secos';
+            if (excl.fish && food.cat === 'Pescados') return 'Pescado';
+            return null;
         }
 
         function selectFoodForEntry(foodId) {
@@ -2132,6 +2245,127 @@
             showToast(`"${newFood.name}" guardado en tu catálogo`);
         }
 
+        // ================= LÓGICA DE RECETAS PROPIAS (FASE 4) =================
+        function openRecipeModal() {
+            recipeDraftItems = [];
+            document.getElementById('recipe-name-input').value = '';
+            document.getElementById('recipe-food-search').value = '';
+            renderRecipeDraft();
+            filterRecipeFoods();
+            document.getElementById('recipe-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+        }
+
+        function filterRecipeFoods() {
+            const q = document.getElementById('recipe-food-search').value.toLowerCase();
+            const matches = appState.foods.filter(f => !f.id.startsWith('recipe_') && (f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q))).slice(0, 20);
+            const resultsEl = document.getElementById('recipe-food-results');
+
+            resultsEl.innerHTML = matches.map(f => `
+                <div onclick="addIngredientToRecipe('${f.id}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-purple-50 dark:hover:bg-purple-500/10 cursor-pointer flex justify-between items-center">
+                    <span class="text-xs font-semibold truncate pr-2">${f.name}</span>
+                    <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400 shrink-0">+ Añadir</span>
+                </div>
+            `).join('');
+        }
+
+        function addIngredientToRecipe(foodId) {
+            const food = appState.foods.find(f => f.id === foodId);
+            if (!food) return;
+            recipeDraftItems.push({ foodId, grams: food.unitGrams || 100 });
+            renderRecipeDraft();
+        }
+
+        function updateRecipeIngredientGrams(idx, val) {
+            recipeDraftItems[idx].grams = Math.max(1, parseInt(val) || 100);
+            renderRecipeDraft();
+        }
+
+        function removeRecipeIngredient(idx) {
+            recipeDraftItems.splice(idx, 1);
+            renderRecipeDraft();
+        }
+
+        function renderRecipeDraft() {
+            const container = document.getElementById('recipe-draft-items');
+            let totKcal = 0, totProt = 0, totCarb = 0, totFat = 0;
+
+            if (recipeDraftItems.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-1">Añade ingredientes desde el buscador de abajo.</p>`;
+            } else {
+                container.innerHTML = recipeDraftItems.map((it, idx) => {
+                    const f = appState.foods.find(x => x.id === it.foodId);
+                    if (!f) return '';
+                    const r = it.grams / 100;
+                    totKcal += f.kcal * r;
+                    totProt += f.prot * r;
+                    totCarb += f.carb * r;
+                    totFat += f.fat * r;
+                    return `
+                        <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 px-3 py-1.5 rounded-xl">
+                            <span class="text-xs font-semibold truncate flex-1">${f.name}</span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <input type="number" min="1" max="2000" value="${it.grams}" onchange="updateRecipeIngredientGrams(${idx}, this.value)" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-center">
+                                <span class="text-[10px] text-slate-400">g</span>
+                                <button onclick="removeRecipeIngredient(${idx})" class="p-1 text-rose-500">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('recipe-macro-summary').textContent = `${Math.round(totKcal)} kcal • ${Math.round(totProt)}g P • ${Math.round(totCarb)}g C • ${Math.round(totFat)}g G`;
+            lucide.createIcons();
+        }
+
+        function saveCustomRecipe() {
+            const name = document.getElementById('recipe-name-input').value.trim();
+            if (!name || recipeDraftItems.length === 0) {
+                showToast('Escribe un nombre y añade al menos 1 ingrediente');
+                return;
+            }
+
+            let totGrams = 0, totKcal = 0, totProt = 0, totCarb = 0, totFat = 0, totFiber = 0;
+            recipeDraftItems.forEach(it => {
+                const f = appState.foods.find(x => x.id === it.foodId);
+                if (!f) return;
+                const r = it.grams / 100;
+                totGrams += it.grams;
+                totKcal += f.kcal * r;
+                totProt += f.prot * r;
+                totCarb += f.carb * r;
+                totFat += f.fat * r;
+                totFiber += (f.fiber || 0) * r;
+            });
+
+            // Normalizamos a valores por 100g pero con unitName = 'receta completa' de totGrams
+            const factor100 = 100 / (totGrams || 100);
+            const newRecipeFood = {
+                id: 'recipe_' + Date.now(),
+                name: `🍲 ${name}`,
+                cat: 'Recetas Propias',
+                kcal: Math.round(totKcal * factor100),
+                prot: +(totProt * factor100).toFixed(1),
+                carb: +(totCarb * factor100).toFixed(1),
+                fat: +(totFat * factor100).toFixed(1),
+                fiber: +(totFiber * factor100).toFixed(1),
+                unitName: `receta (${totGrams}g)`,
+                unitGrams: totGrams,
+                defaultUnit: 'unit'
+            };
+
+            appState.foods.unshift(newRecipeFood);
+            saveState();
+            closeRecipeModal();
+            showToast(`Receta "${name}" guardada en tu catálogo`);
+        }
+
         // 10. PERFIL Y NAVEGACIÓN
         function populateProfileForm() {
             const p = appState.profile;
@@ -2143,6 +2377,36 @@
             document.getElementById('prof-target-weight').value = p.targetWeight;
             document.getElementById('prof-activity').value = p.activity;
             document.getElementById('prof-goal').value = p.goal;
+
+            const excl = appState.exclusions || {};
+            document.getElementById('excl-lactose').checked = !!excl.lactose;
+            document.getElementById('excl-gluten').checked = !!excl.gluten;
+            document.getElementById('excl-nuts').checked = !!excl.nuts;
+            document.getElementById('excl-fish').checked = !!excl.fish;
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            appState.profile = {
+                name: document.getElementById('prof-name').value,
+                sex: document.getElementById('prof-sex').value,
+                age: parseInt(document.getElementById('prof-age').value),
+                height: parseInt(document.getElementById('prof-height').value),
+                weight: parseFloat(document.getElementById('prof-weight').value),
+                targetWeight: parseFloat(document.getElementById('prof-target-weight').value),
+                activity: parseFloat(document.getElementById('prof-activity').value),
+                goal: document.getElementById('prof-goal').value
+            };
+            appState.exclusions = {
+                lactose: document.getElementById('excl-lactose').checked,
+                gluten: document.getElementById('excl-gluten').checked,
+                nuts: document.getElementById('excl-nuts').checked,
+                fish: document.getElementById('excl-fish').checked
+            };
+            calculateNutritionalTargets();
+            saveState();
+            renderAll();
+            showToast('Perfil y exclusiones guardados');
         }
 
         function saveProfile(e) {
@@ -2189,6 +2453,7 @@
             const picker = document.getElementById('date-picker');
             if (!picker) return;
             picker.value = appState.currentDate;
+            picker.dataset.lastAutoToday = appState.currentDate;
             updateHeaderDateLabel();
 
             picker.addEventListener('change', (e) => {
@@ -2201,7 +2466,7 @@
         }
 
         function updateHeaderDateLabel() {
-            const today = new Date().toISOString().split('T')[0];
+            const today = getLocalTodayStr();
             const label = document.getElementById('header-date');
             if (!label) return;
             if (appState.currentDate === today) {
