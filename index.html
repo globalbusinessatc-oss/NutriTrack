@@ -562,7 +562,9 @@
                     </div>
                     <!-- Filtro interactivo: Ver todos vs Solo los que voy a comprar -->
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold text-slate-500">Vista de compra:</span>
+                        <button type="button" onclick="toggleAllShoppingToBuy()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+                            Marcar / Desmarcar todos
+                        </button>
                         <button type="button" id="shop-filter-btn" onclick="toggleShoppingFilterMode()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center gap-1.5 transition-colors">
                             <i data-lucide="eye" class="w-3.5 h-3.5"></i> <span id="shop-filter-label">Mostrando todos</span>
                         </button>
@@ -1971,6 +1973,20 @@
             saveState();
             renderShopping();
             lucide.createIcons();
+            showToast(appState.shoppingOnlyToBuy ? 'Mostrando solo tu lista seleccionada' : 'Mostrando catálogo completo de compra');
+        }
+
+        function toggleAllShoppingToBuy() {
+            const anySelected = appState.shoppingList.some(i => i.toBuy !== false);
+            const nextState = !anySelected;
+            appState.shoppingList.forEach(i => {
+                i.toBuy = nextState;
+                if (!nextState) i.checked = false;
+            });
+            saveState();
+            renderShopping();
+            lucide.createIcons();
+            showToast(nextState ? 'Todos los productos marcados para comprar' : 'Lista desmarcada: selecciona los que vas a comprar');
         }
 
         function toggleItemToBuy(id) {
@@ -2008,11 +2024,11 @@
             const periodNames = { 1: 'Presupuesto Compra Semanal', 2: 'Presupuesto Compra Quincenal (×2)', 4: 'Presupuesto Compra Mensual (×4)' };
             document.getElementById('shop-period-label').textContent = periodNames[period] || 'Gasto Total';
 
-            const allItems = (appState.shoppingList || []).map(it => ({
-                ...it,
-                toBuy: it.toBuy !== false,
-                qty: it.qty || '1 ud'
-            }));
+            const allItems = (appState.shoppingList || []).map(it => {
+                if (it.toBuy === undefined) it.toBuy = true;
+                if (!it.qty) it.qty = '1 ud';
+                return it;
+            });
 
             // Solo sumamos al total los productos marcados para comprar (toBuy === true)
             const activeItems = allItems.filter(i => i.toBuy);
@@ -2068,8 +2084,8 @@
                                 <!-- Fila 1: Incluir en compra + Producto + Cantidad separada + Carrito -->
                                 <div class="flex items-center justify-between gap-1.5">
                                     <!-- Botón para marcar/desmarcar si entra en esta compra -->
-                                    <button onclick="toggleItemToBuy('${item.id}')" title="${item.toBuy ? 'Incluido en esta compra (toca para excluir)' : 'Excluido (toca para incluir)'}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition-colors ${item.toBuy ? 'bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
-                                        ${item.toBuy ? 'Comprar' : 'No'}
+                                    <button onclick="toggleItemToBuy('${item.id}')" title="${item.toBuy ? 'Incluido en esta compra (toca para quitar)' : 'No incluido (toca para elegir)'}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition-colors flex items-center gap-1 ${item.toBuy ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
+                                        ${item.toBuy ? '✓ Comprar' : '+ Elegir'}
                                     </button>
 
                                     <!-- Campo Producto -->
