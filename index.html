@@ -558,20 +558,28 @@
                     </div>
                     <div class="flex justify-between text-[11px] text-slate-500">
                         <span id="shop-items-count">0 productos</span>
-                        <span id="shop-checked-cost" class="font-semibold text-brand-600 dark:text-brand-400">Comprado: 0,00 €</span>
+                        <span id="shop-checked-cost" class="font-semibold text-brand-600 dark:text-brand-400">En carrito: 0,00 €</span>
+                    </div>
+                    <!-- Filtro interactivo: Ver todos vs Solo los que voy a comprar -->
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-slate-500">Vista de compra:</span>
+                        <button type="button" id="shop-filter-btn" onclick="toggleShoppingFilterMode()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> <span id="shop-filter-label">Mostrando todos</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Añadir producto manual rápido con tienda -->
+                <!-- Añadir producto manual rápido con cantidad y tienda -->
                 <form onsubmit="addShoppingItemManual(event)" class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2">
                     <div class="flex gap-2">
-                        <input type="text" id="shop-new-name" placeholder="Producto y cantidad (ej. Kiwi 7 uds)..." required class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
-                        <input type="number" step="0.01" id="shop-new-price" placeholder="Precio €" class="w-20 bg-slate-100 dark:bg-slate-800 rounded-xl px-2 py-2 text-xs font-bold text-center outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="text" id="shop-new-name" placeholder="Producto (ej. Kiwis)..." required class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="text" id="shop-new-qty" placeholder="Cant. (ej. 6 uds)" class="w-28 bg-slate-100 dark:bg-slate-800 rounded-xl px-2.5 py-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
                     <div class="flex gap-2">
-                        <input type="text" id="shop-new-store" placeholder="Dónde comprar (ej. Mercadona, Lidl...)" class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
-                        <button type="submit" class="bg-brand-600 text-white px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Añadir
+                        <input type="text" id="shop-new-store" placeholder="Dónde comprar (ej. Mercadona...)" class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                        <input type="number" step="0.01" id="shop-new-price" placeholder="Precio €" class="w-20 bg-slate-100 dark:bg-slate-800 rounded-xl px-2 py-2 text-xs font-bold text-center outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" class="bg-brand-600 text-white px-3.5 py-2 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </form>
@@ -934,78 +942,59 @@
             ]
         };
 
-        // LISTA DE COMPRA DETALLADA CON PRECIOS BASE Y ESTABLECIMIENTO EDITABLE (Total base: 104.12 €)
+        // LISTA DE COMPRA DETALLADA CON CAMPOS SEPARADOS (PRODUCTO, CANTIDAD, TIENDA, PRECIO)
         const DEFAULT_SHOPPING_ITEMS = [
-            // Proteínas (Subtotal: 37.45 €)
-            { id: 'sp1', cat: 'Proteínas', name: 'Pechuga de pollo (400 g)', price: 3.00, store: 'Mercadona', checked: false },
-            { id: 'sp2', cat: 'Proteínas', name: 'Pechuga de pavo (400 g)', price: 2.45, store: 'Mercadona', checked: false },
-            { id: 'sp3', cat: 'Proteínas', name: 'Carne de res magra (300 g)', price: 5.00, store: 'Carnicería', checked: false },
-            { id: 'sp4', cat: 'Proteínas', name: 'Salmón (200 g)', price: 3.00, store: 'Mercadona', checked: false },
-            { id: 'sp5', cat: 'Proteínas', name: 'Sardinas (200 g)', price: 2.09, store: 'Pescadería', checked: false },
-            { id: 'sp6', cat: 'Proteínas', name: 'Caballa (150 g)', price: 3.00, store: 'Pescadería', checked: false },
-            { id: 'sp7', cat: 'Proteínas', name: 'Atún al natural (2 latas)', price: 2.40, store: 'Mercadona', checked: false },
-            { id: 'sp8', cat: 'Proteínas', name: 'Merluza / pescado blanco (300 g)', price: 4.00, store: 'Mercadona', checked: false },
-            { id: 'sp9', cat: 'Proteínas', name: 'Bacalao (200 g)', price: 4.00, store: 'Mercadona', checked: false },
-            { id: 'sp10', cat: 'Proteínas', name: 'Huevos (10 unidades)', price: 2.55, store: 'Mercadona', checked: false },
-            { id: 'sp11', cat: 'Proteínas', name: 'Yogur griego natural (2 unidades)', price: 1.05, store: 'Lidl', checked: false },
-            { id: 'sp12', cat: 'Proteínas', name: 'Kéfir sin lactosa (500 ml)', price: 1.10, store: 'Mercadona', checked: false },
-            { id: 'sp13', cat: 'Proteínas', name: 'Leche entera sin lactosa (1 litro)', price: 0.91, store: 'Mercadona', checked: false },
-            { id: 'sp14', cat: 'Proteínas', name: 'Queso mozzarella (200 g)', price: 1.65, store: 'Lidl', checked: false },
-            { id: 'sp15', cat: 'Proteínas', name: 'Queso cottage (200 g)', price: 1.25, store: 'Lidl', checked: false },
+            // 1. Grasas y Semillas
+            { id: 'sg1', cat: '1. Grasas y Semillas', name: 'Aceite de oliva virgen extra', qty: '250 ml', price: 2.50, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sg2', cat: '1. Grasas y Semillas', name: 'Nueces', qty: '150 g', price: 1.80, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sg3', cat: '1. Grasas y Semillas', name: 'Crema de almendra 100 %', qty: '100 g', price: 2.50, store: 'Herbolario', toBuy: true, checked: false },
+            { id: 'sg4', cat: '1. Grasas y Semillas', name: 'Semillas de chía', qty: '100 g', price: 1.50, store: 'Mercadona', toBuy: true, checked: false },
 
-            // Carbohidratos (Subtotal: 11.77 €)
-            { id: 'sc1', cat: 'Carbohidratos', name: 'Arroz blanco (500 g)', price: 0.50, store: 'Mercadona', checked: false },
-            { id: 'sc2', cat: 'Carbohidratos', name: 'Avena (400 g)', price: 0.85, store: 'Mercadona', checked: false },
-            { id: 'sc3', cat: 'Carbohidratos', name: 'Pasta integral (si tolerada) (250 g)', price: 0.75, store: 'Mercadona', checked: false },
-            { id: 'sc4', cat: 'Carbohidratos', name: 'Pasta de arroz (250 g)', price: 1.00, store: 'Carrefour', checked: false },
-            { id: 'sc5', cat: 'Carbohidratos', name: 'Pasta de maíz (250 g)', price: 1.00, store: 'Mercadona', checked: false },
-            { id: 'sc6', cat: 'Carbohidratos', name: 'Patatas (750 g)', price: 0.75, store: 'Frutería', checked: false },
-            { id: 'sc7', cat: 'Carbohidratos', name: 'Boniato (500 g)', price: 0.75, store: 'Frutería', checked: false },
-            { id: 'sc8', cat: 'Carbohidratos', name: 'Pan de centeno (si tolerado) (250 g)', price: 1.15, store: 'Panadería', checked: false },
-            { id: 'sc9', cat: 'Carbohidratos', name: 'Pan de masa madre de espelta (250 g)', price: 0.57, store: 'Lidl', checked: false },
-            { id: 'sc10', cat: 'Carbohidratos', name: 'Quinoa (200 g)', price: 1.45, store: 'Mercadona', checked: false },
-            { id: 'sc11', cat: 'Carbohidratos', name: 'Calabaza (400 g)', price: 2.00, store: 'Frutería', checked: false },
-            { id: 'sc12', cat: 'Carbohidratos', name: 'Miel (si tolerada) (100 g)', price: 1.00, store: 'Herbolario', checked: false },
+            // 2. Proteínas
+            { id: 'sp1', cat: '2. Proteínas', name: 'Huevos', qty: '6 uds', price: 1.65, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp2', cat: '2. Proteínas', name: 'Pollo', qty: '500 g', price: 3.50, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp3', cat: '2. Proteínas', name: 'Pavo', qty: '500 g', price: 3.10, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp4', cat: '2. Proteínas', name: 'Carne de vacuno magra', qty: '300 g', price: 5.00, store: 'Carnicería', toBuy: true, checked: false },
+            { id: 'sp5', cat: '2. Proteínas', name: 'Salmón', qty: '300 g', price: 4.50, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp6', cat: '2. Proteínas', name: 'Sardinas', qty: '300 g', price: 2.80, store: 'Pescadería', toBuy: true, checked: false },
+            { id: 'sp7', cat: '2. Proteínas', name: 'Merluza', qty: '300 g', price: 4.00, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp8', cat: '2. Proteínas', name: 'Bacalao', qty: '250 g', price: 4.50, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp9', cat: '2. Proteínas', name: 'Yogur Griego', qty: '4 uds', price: 2.10, store: 'Lidl', toBuy: true, checked: false },
+            { id: 'sp10', cat: '2. Proteínas', name: 'Leche', qty: '1 L', price: 0.95, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sp11', cat: '2. Proteínas', name: 'Queso Cottage', qty: '200 g', price: 1.25, store: 'Lidl', toBuy: true, checked: false },
+            { id: 'sp12', cat: '2. Proteínas', name: 'Queso Mozzarella', qty: '200 g', price: 1.65, store: 'Lidl', toBuy: true, checked: false },
 
-            // Grasas, frutos secos y semillas (Subtotal: 12.11 €)
-            { id: 'sg1', cat: 'Grasas, frutos secos y semillas', name: 'Aceite de oliva virgen extra (150 ml)', price: 1.50, store: 'Mercadona', checked: false },
-            { id: 'sg2', cat: 'Grasas, frutos secos y semillas', name: 'Nueces comunes (100 g)', price: 1.20, store: 'Mercadona', checked: false },
-            { id: 'sg3', cat: 'Grasas, frutos secos y semillas', name: 'Almendras (50 g)', price: 1.00, store: 'Mercadona', checked: false },
-            { id: 'sg4', cat: 'Grasas, frutos secos y semillas', name: 'Crema de almendra 100 % (100 g)', price: 2.50, store: 'Herbolario', checked: false },
-            { id: 'sg5', cat: 'Grasas, frutos secos y semillas', name: 'Semillas de chía (50 g)', price: 1.00, store: 'Mercadona', checked: false },
-            { id: 'sg6', cat: 'Grasas, frutos secos y semillas', name: 'Aguacate (1 unidad)', price: 1.21, store: 'Frutería', checked: false },
-            { id: 'sg7', cat: 'Grasas, frutos secos y semillas', name: 'Coco deshidratado sin azúcar (30 g)', price: 1.25, store: 'Herbolario', checked: false },
-            { id: 'sg8', cat: 'Grasas, frutos secos y semillas', name: 'Chocolate negro 85 % (50 g)', price: 1.00, store: 'Mercadona', checked: false },
-            { id: 'sg9', cat: 'Grasas, frutos secos y semillas', name: 'Mantequilla (30 g)', price: 0.20, store: 'Mercadona', checked: false },
-            { id: 'sg10', cat: 'Grasas, frutos secos y semillas', name: 'Aceite de coco (30 ml)', price: 1.25, store: 'Herbolario', checked: false },
+            // 3. Carbohidratos
+            { id: 'sc1', cat: '3. Carbohidratos', name: 'Arroz', qty: '500 g', price: 0.65, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sc2', cat: '3. Carbohidratos', name: 'Avena', qty: '400 g', price: 0.85, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sc3', cat: '3. Carbohidratos', name: 'Pasta Integral', qty: '250 g', price: 0.80, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sc4', cat: '3. Carbohidratos', name: 'Pan Integral o Masa Madre', qty: '1 paq', price: 1.35, store: 'Panadería / Lidl', toBuy: true, checked: false },
+            { id: 'sc5', cat: '3. Carbohidratos', name: 'Patatas', qty: '750 g', price: 0.85, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sc6', cat: '3. Carbohidratos', name: 'Boniatos', qty: '500 g', price: 0.90, store: 'Frutería', toBuy: true, checked: false },
 
-            // Verduras (Subtotal: 7.65 €)
-            { id: 'sv1', cat: 'Verduras', name: 'Zanahorias (400 g)', price: 0.50, store: 'Frutería', checked: false },
-            { id: 'sv2', cat: 'Verduras', name: 'Espinacas (300 g)', price: 1.15, store: 'Mercadona', checked: false },
-            { id: 'sv3', cat: 'Verduras', name: 'Remolacha (250 g)', price: 1.00, store: 'Mercadona', checked: false },
-            { id: 'sv4', cat: 'Verduras', name: 'Berenjena (300 g)', price: 1.00, store: 'Frutería', checked: false },
-            { id: 'sv5', cat: 'Verduras', name: 'Judías verdes (si toleradas) (200 g)', price: 1.00, store: 'Frutería', checked: false },
-            { id: 'sv6', cat: 'Verduras', name: 'Pimiento rojo (2 unidades)', price: 1.00, store: 'Frutería', checked: false },
-            { id: 'sv7', cat: 'Verduras', name: 'Pepino (1 unidad)', price: 1.00, store: 'Frutería', checked: false },
-            { id: 'sv8', cat: 'Verduras', name: 'Calabaza (300 g)', price: 1.00, store: 'Frutería', checked: false },
+            // 4. Verduras
+            { id: 'sv1', cat: '4. Verduras', name: 'Zanahorias', qty: '400 g', price: 0.55, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sv2', cat: '4. Verduras', name: 'Espinacas', qty: '300 g', price: 1.15, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sv3', cat: '4. Verduras', name: 'Remolacha', qty: '300 g', price: 1.00, store: 'Mercadona', toBuy: true, checked: false },
+            { id: 'sv4', cat: '4. Verduras', name: 'Berenjena', qty: '300 g', price: 1.00, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sv5', cat: '4. Verduras', name: 'Pimentón', qty: '2 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sv6', cat: '4. Verduras', name: 'Pepino', qty: '2 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
 
-            // Frutas (Subtotal: 12.89 €)
-            { id: 'sf1', cat: 'Frutas', name: 'Kiwi verde (7 unidades)', price: 2.39, store: 'Frutería', checked: false },
-            { id: 'sf2', cat: 'Frutas', name: 'Plátanos (5 unidades)', price: 1.00, store: 'Frutería', checked: false },
-            { id: 'sf3', cat: 'Frutas', name: 'Manzana verde (si tolerada) (2 unidades)', price: 0.50, store: 'Frutería', checked: false },
-            { id: 'sf4', cat: 'Frutas', name: 'Fresas (250 g)', price: 2.00, store: 'Frutería', checked: false },
-            { id: 'sf5', cat: 'Frutas', name: 'Naranjas (4 unidades)', price: 4.00, store: 'Frutería', checked: false },
-            { id: 'sf6', cat: 'Frutas', name: 'Papaya (300 g)', price: 2.00, store: 'Frutería', checked: false },
-            { id: 'sf7', cat: 'Frutas', name: 'Uvas (200 g)', price: 1.00, store: 'Frutería', checked: false },
+            // 5. Frutas
+            { id: 'sf1', cat: '5. Frutas', name: 'Kiwis', qty: '6 uds', price: 2.20, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf2', cat: '5. Frutas', name: 'Plátanos', qty: '5 uds', price: 1.15, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf3', cat: '5. Frutas', name: 'Naranjas', qty: '4 uds', price: 2.00, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf4', cat: '5. Frutas', name: 'Papaya', qty: '400 g', price: 2.20, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf5', cat: '5. Frutas', name: 'Fresas', qty: '300 g', price: 2.20, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf6', cat: '5. Frutas', name: 'Manzana Verde', qty: '3 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf7', cat: '5. Frutas', name: 'Piña', qty: '1 ud', price: 2.30, store: 'Frutería', toBuy: true, checked: false },
+            { id: 'sf8', cat: '5. Frutas', name: 'Uvas', qty: '300 g', price: 1.50, store: 'Frutería', toBuy: true, checked: false },
 
-            // Suplementos y vitaminas (Subtotal: 22.25 €)
-            { id: 'ss1', cat: 'Suplementos y vitaminas', name: 'Whey Protein Isolate (Según dosis y envase)', price: 5.00, store: 'Online / Tienda', checked: false },
-            { id: 'ss2', cat: 'Suplementos y vitaminas', name: 'Creatina monohidrato (3–5 g diarios)', price: 5.00, store: 'Online / Tienda', checked: false },
-            { id: 'ss3', cat: 'Suplementos y vitaminas', name: 'Omega-3 EPA/DHA (Según producto)', price: 5.00, store: 'Farmacia / Online', checked: false },
-            { id: 'ss4', cat: 'Suplementos y vitaminas', name: 'Vitamina D3 (Según indicación)', price: 1.25, store: 'Farmacia / Online', checked: false },
-            { id: 'ss5', cat: 'Suplementos y vitaminas', name: 'Vitamina B12 (Según indicación)', price: 5.00, store: 'Farmacia / Online', checked: false },
-            { id: 'ss6', cat: 'Suplementos y vitaminas', name: 'Magnesio (Según producto)', price: 0.50, store: 'Farmacia / Online', checked: false },
-            { id: 'ss7', cat: 'Suplementos y vitaminas', name: 'Multivitamínico (Según producto)', price: 0.50, store: 'Farmacia / Online', checked: false }
+            // 6. Suplementos
+            { id: 'ss1', cat: '6. Suplementos', name: 'Whey Protein', qty: '1 dosis/sem', price: 5.00, store: 'Online / Tienda', toBuy: true, checked: false },
+            { id: 'ss2', cat: '6. Suplementos', name: 'Creatina', qty: '35 g/sem', price: 3.50, store: 'Online / Tienda', toBuy: true, checked: false },
+            { id: 'ss3', cat: '6. Suplementos', name: 'Vitaminas', qty: '7 caps/sem', price: 2.50, store: 'Farmacia / Online', toBuy: true, checked: false },
+            { id: 'ss4', cat: '6. Suplementos', name: 'Magnesio', qty: '7 caps/sem', price: 1.50, store: 'Farmacia / Online', toBuy: true, checked: false }
         ];
 
         // PROTOCOLO DE SUPLEMENTACIÓN PRECARGADO
@@ -1027,6 +1016,7 @@
             dietType: 'balanced',
             customWeeklyPlan: JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE)),
             shoppingPeriod: 1, // 1 = Semanal, 2 = Quincenal, 4 = Mensual
+            shoppingOnlyToBuy: false, // false = ver todos, true = ocultar los que no se van a comprar
             weeklyBudget: 110.00,
             exclusions: {
                 lactose: false,
@@ -1953,9 +1943,11 @@
                 return {
                     id: 'plan_shop_' + i,
                     cat: entry.food.cat,
-                    name: `${entry.food.name} (${qtyLabel})`,
+                    name: entry.food.name,
+                    qty: qtyLabel,
                     price: estPrice,
                     store: 'Mercadona',
+                    toBuy: true,
                     checked: false
                 };
             });
@@ -1966,11 +1958,30 @@
         }
 
         function loadDefaultHabitualShopping() {
-            appState.shoppingList = DEFAULT_SHOPPING_ITEMS.map(item => ({ ...item, checked: false }));
+            appState.shoppingList = DEFAULT_SHOPPING_ITEMS.map(item => ({ ...item, toBuy: true, checked: false }));
+            appState.shoppingOnlyToBuy = false;
             saveState();
             renderShopping();
             lucide.createIcons();
-            showToast('Lista completa restaurada (104,12 € base)');
+            showToast('Lista completa restaurada con tus 6 categorías');
+        }
+
+        function toggleShoppingFilterMode() {
+            appState.shoppingOnlyToBuy = !appState.shoppingOnlyToBuy;
+            saveState();
+            renderShopping();
+            lucide.createIcons();
+        }
+
+        function toggleItemToBuy(id) {
+            const item = appState.shoppingList.find(i => i.id === id);
+            if (item) {
+                item.toBuy = item.toBuy === false ? true : false;
+                if (!item.toBuy) item.checked = false;
+                saveState();
+                renderShopping();
+                lucide.createIcons();
+            }
         }
 
         function renderShopping() {
@@ -1981,34 +1992,67 @@
             const periodSelect = document.getElementById('shop-period-select');
             if (periodSelect) periodSelect.value = period;
 
-            const periodNames = { 1: 'Gasto Total Semanal', 2: 'Gasto Total Quincenal (×2)', 4: 'Gasto Total Mensual (×4)' };
+            const onlyToBuy = !!appState.shoppingOnlyToBuy;
+            const filterBtn = document.getElementById('shop-filter-btn');
+            const filterLabel = document.getElementById('shop-filter-label');
+            if (filterBtn && filterLabel) {
+                if (onlyToBuy) {
+                    filterBtn.className = "text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-600 text-white flex items-center gap-1.5 shadow-sm transition-colors";
+                    filterLabel.textContent = "Solo seleccionados (Filtrado)";
+                } else {
+                    filterBtn.className = "text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center gap-1.5 transition-colors";
+                    filterLabel.textContent = "Mostrando todos";
+                }
+            }
+
+            const periodNames = { 1: 'Presupuesto Compra Semanal', 2: 'Presupuesto Compra Quincenal (×2)', 4: 'Presupuesto Compra Mensual (×4)' };
             document.getElementById('shop-period-label').textContent = periodNames[period] || 'Gasto Total';
 
-            const list = appState.shoppingList || [];
-            const baseTotal = list.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+            const allItems = (appState.shoppingList || []).map(it => ({
+                ...it,
+                toBuy: it.toBuy !== false,
+                qty: it.qty || '1 ud'
+            }));
+
+            // Solo sumamos al total los productos marcados para comprar (toBuy === true)
+            const activeItems = allItems.filter(i => i.toBuy);
+            const baseTotal = activeItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
             const totalCost = baseTotal * period;
-            const checkedCost = list.filter(i => i.checked).reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0) * period;
+            const checkedCost = activeItems.filter(i => i.checked).reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0) * period;
             const budget = (appState.weeklyBudget || 110.00) * period;
 
             document.getElementById('shop-total-cost').textContent = `${totalCost.toFixed(2).replace('.', ',')} €`;
             document.getElementById('shop-budget-display').textContent = budget.toFixed(2).replace('.', ',');
-            document.getElementById('shop-items-count').textContent = `${list.filter(i => i.checked).length}/${list.length} comprados`;
-            document.getElementById('shop-checked-cost').textContent = `Comprado: ${checkedCost.toFixed(2).replace('.', ',')} €`;
+            document.getElementById('shop-items-count').textContent = `${activeItems.filter(i => i.checked).length}/${activeItems.length} en carrito`;
+            document.getElementById('shop-checked-cost').textContent = `En carrito: ${checkedCost.toFixed(2).replace('.', ',')} €`;
 
             const pct = Math.min(100, Math.round((totalCost / budget) * 100));
             const bar = document.getElementById('shop-budget-bar');
             bar.style.width = `${pct}%`;
             bar.className = totalCost > budget ? "h-full bg-rose-500 rounded-full transition-all duration-300" : "h-full bg-brand-500 rounded-full transition-all duration-300";
 
+            // Filtrar si el usuario activó "Solo seleccionados"
+            const visibleList = onlyToBuy ? activeItems : allItems;
+
+            if (visibleList.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 text-center border border-slate-100 dark:border-slate-800 space-y-2">
+                        <p class="text-xs font-bold text-slate-500">No tienes productos marcados para comprar hoy.</p>
+                        <button onclick="toggleShoppingFilterMode()" class="text-xs font-bold text-brand-600 underline">Mostrar todos los productos</button>
+                    </div>
+                `;
+                return;
+            }
+
             // Agrupar por categoría
-            const grouped = list.reduce((acc, item) => {
+            const grouped = visibleList.reduce((acc, item) => {
                 if (!acc[item.cat]) acc[item.cat] = [];
                 acc[item.cat].push(item);
                 return acc;
             }, {});
 
             container.innerHTML = Object.entries(grouped).map(([cat, items]) => {
-                const catSubtotal = items.reduce((s, it) => s + (parseFloat(it.price) || 0), 0) * period;
+                const catSubtotal = items.filter(it => it.toBuy).reduce((s, it) => s + (parseFloat(it.price) || 0), 0) * period;
                 return `
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-2">
                     <div class="flex justify-between items-center">
@@ -2018,20 +2062,30 @@
                     <div class="divide-y divide-slate-100 dark:divide-slate-800">
                         ${items.map(item => {
                             const displayPrice = ((parseFloat(item.price) || 0) * period).toFixed(2);
+                            const rowOpacity = item.toBuy ? '' : 'opacity-45';
                             return `
-                            <div class="py-2.5 first:pt-1 last:pb-0 space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <button onclick="toggleShoppingItem('${item.id}')" class="flex items-center gap-2 text-left shrink-0">
-                                        <div class="w-5 h-5 rounded-lg border flex items-center justify-center transition-colors ${item.checked ? 'bg-brand-500 border-brand-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
-                                            ${item.checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
-                                        </div>
+                            <div class="py-2.5 first:pt-1 last:pb-0 space-y-1.5 transition-opacity ${rowOpacity}">
+                                <!-- Fila 1: Incluir en compra + Producto + Cantidad separada + Carrito -->
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <!-- Botón para marcar/desmarcar si entra en esta compra -->
+                                    <button onclick="toggleItemToBuy('${item.id}')" title="${item.toBuy ? 'Incluido en esta compra (toca para excluir)' : 'Excluido (toca para incluir)'}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition-colors ${item.toBuy ? 'bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
+                                        ${item.toBuy ? 'Comprar' : 'No'}
                                     </button>
-                                    <input type="text" value="${item.name}" onchange="updateShoppingField('${item.id}', 'name', this.value)" class="flex-1 min-w-0 bg-transparent text-xs font-semibold outline-none focus:bg-slate-100 dark:focus:bg-slate-800 rounded px-1 ${item.checked ? 'line-through text-slate-400' : ''}">
-                                    <button onclick="deleteShoppingItem('${item.id}')" class="p-1 text-slate-400 hover:text-rose-500 shrink-0">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+                                    <!-- Campo Producto -->
+                                    <input type="text" value="${item.name}" onchange="updateShoppingField('${item.id}', 'name', this.value)" class="flex-1 min-w-0 bg-transparent text-xs font-bold outline-none focus:bg-slate-100 dark:focus:bg-slate-800 rounded px-1 ${item.checked ? 'line-through text-slate-400' : ''}">
+
+                                    <!-- Campo Cantidad Separado -->
+                                    <input type="text" value="${item.qty}" placeholder="Cant." onchange="updateShoppingField('${item.id}', 'qty', this.value)" class="w-20 bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-center text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-brand-500 shrink-0">
+
+                                    <!-- Checkbox En Carrito -->
+                                    <button onclick="toggleShoppingItem('${item.id}')" title="Marcar como ya echado al carrito" class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${item.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                                        ${item.checked ? '<i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>' : ''}
                                     </button>
                                 </div>
-                                <div class="flex items-center justify-between gap-2 pl-7">
+
+                                <!-- Fila 2: Supermercado + Precio real + Eliminar -->
+                                <div class="flex items-center justify-between gap-2 pl-12">
                                     <div class="flex items-center gap-1 flex-1 min-w-0">
                                         <i data-lucide="store" class="w-3 h-3 text-slate-400 shrink-0"></i>
                                         <input type="text" value="${item.store || ''}" placeholder="Supermercado..." onchange="updateShoppingField('${item.id}', 'store', this.value)" class="w-full bg-slate-50 dark:bg-slate-800/70 rounded-md px-2 py-0.5 text-[11px] text-slate-600 dark:text-slate-300 outline-none focus:ring-1 focus:ring-brand-500">
@@ -2039,6 +2093,9 @@
                                     <div class="flex items-center gap-1 shrink-0">
                                         <input type="number" step="0.01" value="${displayPrice}" onchange="updateShoppingPrice('${item.id}', this.value)" class="w-16 bg-slate-100 dark:bg-slate-800 rounded-md px-1.5 py-0.5 text-xs font-bold text-right outline-none focus:ring-1 focus:ring-brand-500">
                                         <span class="text-[11px] font-bold text-slate-400">€</span>
+                                        <button onclick="deleteShoppingItem('${item.id}')" class="p-1 text-slate-400 hover:text-rose-500 ml-0.5">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -2052,6 +2109,7 @@
             const item = appState.shoppingList.find(i => i.id === id);
             if (item) {
                 item.checked = !item.checked;
+                if (item.checked) item.toBuy = true;
                 saveState();
                 renderShopping();
                 lucide.createIcons();
@@ -2089,6 +2147,7 @@
         function addShoppingItemManual(e) {
             e.preventDefault();
             const name = document.getElementById('shop-new-name').value.trim();
+            const qty = document.getElementById('shop-new-qty').value.trim() || '1 ud';
             const enteredPrice = parseFloat(document.getElementById('shop-new-price').value) || 0;
             const store = document.getElementById('shop-new-store').value.trim() || 'Supermercado';
             const period = appState.shoppingPeriod || 1;
@@ -2098,8 +2157,10 @@
                 id: 'shop_' + Date.now(),
                 cat: 'Añadidos Manuales',
                 name,
+                qty,
                 price: +(enteredPrice / period).toFixed(4),
                 store,
+                toBuy: true,
                 checked: false
             });
             saveState();
