@@ -46,12 +46,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Estilos personalizados para experiencia nativa móvil */
         body {
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
         }
-        /* Ocultar barra de scroll pero permitir desplazamiento */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -59,7 +57,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Animaciones suaves */
         .fade-in {
             animation: fadeIn 0.2s ease-out forwards;
         }
@@ -71,7 +68,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white pb-24">
 
-    <!-- Contenedor Principal (Simula ancho móvil en escritorio, 100% en móvil) -->
     <div id="app" class="max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-slate-950 relative shadow-2xl shadow-slate-200/50 dark:shadow-none flex flex-col">
 
         <!-- Header Superior -->
@@ -87,17 +83,14 @@
             </div>
             
             <div class="flex items-center gap-2">
-                <!-- Selector rápido de fecha -->
                 <input type="date" id="date-picker" class="text-xs bg-slate-100 dark:bg-slate-800 border-none rounded-lg px-2 py-1.5 font-medium text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-brand-500 outline-none">
-                
-                <!-- Botón Tema Oscuro/Claro -->
                 <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Cambiar tema">
                     <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
                 </button>
             </div>
         </header>
 
-        <!-- Notificación Toast (Reemplaza alert()) -->
+        <!-- Notificación Toast -->
         <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm pointer-events-none flex flex-col gap-2"></div>
 
         <!-- ÁREA DE CONTENIDO DINÁMICO -->
@@ -105,15 +98,12 @@
 
             <!-- ================= VISTA 1: INICIO (DASHBOARD) ================= -->
             <section id="view-dashboard" class="space-y-5 fade-in">
-                
-                <!-- Tarjeta Principal: Resumen Calórico y Nutrition Score -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-100 dark:border-slate-800">
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Resumen Diario</span>
                             <h2 class="text-2xl font-extrabold mt-0.5"><span id="dash-kcal-consumed">0</span> <span class="text-sm font-medium text-slate-400">/ <span id="dash-kcal-target">2000</span> kcal</span></h2>
                         </div>
-                        <!-- Daily Nutrition Score Badge -->
                         <div class="flex flex-col items-end">
                             <div class="flex items-center gap-1.5 bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 px-3 py-1.5 rounded-2xl">
                                 <i data-lucide="award" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
@@ -122,7 +112,6 @@
                         </div>
                     </div>
 
-                    <!-- Barra de Progreso Calorías -->
                     <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
                         <div id="dash-kcal-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
@@ -131,9 +120,7 @@
                         <span id="dash-kcal-percent">0%</span>
                     </div>
 
-                    <!-- Grid de Macronutrientes -->
                     <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                        <!-- Proteínas -->
                         <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
                                 <span>Proteína</span>
@@ -145,7 +132,6 @@
                             </div>
                         </div>
 
-                        <!-- Carbohidratos -->
                         <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl">
                             <div class="flex items-center justify-between text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">
                                 <span>Carbos</span>
@@ -157,7 +143,6 @@
                             </div>
                         </div>
 
-                        <!-- Grasas -->
                         <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl">
                             <div class="flex items-center justify-between text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">
                                 <span>Grasas</span>
@@ -170,7 +155,6 @@
                         </div>
                     </div>
 
-                    <!-- Fibra -->
                     <div class="mt-3 flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/50 px-3 py-2 rounded-xl">
                         <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                             <i data-lucide="sprout" class="w-3.5 h-3.5 text-emerald-500"></i> Fibra dietética
@@ -179,7 +163,7 @@
                     </div>
                 </div>
 
-                <!-- Módulo de Hidratación Rápida -->
+                <!-- Hidratación -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-100 dark:border-slate-800">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
@@ -211,7 +195,7 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta Resumen Rápido: Evolución Corporal y Suplementos -->
+                <!-- Tarjeta Resumen Rápido -->
                 <div class="grid grid-cols-2 gap-3">
                     <div onclick="switchTab('progress')" class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 cursor-pointer hover:border-brand-500/40 transition-all active:scale-95">
                         <div class="flex items-center justify-between mb-2">
@@ -238,7 +222,7 @@
                     </div>
                 </div>
 
-                <!-- Asistente de Recomendaciones Automáticas (Reglas) -->
+                <!-- Recomendación Inteligente -->
                 <div class="bg-gradient-to-br from-brand-500/10 to-emerald-500/5 dark:from-brand-500/20 dark:to-slate-900 rounded-3xl p-4 border border-brand-500/20">
                     <div class="flex items-start gap-3">
                         <div class="w-8 h-8 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -253,7 +237,6 @@
                     </div>
                 </div>
 
-                <!-- Botón Acceso Rápido a Registrar Comida -->
                 <button onclick="openFoodModal('Desayuno')" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all active:scale-95">
                     <i data-lucide="plus-circle" class="w-5 h-5"></i> Registrar Alimento Rápido
                 </button>
@@ -273,7 +256,6 @@
                     </div>
                 </div>
 
-                <!-- Módulo Independiente de Suplementación Diaria -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-amber-200/70 dark:border-amber-500/20 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -292,10 +274,8 @@
                     <div id="diary-supplements-list" class="space-y-2"></div>
                 </div>
 
-                <!-- Contenedor donde se renderizan las 4 comidas del día -->
                 <div id="diary-meals-container" class="space-y-4"></div>
             </section>
-
 
             <!-- ================= VISTA 3: PROGRESO CORPORAL ================= -->
             <section id="view-progress" class="hidden space-y-5 fade-in">
@@ -306,7 +286,6 @@
                     </button>
                 </div>
 
-                <!-- Resumen de Peso -->
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
                         <span class="text-[11px] text-slate-400 font-medium block">Actual</span>
@@ -322,7 +301,6 @@
                     </div>
                 </div>
 
-                <!-- Registrar Nuevo Peso -->
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800">
                     <h3 class="text-sm font-bold mb-3">Registrar Pesaje</h3>
                     <div class="flex gap-2">
@@ -333,21 +311,16 @@
                     </div>
                 </div>
 
-                <!-- Gráfico Visual SVG de Evolución -->
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800">
                     <h3 class="text-sm font-bold mb-2">Tendencia de Peso</h3>
-                    <div id="weight-chart-container" class="w-full h-44 flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-2">
-                        <!-- SVG generado dinámicamente -->
-                    </div>
+                    <div id="weight-chart-container" class="w-full h-44 flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-2"></div>
                 </div>
 
-                <!-- Historial de Registros -->
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800">
                     <h3 class="text-sm font-bold mb-3">Historial de Registros</h3>
                     <div id="weight-history-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
                 </div>
             </section>
-
 
             <!-- ================= VISTA 4: PERFIL Y MOTOR NUTRICIONAL ================= -->
             <section id="view-profile" class="hidden space-y-5 fade-in">
@@ -357,7 +330,6 @@
                 </div>
 
                 <form id="profile-form" onsubmit="saveProfile(event)" class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-100 dark:border-slate-800 space-y-4">
-                    
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Nombre</label>
                         <input type="text" id="prof-name" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
@@ -380,15 +352,15 @@
                     <div class="grid grid-cols-3 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-500 mb-1">Altura (cm)</label>
-                            <input type="number" id="prof-height" min="120" max="230" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                            <input type="number" id="prof-height" min="120" max="230" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-500 mb-1">Peso (kg)</label>
-                            <input type="number" step="0.1" id="prof-weight" min="35" max="250" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                            <input type="number" step="0.1" id="prof-weight" min="35" max="250" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-500 mb-1">Objetivo (kg)</label>
-                            <input type="number" step="0.1" id="prof-target-weight" min="35" max="250" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
+                            <input type="number" step="0.1" id="prof-target-weight" min="35" max="250" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
                         </div>
                     </div>
 
@@ -404,11 +376,12 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Objetivo Nutricional</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Objetivo Nutricional (4 Modalidades)</label>
                         <select id="prof-goal" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-brand-500">
-                            <option value="lose">Perder grasa (-400 kcal)</option>
-                            <option value="maintain">Mantener peso (TDEE exacto)</option>
-                            <option value="gain">Ganar masa muscular (+300 kcal)</option>
+                            <option value="lose">1. Perder grasa (Déficit moderado)</option>
+                            <option value="gain_muscle">2. Ganar masa muscular (Superávit + Proteína)</option>
+                            <option value="gain_weight">3. Ganar peso (Superávit densidad calórica)</option>
+                            <option value="maintain">4. Mantener peso (TDEE exacto)</option>
                         </select>
                     </div>
 
@@ -436,11 +409,11 @@
                     </div>
 
                     <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all active:scale-95">
-                        Recalcular Plan Nutricional
+                        Guardar y Recalcular
                     </button>
                 </form>
 
-                <!-- Desglose Transparente del Motor de Cálculo -->
+                <!-- Desglose Transparente -->
                 <div class="bg-slate-100 dark:bg-slate-900/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs space-y-2">
                     <h4 class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                         <i data-lucide="calculator" class="w-4 h-4 text-brand-500"></i> Transparencia de Cálculos
@@ -462,7 +435,7 @@
                     </p>
                 </div>
 
-                <!-- Gestión de Datos (RGPD / Exportación) -->
+                <!-- Gestión de Datos -->
                 <div class="flex gap-2">
                     <button onclick="exportData()" class="flex-1 py-2.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-50">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar JSON
@@ -473,54 +446,196 @@
                 </div>
             </section>
 
-            <!-- ================= VISTA 5: PLANIFICACIÓN SEMANAL ================= -->
+            <!-- ================= VISTA 5: MÓDULO PLAN v1.1 (4 PASOS + COMPATIBILIDAD + SII + 5 TOMAS) ================= -->
             <section id="view-plan" class="hidden space-y-4 fade-in">
+                <!-- Cabecera del Módulo PLAN -->
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-lg font-extrabold">Planificación Semanal</h2>
-                        <p class="text-xs text-slate-400">Menú adaptado o personalizado</p>
+                        <div class="flex items-center gap-1.5">
+                            <h2 class="text-lg font-extrabold">Planificación</h2>
+                            <span class="text-[10px] font-bold bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded-full">v1.1</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Configuración guiada y menú semanal</p>
                     </div>
-                    <button onclick="generateShoppingListFromPlan()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition-all shrink-0">
-                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> A Compras
+                    <button onclick="openPlanWizard()" class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Configurar Plan
                     </button>
                 </div>
 
-                <!-- Selector de Enfoque Dietético -->
-                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                            <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i> Enfoque:
-                        </span>
-                        <select id="plan-diet-type" onchange="changeDietType()" class="bg-slate-100 dark:bg-slate-800 text-xs font-bold rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
-                            <option value="balanced">Equilibrada / Sin Lactosa</option>
-                            <option value="high_protein">Alta en Proteínas</option>
-                            <option value="mediterranean">Mediterránea Clásica</option>
-                            <option value="low_carb">Baja en Carbohidratos</option>
-                            <option value="custom">⭐ Dieta Personalizada</option>
-                        </select>
+                <!-- Navegación rápida del Flujo de 4 Pasos -->
+                <div id="plan-wizard-panel" class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+                    <!-- Indicador de 4 Pasos -->
+                    <div class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl">
+                        <button type="button" onclick="setPlanWizardStep(1)" id="step-btn-1" class="plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-bold text-center transition-all">1. Objetivo</button>
+                        <button type="button" onclick="setPlanWizardStep(2)" id="step-btn-2" class="plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-bold text-center transition-all">2. Enfoque</button>
+                        <button type="button" onclick="setPlanWizardStep(3)" id="step-btn-3" class="plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-bold text-center transition-all">3. Salud/SII</button>
+                        <button type="button" onclick="setPlanWizardStep(4)" id="step-btn-4" class="plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-bold text-center transition-all">4. Generar</button>
                     </div>
-                    <div id="custom-plan-banner" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                        <span class="text-[11px] text-brand-600 dark:text-brand-400 font-semibold">Modo edición activo: personaliza tus platos</span>
-                        <button onclick="cloneCurrentToCustom()" class="text-[11px] font-bold bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg hover:bg-slate-200">
-                            Restaurar Base
+
+                    <!-- PASO 1: SELECCIONAR OBJETIVO (4 OBJETIVOS INDEPENDIENTES) -->
+                    <div id="plan-step-1" class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Paso 1: Objetivo Nutricional</h3>
+                            <span id="plan-step1-kcal-badge" class="text-xs font-extrabold text-brand-600 dark:text-brand-400">2000 kcal/día</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2" id="plan-objectives-grid"></div>
+                        
+                        <!-- Ajuste energético configurable (Déficit / Superávit) -->
+                        <div id="plan-delta-config" class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                                <span id="plan-delta-label" class="font-semibold text-slate-600 dark:text-slate-300">Ajuste energético:</span>
+                                <span id="plan-delta-value" class="font-extrabold text-brand-600 dark:text-brand-400">-400 kcal</span>
+                            </div>
+                            <input type="range" id="plan-delta-slider" min="150" max="650" step="50" value="400" oninput="onPlanDeltaChange(this.value)" class="w-full accent-brand-600">
+                            <p id="plan-delta-hint" class="text-[10px] text-slate-400">Déficit moderado para reducir grasa preservando masa muscular.</p>
+                        </div>
+
+                        <button type="button" onclick="setPlanWizardStep(2)" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+                            Siguiente: Elegir Enfoque <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
+                    </div>
+
+                    <!-- PASO 2: SELECCIONAR ENFOQUE NUTRICIONAL (5 ENFOQUES) + MOTOR COMPATIBILIDAD -->
+                    <div id="plan-step-2" class="hidden space-y-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Paso 2: Enfoque Nutricional</h3>
+                        <div class="space-y-2" id="plan-approaches-list"></div>
+
+                        <!-- Configuración específica según enfoque (ej. Low Carb o Personalizada) -->
+                        <div id="plan-approach-params" class="hidden bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl space-y-2.5 border border-slate-200/70 dark:border-slate-700"></div>
+
+                        <!-- Banner del Motor de Compatibilidad Inteligente -->
+                        <div id="plan-compatibility-box" class="p-3 rounded-2xl border text-xs space-y-1"></div>
+
+                        <div class="flex gap-2">
+                            <button type="button" onclick="setPlanWizardStep(1)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Atrás</button>
+                            <button type="button" onclick="setPlanWizardStep(3)" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+                                Siguiente: Adaptaciones <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: ADAPTACIONES INDIVIDUALES (ALERGIAS, INTOLERANCIAS, SII/FODMAP) -->
+                    <div id="plan-step-3" class="hidden space-y-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Paso 3: Adaptaciones y Seguridad</h3>
+                        
+                        <!-- Sincronización con Alergias/Intolerancias del Perfil -->
+                        <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl space-y-2">
+                            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">Alergias e Intolerancias Activas (Prioridad Máxima)</span>
+                            <div class="grid grid-cols-2 gap-1.5 text-xs">
+                                <label class="flex items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <input type="checkbox" id="plan-excl-lactose" onchange="syncPlanExclusions()" class="rounded text-brand-600">
+                                    <span class="font-medium">Sin Lactosa</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <input type="checkbox" id="plan-excl-gluten" onchange="syncPlanExclusions()" class="rounded text-brand-600">
+                                    <span class="font-medium">Sin Gluten</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <input type="checkbox" id="plan-excl-nuts" onchange="syncPlanExclusions()" class="rounded text-brand-600">
+                                    <span class="font-medium">Alergia Frutos Secos</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <input type="checkbox" id="plan-excl-fish" onchange="syncPlanExclusions()" class="rounded text-brand-600">
+                                    <span class="font-medium">Alergia Pescado</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Módulo Específico: Síndrome del Intestino Irritable (SII) y FODMAP -->
+                        <div class="bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 p-3 rounded-2xl space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="plan-ibs-enabled" onchange="togglePlanIBS()" class="rounded text-amber-600">
+                                    <span class="text-xs font-extrabold text-amber-900 dark:text-amber-300">Tengo SII (Colon Irritable)</span>
+                                </label>
+                                <span class="text-[10px] font-bold bg-amber-200/70 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-full">Digestivo</span>
+                            </div>
+
+                            <div id="plan-ibs-details" class="hidden space-y-2 pt-1 border-t border-amber-200/60 dark:border-amber-500/20 text-xs">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Subtipo SII</label>
+                                        <select id="plan-ibs-subtype" onchange="savePlanAdaptations()" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 text-xs font-semibold outline-none">
+                                            <option value="SII-D">SII-D (Diarrea)</option>
+                                            <option value="SII-E">SII-E (Estreñimiento)</option>
+                                            <option value="SII-M">SII-M (Mixto)</option>
+                                            <option value="SII-NC">No clasificado</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Fase FODMAP</label>
+                                        <select id="plan-ibs-phase" onchange="savePlanAdaptations()" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 text-xs font-semibold outline-none">
+                                            <option value="none">Sin restricción FODMAP</option>
+                                            <option value="restriction">1. Restricción temporal (2-6 sem)</option>
+                                            <option value="reintroduction">2. Reintroducción guiada</option>
+                                            <option value="personalization">3. Personalización tolerada</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Desencadenantes o notas digestivas</label>
+                                    <input type="text" id="plan-ibs-triggers" onchange="savePlanAdaptations()" placeholder="Ej. Ajo, cebolla, manzana, exceso de fibra..." class="w-full bg-white dark:bg-slate-900 rounded-lg px-2.5 py-1.5 text-xs outline-none">
+                                </div>
+                                <p class="text-[10px] text-amber-800 dark:text-amber-300 leading-snug">
+                                    ℹ️ La restricción baja en FODMAP es temporal y adaptada a tus tolerancias; no excluye automáticamente todos los alimentos saludables.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Número de comidas diarias -->
+                        <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl">
+                            <span class="text-xs font-bold">Comidas diarias en el menú:</span>
+                            <select id="plan-meals-count" onchange="savePlanMealsCount()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none">
+                                <option value="3">3 comidas (Desayuno, Almuerzo, Cena)</option>
+                                <option value="4">4 comidas (+ Merienda)</option>
+                                <option value="5" selected>5 comidas (Todas las tomas)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button type="button" onclick="setPlanWizardStep(2)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Atrás</button>
+                            <button type="button" onclick="setPlanWizardStep(4)" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+                                Revisar y Generar <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 4: CONFIRMAR Y GENERAR MENÚ SEMANAL -->
+                    <div id="plan-step-4" class="hidden space-y-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Paso 4: Generación de Menú Semanal</h3>
+                        <div id="plan-generation-summary" class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl text-xs space-y-1.5 border border-slate-200/70 dark:border-slate-700"></div>
+                        
+                        <div class="flex gap-2">
+                            <button type="button" onclick="setPlanWizardStep(3)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Atrás</button>
+                            <button type="button" onclick="confirmAndGenerateWeeklyPlan()" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+                                <i data-lucide="wand-2" class="w-4 h-4"></i> Generar y Guardar Plan Semanal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Activo del Plan Confirmado + Acciones Rápidas -->
+                <div class="bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 rounded-2xl p-3 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-brand-900 dark:text-brand-300" id="plan-active-badge">Plan Activo: Equilibrada • Perder grasa</span>
+                        <button onclick="generateShoppingListFromPlan()" class="text-[11px] font-extrabold text-brand-700 dark:text-brand-300 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1">
+                            <i data-lucide="shopping-cart" class="w-3 h-3"></i> Sincronizar Compras
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] text-brand-800 dark:text-brand-400">
+                        <span>Meta diaria: <strong id="plan-target-summary">2000 kcal</strong></span>
+                        <span>Menú del día: <strong id="plan-day-macros">0 kcal</strong></span>
                     </div>
                 </div>
 
                 <!-- Selector de Día de la Semana (Lunes a Domingo) -->
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="plan-days-tabs"></div>
 
-                <!-- Resumen Nutricional del Día Planificado -->
-                <div id="plan-day-summary" class="bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 rounded-2xl p-3 flex justify-between items-center text-xs">
-                    <span class="font-bold text-brand-800 dark:text-brand-300">Total del día planificado:</span>
-                    <span id="plan-day-macros" class="font-extrabold text-brand-700 dark:text-brand-400">0 kcal • 0g P</span>
-                </div>
-
-                <!-- Comidas del Día Seleccionado -->
+                <!-- Comidas del Día Seleccionado (Hasta 5 tomas con preparación, macros y sustitución) -->
                 <div id="plan-meals-container" class="space-y-3"></div>
             </section>
 
-            <!-- ================= VISTA 6: LISTA DE COMPRAS Y PRESUPUESTO ================= -->
+            <!-- ================= VISTA 6: LISTA DE COMPRAS Y PRESUPUESTO (INTACTA) ================= -->
             <section id="view-shopping" class="hidden space-y-4 fade-in">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -539,7 +654,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta de Presupuesto por Periodo en Euros -->
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
                     <div class="flex justify-between items-center">
                         <div>
@@ -560,7 +674,6 @@
                         <span id="shop-items-count">0 productos</span>
                         <span id="shop-checked-cost" class="font-semibold text-brand-600 dark:text-brand-400">En carrito: 0,00 €</span>
                     </div>
-                    <!-- Filtro interactivo: Ver todos vs Solo los que voy a comprar -->
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <button type="button" onclick="toggleAllShoppingToBuy()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors">
                             Marcar / Desmarcar todos
@@ -571,7 +684,6 @@
                     </div>
                 </div>
 
-                <!-- Añadir producto manual rápido con cantidad y tienda -->
                 <form onsubmit="addShoppingItemManual(event)" class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2">
                     <div class="flex gap-2">
                         <input type="text" id="shop-new-name" placeholder="Producto (ej. Kiwis)..." required class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-brand-500">
@@ -586,13 +698,12 @@
                     </div>
                 </form>
 
-                <!-- Listado de Productos Agrupados -->
                 <div id="shopping-list-container" class="space-y-3"></div>
             </section>
 
         </main>
 
-        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA (5 Pestañas del Prompt Maestro) -->
+        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-1 py-2 flex justify-around items-center z-40">
             <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-brand-600 dark:text-brand-400 transition-colors">
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
@@ -629,7 +740,6 @@
                     </button>
                 </div>
 
-                <!-- Selector de comida dentro del modal -->
                 <div class="grid grid-cols-4 gap-1.5 mb-3 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                     <button type="button" onclick="setModalMeal('Desayuno')" class="meal-pill py-1.5 text-xs font-semibold rounded-lg">Desayuno</button>
                     <button type="button" onclick="setModalMeal('Almuerzo')" class="meal-pill py-1.5 text-xs font-semibold rounded-lg">Almuerzo</button>
@@ -637,16 +747,13 @@
                     <button type="button" onclick="setModalMeal('Snacks')" class="meal-pill py-1.5 text-xs font-semibold rounded-lg">Snacks</button>
                 </div>
 
-                <!-- Buscador -->
                 <div class="relative mb-3">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
                     <input type="text" id="food-search-input" oninput="filterFoods()" placeholder="Buscar pollo, arroz, huevo, aceite..." class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
 
-                <!-- Lista de Alimentos Filtrados -->
                 <div id="food-list-results" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[200px]"></div>
 
-                <!-- Panel de Cantidad (Aparece al seleccionar un alimento) -->
                 <div id="food-quantity-panel" class="hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span id="selected-food-name" class="font-bold text-sm text-brand-600 dark:text-brand-400 truncate pr-2">Alimento</span>
@@ -665,7 +772,6 @@
                         </select>
                     </div>
 
-                    <!-- Botones rápidos según unidad -->
                     <div id="quick-qty-buttons" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
 
                     <div class="flex items-center justify-between pt-1">
@@ -701,12 +807,12 @@
             </div>
         </div>
 
-        <!-- ================= MODAL: EDITAR COMIDA DE DIETA PERSONALIZADA ================= -->
+        <!-- ================= MODAL: EDITAR / SUSTITUIR INGREDIENTES EN PLAN ================= -->
         <div id="edit-plan-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
             <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] flex flex-col shadow-2xl fade-in">
                 <div class="flex items-center justify-between mb-3">
                     <div>
-                        <h3 class="font-extrabold text-base">Personalizar Comida</h3>
+                        <h3 class="font-extrabold text-base">Editar / Sustituir Receta</h3>
                         <p class="text-xs text-brand-500 font-bold" id="edit-plan-subtitle">Lunes • Desayuno</p>
                     </div>
                     <button onclick="closeEditPlanModal()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
@@ -714,27 +820,32 @@
                     </button>
                 </div>
 
-                <!-- Nombre del plato -->
-                <div class="mb-3">
-                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nombre del Plato</label>
+                <div class="mb-2.5">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nombre de la Receta</label>
                     <input type="text" id="edit-plan-title" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
 
-                <!-- Ingredientes actuales del plato -->
+                <div class="mb-2.5">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Preparación breve</label>
+                    <input type="text" id="edit-plan-prep" placeholder="Ej. Cocinar a la plancha con AOVE y acompañar con verduras..." class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
                 <div class="mb-3">
-                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ingredientes del Plato (toca gramos para ajustar)</label>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase">Ingredientes (ajusta g o sustituye)</label>
+                        <span id="edit-plan-live-macros" class="text-[11px] font-extrabold text-brand-600 dark:text-brand-400">0 kcal</span>
+                    </div>
                     <div id="edit-plan-current-items" class="space-y-1.5 max-h-36 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Buscador para añadir más ingredientes al plato -->
                 <div class="border-t border-slate-100 dark:border-slate-800 pt-3 flex-1 flex flex-col min-h-0">
-                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Añadir Ingrediente del Catálogo</label>
-                    <input type="text" id="edit-plan-search" oninput="filterPlanFoods()" placeholder="Buscar alimento (pollo, kéfir, quinoa, nueces...)" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-500 mb-2">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1" id="edit-plan-search-label">Añadir Ingrediente Compatible</label>
+                    <input type="text" id="edit-plan-search" oninput="filterPlanFoods()" placeholder="Buscar alimento para añadir o sustituir..." class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-brand-500 mb-2">
                     <div id="edit-plan-food-results" class="flex-1 overflow-y-auto space-y-1.5 max-h-36 pr-1"></div>
                 </div>
 
                 <button onclick="saveEditedPlanMeal()" class="mt-3 w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md">
-                    Guardar en Dieta Personalizada
+                    Guardar Cambios y Recalcular Plan
                 </button>
             </div>
         </div>
@@ -777,7 +888,7 @@
             </div>
         </div>
 
-        <!-- ================= MODAL: CREAR RECETA PROPIA (COMBINACIÓN DE INGREDIENTES) ================= -->
+        <!-- ================= MODAL: CREAR RECETA PROPIA ================= -->
         <div id="recipe-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
             <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] flex flex-col shadow-2xl fade-in">
                 <div class="flex items-center justify-between mb-3">
@@ -794,13 +905,11 @@
                     <input type="text" id="recipe-name-input" placeholder="Nombre de la receta (ej. Bowl Proteico Post-Entreno)" class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-purple-500">
                 </div>
 
-                <!-- Ingredientes añadidos a la receta -->
                 <div class="mb-3">
                     <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ingredientes de la Receta</label>
                     <div id="recipe-draft-items" class="space-y-1.5 max-h-32 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Buscador de alimentos para la receta -->
                 <div class="border-t border-slate-100 dark:border-slate-800 pt-3 flex-1 flex flex-col min-h-0">
                     <input type="text" id="recipe-food-search" oninput="filterRecipeFoods()" placeholder="Buscar ingrediente para añadir..." class="w-full bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-purple-500 mb-2">
                     <div id="recipe-food-results" class="flex-1 overflow-y-auto space-y-1.5 max-h-36 pr-1"></div>
@@ -816,7 +925,6 @@
 
     <!-- ================= LÓGICA DE NEGOCIO Y DATOS ================= -->
     <script>
-        // FUNCIÓN DE FECHA LOCAL EXACTA (Evita desfase UTC)
         function getLocalTodayStr() {
             const now = new Date();
             const year = now.getFullYear();
@@ -825,134 +933,181 @@
             return `${year}-${month}-${day}`;
         }
 
-        // 1. BASE DE DATOS AMPLIADA DE ALIMENTOS (Valores por 100g/100ml + equivalencias de unidad real)
+        // 1. BASE DE DATOS AMPLIADA DE ALIMENTOS (Valores por 100g/100ml + FODMAP/Alergenos metadata)
         const DEFAULT_FOODS = [
-            // Proteínas (Carnes, Pescados, Huevos, Lácteos)
-            { id: 'f1', name: 'Pechuga de pollo', cat: 'Carnes', kcal: 113, prot: 23.1, carb: 0, fat: 2.1, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f47', name: 'Pechuga de pavo', cat: 'Carnes', kcal: 107, prot: 24.0, carb: 0, fat: 1.2, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f30', name: 'Carne de res magra', cat: 'Carnes', kcal: 135, prot: 21.5, carb: 0, fat: 5.0, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f28', name: 'Jamón serrano (sin grasa)', cat: 'Carnes', kcal: 195, prot: 30.5, carb: 0, fat: 8.0, fiber: 0, unitName: 'loncha', unitGrams: 20, defaultUnit: 'unit' },
-            { id: 'f9', name: 'Salmón fresco', cat: 'Pescados', kcal: 208, prot: 20.4, carb: 0, fat: 13.4, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f31', name: 'Sardinas frescas', cat: 'Pescados', kcal: 208, prot: 24.6, carb: 0, fat: 11.5, fiber: 0, unitName: 'ración', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f48', name: 'Caballa fresca', cat: 'Pescados', kcal: 205, prot: 19.0, carb: 0, fat: 13.9, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f11', name: 'Atún al natural (lata escurrida)', cat: 'Pescados', kcal: 108, prot: 24.0, carb: 0, fat: 1.0, fiber: 0, unitName: 'lata', unitGrams: 56, defaultUnit: 'unit' },
-            { id: 'f10', name: 'Merluza / pescado blanco', cat: 'Pescados', kcal: 78, prot: 17.0, carb: 0, fat: 0.9, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f49', name: 'Bacalao fresco', cat: 'Pescados', kcal: 82, prot: 17.8, carb: 0, fat: 0.7, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f2', name: 'Huevos (talla L)', cat: 'Huevos', kcal: 150, prot: 12.5, carb: 0.7, fat: 11.1, fiber: 0, unitName: 'unidad', unitGrams: 60, defaultUnit: 'unit' },
-            { id: 'f3', name: 'Clara de huevo', cat: 'Huevos', kcal: 49, prot: 11.1, carb: 0.7, fat: 0.2, fiber: 0, unitName: 'clara', unitGrams: 35, defaultUnit: 'unit' },
-            { id: 'f50', name: 'Yogur griego natural', cat: 'Lácteos', kcal: 115, prot: 6.4, carb: 4.0, fat: 8.2, fiber: 0, unitName: 'unidad (125g)', unitGrams: 125, defaultUnit: 'unit' },
-            { id: 'f32', name: 'Yogur alto en proteína sin lactosa', cat: 'Lácteos', kcal: 58, prot: 10.0, carb: 3.5, fat: 0.2, fiber: 0, unitName: 'unidad (125g)', unitGrams: 125, defaultUnit: 'unit' },
-            { id: 'f51', name: 'Kéfir sin lactosa', cat: 'Lácteos', kcal: 52, prot: 3.6, carb: 4.2, fat: 2.2, fiber: 0, unitName: 'vaso (250ml)', unitGrams: 250, defaultUnit: 'cup' },
-            { id: 'f33', name: 'Leche entera sin lactosa', cat: 'Lácteos', kcal: 63, prot: 3.1, carb: 4.7, fat: 3.5, fiber: 0, unitName: 'vaso (250ml)', unitGrams: 250, defaultUnit: 'cup' },
-            { id: 'f35', name: 'Queso mozzarella', cat: 'Lácteos', kcal: 250, prot: 18.0, carb: 2.2, fat: 19.0, fiber: 0, unitName: 'bola (125g)', unitGrams: 125, defaultUnit: 'g' },
-            { id: 'f34', name: 'Queso cottage', cat: 'Lácteos', kcal: 98, prot: 11.1, carb: 3.4, fat: 4.3, fiber: 0, unitName: 'tarrina (200g)', unitGrams: 200, defaultUnit: 'g' },
+            { id: 'f1', name: 'Pechuga de pollo', cat: 'Carnes', kcal: 113, prot: 23.1, carb: 0, fat: 2.1, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f47', name: 'Pechuga de pavo', cat: 'Carnes', kcal: 107, prot: 24.0, carb: 0, fat: 1.2, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f30', name: 'Carne de res magra', cat: 'Carnes', kcal: 135, prot: 21.5, carb: 0, fat: 5.0, fiber: 0, unitName: 'filete', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f28', name: 'Jamón serrano (sin grasa)', cat: 'Carnes', kcal: 195, prot: 30.5, carb: 0, fat: 8.0, fiber: 0, unitName: 'loncha', unitGrams: 20, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f9', name: 'Salmón fresco', cat: 'Pescados', kcal: 208, prot: 20.4, carb: 0, fat: 13.4, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f31', name: 'Sardinas frescas', cat: 'Pescados', kcal: 208, prot: 24.6, carb: 0, fat: 11.5, fiber: 0, unitName: 'ración', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f48', name: 'Caballa fresca', cat: 'Pescados', kcal: 205, prot: 19.0, carb: 0, fat: 13.9, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f11', name: 'Atún al natural (lata escurrida)', cat: 'Pescados', kcal: 108, prot: 24.0, carb: 0, fat: 1.0, fiber: 0, unitName: 'lata', unitGrams: 56, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f10', name: 'Merluza / pescado blanco', cat: 'Pescados', kcal: 78, prot: 17.0, carb: 0, fat: 0.9, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f49', name: 'Bacalao fresco', cat: 'Pescados', kcal: 82, prot: 17.8, carb: 0, fat: 0.7, fiber: 0, unitName: 'lomo', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f2', name: 'Huevos (talla L)', cat: 'Huevos', kcal: 150, prot: 12.5, carb: 0.7, fat: 11.1, fiber: 0, unitName: 'unidad', unitGrams: 60, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f3', name: 'Clara de huevo', cat: 'Huevos', kcal: 49, prot: 11.1, carb: 0.7, fat: 0.2, fiber: 0, unitName: 'clara', unitGrams: 35, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f50', name: 'Yogur griego natural', cat: 'Lácteos', kcal: 115, prot: 6.4, carb: 4.0, fat: 8.2, fiber: 0, unitName: 'unidad (125g)', unitGrams: 125, defaultUnit: 'unit', fodmap: 'mod' },
+            { id: 'f32', name: 'Yogur alto en proteína sin lactosa', cat: 'Lácteos', kcal: 58, prot: 10.0, carb: 3.5, fat: 0.2, fiber: 0, unitName: 'unidad (125g)', unitGrams: 125, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f51', name: 'Kéfir sin lactosa', cat: 'Lácteos', kcal: 52, prot: 3.6, carb: 4.2, fat: 2.2, fiber: 0, unitName: 'vaso (250ml)', unitGrams: 250, defaultUnit: 'cup', fodmap: 'low' },
+            { id: 'f33', name: 'Leche entera sin lactosa', cat: 'Lácteos', kcal: 63, prot: 3.1, carb: 4.7, fat: 3.5, fiber: 0, unitName: 'vaso (250ml)', unitGrams: 250, defaultUnit: 'cup', fodmap: 'low' },
+            { id: 'f35', name: 'Queso mozzarella', cat: 'Lácteos', kcal: 250, prot: 18.0, carb: 2.2, fat: 19.0, fiber: 0, unitName: 'bola (125g)', unitGrams: 125, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f34', name: 'Queso cottage', cat: 'Lácteos', kcal: 98, prot: 11.1, carb: 3.4, fat: 4.3, fiber: 0, unitName: 'tarrina (200g)', unitGrams: 200, defaultUnit: 'g', fodmap: 'mod' },
 
-            // Carbohidratos
-            { id: 'f4', name: 'Arroz blanco (en seco)', cat: 'Cereales', kcal: 364, prot: 6.7, carb: 81.6, fat: 0.9, fiber: 1.4, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
-            { id: 'f5', name: 'Arroz cocido', cat: 'Cereales', kcal: 130, prot: 2.7, carb: 28.0, fat: 0.3, fiber: 0.4, unitName: 'vaso/bol', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f6', name: 'Avena (copos)', cat: 'Cereales', kcal: 372, prot: 13.5, carb: 58.7, fat: 7.0, fiber: 10.1, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'g' },
-            { id: 'f52', name: 'Pasta integral (en seco)', cat: 'Cereales', kcal: 348, prot: 12.5, carb: 66.0, fat: 2.5, fiber: 7.5, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
-            { id: 'f36', name: 'Pasta de arroz (en seco)', cat: 'Cereales', kcal: 358, prot: 6.5, carb: 79.0, fat: 1.0, fiber: 1.5, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
-            { id: 'f53', name: 'Pasta de maíz (en seco)', cat: 'Cereales', kcal: 355, prot: 7.2, carb: 77.5, fat: 1.4, fiber: 2.1, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g' },
-            { id: 'f22', name: 'Patatas', cat: 'Tubérculos', kcal: 87, prot: 1.9, carb: 20.1, fat: 0.1, fiber: 1.8, unitName: 'unidad media', unitGrams: 180, defaultUnit: 'g' },
-            { id: 'f38', name: 'Boniato', cat: 'Tubérculos', kcal: 90, prot: 2.0, carb: 20.7, fat: 0.2, fiber: 3.3, unitName: 'unidad media', unitGrams: 200, defaultUnit: 'g' },
-            { id: 'f54', name: 'Pan de centeno', cat: 'Cereales', kcal: 259, prot: 8.5, carb: 48.3, fat: 3.3, fiber: 5.8, unitName: 'rebanada', unitGrams: 35, defaultUnit: 'unit' },
-            { id: 'f37', name: 'Pan de masa madre de espelta', cat: 'Cereales', kcal: 248, prot: 9.2, carb: 46.5, fat: 2.1, fiber: 4.5, unitName: 'rebanada', unitGrams: 35, defaultUnit: 'unit' },
-            { id: 'f55', name: 'Quinoa (en seco)', cat: 'Cereales', kcal: 368, prot: 14.1, carb: 64.2, fat: 6.1, fiber: 7.0, unitName: 'ración (70g)', unitGrams: 70, defaultUnit: 'g' },
-            { id: 'f56', name: 'Calabaza', cat: 'Verduras', kcal: 26, prot: 1.0, carb: 6.5, fat: 0.1, fiber: 0.5, unitName: 'ración (150g)', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f57', name: 'Miel natural', cat: 'Cereales', kcal: 304, prot: 0.3, carb: 82.4, fat: 0, fiber: 0.2, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'tbsp' },
+            { id: 'f4', name: 'Arroz blanco (en seco)', cat: 'Cereales', kcal: 364, prot: 6.7, carb: 81.6, fat: 0.9, fiber: 1.4, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f5', name: 'Arroz cocido', cat: 'Cereales', kcal: 130, prot: 2.7, carb: 28.0, fat: 0.3, fiber: 0.4, unitName: 'vaso/bol', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f6', name: 'Avena (copos)', cat: 'Cereales', kcal: 372, prot: 13.5, carb: 58.7, fat: 7.0, fiber: 10.1, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f52', name: 'Pasta integral (en seco)', cat: 'Cereales', kcal: 348, prot: 12.5, carb: 66.0, fat: 2.5, fiber: 7.5, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g', fodmap: 'high' },
+            { id: 'f36', name: 'Pasta de arroz (en seco)', cat: 'Cereales', kcal: 358, prot: 6.5, carb: 79.0, fat: 1.0, fiber: 1.5, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f53', name: 'Pasta de maíz (en seco)', cat: 'Cereales', kcal: 355, prot: 7.2, carb: 77.5, fat: 1.4, fiber: 2.1, unitName: 'ración (80g)', unitGrams: 80, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f22', name: 'Patatas', cat: 'Tubérculos', kcal: 87, prot: 1.9, carb: 20.1, fat: 0.1, fiber: 1.8, unitName: 'unidad media', unitGrams: 180, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f38', name: 'Boniato', cat: 'Tubérculos', kcal: 90, prot: 2.0, carb: 20.7, fat: 0.2, fiber: 3.3, unitName: 'unidad media', unitGrams: 200, defaultUnit: 'g', fodmap: 'mod' },
+            { id: 'f54', name: 'Pan de centeno', cat: 'Cereales', kcal: 259, prot: 8.5, carb: 48.3, fat: 3.3, fiber: 5.8, unitName: 'rebanada', unitGrams: 35, defaultUnit: 'unit', fodmap: 'high' },
+            { id: 'f37', name: 'Pan de masa madre de espelta', cat: 'Cereales', kcal: 248, prot: 9.2, carb: 46.5, fat: 2.1, fiber: 4.5, unitName: 'rebanada', unitGrams: 35, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f55', name: 'Quinoa (en seco)', cat: 'Cereales', kcal: 368, prot: 14.1, carb: 64.2, fat: 6.1, fiber: 7.0, unitName: 'ración (70g)', unitGrams: 70, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f56', name: 'Calabaza', cat: 'Verduras', kcal: 26, prot: 1.0, carb: 6.5, fat: 0.1, fiber: 0.5, unitName: 'ración (150g)', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f57', name: 'Miel natural', cat: 'Cereales', kcal: 304, prot: 0.3, carb: 82.4, fat: 0, fiber: 0.2, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'tbsp', fodmap: 'high' },
 
-            // Grasas, frutos secos y semillas
-            { id: 'f8', name: 'Aceite de oliva virgen extra', cat: 'Aceites', kcal: 884, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp' },
-            { id: 'f25', name: 'Nueces comunes', cat: 'Frutos secos', kcal: 654, prot: 15.2, carb: 13.7, fat: 65.2, fiber: 6.7, unitName: 'puñado (30g)', unitGrams: 30, defaultUnit: 'g' },
-            { id: 'f58', name: 'Almendras', cat: 'Frutos secos', kcal: 579, prot: 21.2, carb: 21.6, fat: 49.9, fiber: 12.5, unitName: 'puñado (25g)', unitGrams: 25, defaultUnit: 'g' },
-            { id: 'f59', name: 'Crema de almendra 100%', cat: 'Frutos secos', kcal: 614, prot: 21.0, carb: 18.8, fat: 55.5, fiber: 10.3, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'tbsp' },
-            { id: 'f29', name: 'Semillas de chía', cat: 'Frutos secos', kcal: 486, prot: 16.5, carb: 42.1, fat: 30.7, fiber: 34.4, unitName: 'cucharada', unitGrams: 12, defaultUnit: 'tbsp' },
-            { id: 'f18', name: 'Aguacate', cat: 'Frutas', kcal: 160, prot: 2.0, carb: 8.5, fat: 14.7, fiber: 6.7, unitName: 'unidad', unitGrams: 150, defaultUnit: 'unit' },
-            { id: 'f60', name: 'Coco deshidratado sin azúcar', cat: 'Frutos secos', kcal: 660, prot: 6.9, carb: 23.6, fat: 64.5, fiber: 16.3, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp' },
-            { id: 'f61', name: 'Chocolate negro 85%', cat: 'Frutos secos', kcal: 598, prot: 12.5, carb: 22.0, fat: 46.0, fiber: 11.0, unitName: 'onza (10g)', unitGrams: 10, defaultUnit: 'unit' },
-            { id: 'f62', name: 'Mantequilla', cat: 'Aceites', kcal: 717, prot: 0.9, carb: 0.1, fat: 81.1, fiber: 0, unitName: 'porción (10g)', unitGrams: 10, defaultUnit: 'tbsp' },
-            { id: 'f63', name: 'Aceite de coco', cat: 'Aceites', kcal: 862, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp' },
+            { id: 'f8', name: 'Aceite de oliva virgen extra', cat: 'Aceites', kcal: 884, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp', fodmap: 'low' },
+            { id: 'f25', name: 'Nueces comunes', cat: 'Frutos secos', kcal: 654, prot: 15.2, carb: 13.7, fat: 65.2, fiber: 6.7, unitName: 'puñado (30g)', unitGrams: 30, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f58', name: 'Almendras', cat: 'Frutos secos', kcal: 579, prot: 21.2, carb: 21.6, fat: 49.9, fiber: 12.5, unitName: 'puñado (25g)', unitGrams: 25, defaultUnit: 'g', fodmap: 'mod' },
+            { id: 'f59', name: 'Crema de almendra 100%', cat: 'Frutos secos', kcal: 614, prot: 21.0, carb: 18.8, fat: 55.5, fiber: 10.3, unitName: 'cucharada', unitGrams: 15, defaultUnit: 'tbsp', fodmap: 'mod' },
+            { id: 'f29', name: 'Semillas de chía', cat: 'Frutos secos', kcal: 486, prot: 16.5, carb: 42.1, fat: 30.7, fiber: 34.4, unitName: 'cucharada', unitGrams: 12, defaultUnit: 'tbsp', fodmap: 'low' },
+            { id: 'f18', name: 'Aguacate', cat: 'Frutas', kcal: 160, prot: 2.0, carb: 8.5, fat: 14.7, fiber: 6.7, unitName: 'unidad', unitGrams: 150, defaultUnit: 'unit', fodmap: 'mod' },
+            { id: 'f60', name: 'Coco deshidratado sin azúcar', cat: 'Frutos secos', kcal: 660, prot: 6.9, carb: 23.6, fat: 64.5, fiber: 16.3, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp', fodmap: 'low' },
+            { id: 'f61', name: 'Chocolate negro 85%', cat: 'Frutos secos', kcal: 598, prot: 12.5, carb: 22.0, fat: 46.0, fiber: 11.0, unitName: 'onza (10g)', unitGrams: 10, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f62', name: 'Mantequilla', cat: 'Aceites', kcal: 717, prot: 0.9, carb: 0.1, fat: 81.1, fiber: 0, unitName: 'porción (10g)', unitGrams: 10, defaultUnit: 'tbsp', fodmap: 'low' },
+            { id: 'f63', name: 'Aceite de coco', cat: 'Aceites', kcal: 862, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'cucharada', unitGrams: 10, defaultUnit: 'tbsp', fodmap: 'low' },
 
-            // Verduras
-            { id: 'f39', name: 'Zanahorias', cat: 'Verduras', kcal: 41, prot: 0.9, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 80, defaultUnit: 'unit' },
-            { id: 'f20', name: 'Espinacas', cat: 'Verduras', kcal: 23, prot: 2.9, carb: 3.6, fat: 0.4, fiber: 2.2, unitName: 'puñado (50g)', unitGrams: 50, defaultUnit: 'g' },
-            { id: 'f40', name: 'Remolacha', cat: 'Verduras', kcal: 43, prot: 1.6, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 120, defaultUnit: 'g' },
-            { id: 'f41', name: 'Berenjena', cat: 'Verduras', kcal: 25, prot: 1.0, carb: 5.9, fat: 0.2, fiber: 3.0, unitName: 'unidad', unitGrams: 250, defaultUnit: 'g' },
-            { id: 'f64', name: 'Judías verdes', cat: 'Verduras', kcal: 31, prot: 1.8, carb: 7.0, fat: 0.1, fiber: 3.4, unitName: 'ración (150g)', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f42', name: 'Pimiento rojo', cat: 'Verduras', kcal: 26, prot: 0.9, carb: 6.0, fat: 0.2, fiber: 1.8, unitName: 'unidad', unitGrams: 150, defaultUnit: 'unit' },
-            { id: 'f65', name: 'Pepino', cat: 'Verduras', kcal: 15, prot: 0.7, carb: 3.6, fat: 0.1, fiber: 0.5, unitName: 'unidad', unitGrams: 200, defaultUnit: 'unit' },
+            { id: 'f39', name: 'Zanahorias', cat: 'Verduras', kcal: 41, prot: 0.9, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 80, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f20', name: 'Espinacas', cat: 'Verduras', kcal: 23, prot: 2.9, carb: 3.6, fat: 0.4, fiber: 2.2, unitName: 'puñado (50g)', unitGrams: 50, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f40', name: 'Remolacha', cat: 'Verduras', kcal: 43, prot: 1.6, carb: 9.6, fat: 0.2, fiber: 2.8, unitName: 'unidad', unitGrams: 120, defaultUnit: 'g', fodmap: 'high' },
+            { id: 'f41', name: 'Berenjena', cat: 'Verduras', kcal: 25, prot: 1.0, carb: 5.9, fat: 0.2, fiber: 3.0, unitName: 'unidad', unitGrams: 250, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f64', name: 'Judías verdes', cat: 'Verduras', kcal: 31, prot: 1.8, carb: 7.0, fat: 0.1, fiber: 3.4, unitName: 'ración (150g)', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f42', name: 'Pimiento rojo', cat: 'Verduras', kcal: 26, prot: 0.9, carb: 6.0, fat: 0.2, fiber: 1.8, unitName: 'unidad', unitGrams: 150, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f65', name: 'Pepino', cat: 'Verduras', kcal: 15, prot: 0.7, carb: 3.6, fat: 0.1, fiber: 0.5, unitName: 'unidad', unitGrams: 200, defaultUnit: 'unit', fodmap: 'low' },
 
-            // Frutas
-            { id: 'f43', name: 'Kiwi verde', cat: 'Frutas', kcal: 61, prot: 1.1, carb: 14.7, fat: 0.5, fiber: 3.0, unitName: 'unidad', unitGrams: 75, defaultUnit: 'unit' },
-            { id: 'f15', name: 'Plátano', cat: 'Frutas', kcal: 89, prot: 1.1, carb: 22.8, fat: 0.3, fiber: 2.6, unitName: 'unidad', unitGrams: 110, defaultUnit: 'unit' },
-            { id: 'f66', name: 'Manzana verde', cat: 'Frutas', kcal: 52, prot: 0.3, carb: 13.8, fat: 0.2, fiber: 2.4, unitName: 'unidad', unitGrams: 160, defaultUnit: 'unit' },
-            { id: 'f46', name: 'Fresas', cat: 'Frutas', kcal: 32, prot: 0.7, carb: 7.7, fat: 0.3, fiber: 2.0, unitName: 'bol (150g)', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f17', name: 'Naranjas', cat: 'Frutas', kcal: 47, prot: 0.9, carb: 11.8, fat: 0.1, fiber: 2.4, unitName: 'unidad', unitGrams: 180, defaultUnit: 'unit' },
-            { id: 'f45', name: 'Papaya', cat: 'Frutas', kcal: 43, prot: 0.5, carb: 10.8, fat: 0.3, fiber: 1.7, unitName: 'bol (150g)', unitGrams: 150, defaultUnit: 'g' },
-            { id: 'f67', name: 'Uvas', cat: 'Frutas', kcal: 69, prot: 0.7, carb: 18.1, fat: 0.2, fiber: 0.9, unitName: 'racimo (150g)', unitGrams: 150, defaultUnit: 'g' },
+            { id: 'f43', name: 'Kiwi verde', cat: 'Frutas', kcal: 61, prot: 1.1, carb: 14.7, fat: 0.5, fiber: 3.0, unitName: 'unidad', unitGrams: 75, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f15', name: 'Plátano', cat: 'Frutas', kcal: 89, prot: 1.1, carb: 22.8, fat: 0.3, fiber: 2.6, unitName: 'unidad', unitGrams: 110, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f66', name: 'Manzana verde', cat: 'Frutas', kcal: 52, prot: 0.3, carb: 13.8, fat: 0.2, fiber: 2.4, unitName: 'unidad', unitGrams: 160, defaultUnit: 'unit', fodmap: 'high' },
+            { id: 'f46', name: 'Fresas', cat: 'Frutas', kcal: 32, prot: 0.7, carb: 7.7, fat: 0.3, fiber: 2.0, unitName: 'bol (150g)', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f17', name: 'Naranjas', cat: 'Frutas', kcal: 47, prot: 0.9, carb: 11.8, fat: 0.1, fiber: 2.4, unitName: 'unidad', unitGrams: 180, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f45', name: 'Papaya', cat: 'Frutas', kcal: 43, prot: 0.5, carb: 10.8, fat: 0.3, fiber: 1.7, unitName: 'bol (150g)', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
+            { id: 'f67', name: 'Uvas', cat: 'Frutas', kcal: 69, prot: 0.7, carb: 18.1, fat: 0.2, fiber: 0.9, unitName: 'racimo (150g)', unitGrams: 150, defaultUnit: 'g', fodmap: 'low' },
 
-            // Suplementos y vitaminas
-            { id: 'f27', name: 'Whey Protein Isolate', cat: 'Suplementos', kcal: 385, prot: 84.0, carb: 2.5, fat: 1.5, fiber: 0, unitName: 'scoop (30g)', unitGrams: 30, defaultUnit: 'unit' },
-            { id: 'f68', name: 'Creatina monohidrato', cat: 'Suplementos', kcal: 0, prot: 0, carb: 0, fat: 0, fiber: 0, unitName: 'dosis (5g)', unitGrams: 5, defaultUnit: 'unit' },
-            { id: 'f69', name: 'Omega-3 EPA/DHA', cat: 'Suplementos', kcal: 900, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'perla (1g)', unitGrams: 1, defaultUnit: 'unit' }
+            { id: 'f27', name: 'Whey Protein Isolate', cat: 'Suplementos', kcal: 385, prot: 84.0, carb: 2.5, fat: 1.5, fiber: 0, unitName: 'scoop (30g)', unitGrams: 30, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f68', name: 'Creatina monohidrato', cat: 'Suplementos', kcal: 0, prot: 0, carb: 0, fat: 0, fiber: 0, unitName: 'dosis (5g)', unitGrams: 5, defaultUnit: 'unit', fodmap: 'low' },
+            { id: 'f69', name: 'Omega-3 EPA/DHA', cat: 'Suplementos', kcal: 900, prot: 0, carb: 0, fat: 100, fiber: 0, unitName: 'perla (1g)', unitGrams: 1, defaultUnit: 'unit', fodmap: 'low' }
         ];
 
-        // PLANTILLA BASE DE MENÚ SEMANAL CON TUS ALIMENTOS HABITUALES
+        // DEFINICIÓN DE LOS 4 OBJETIVOS NUTRICIONALES (MÓDULO PLAN v1.1)
+        const PLAN_OBJECTIVES = [
+            { id: 'lose', name: 'Perder grasa', icon: 'flame', desc: 'Déficit moderado preservando masa muscular', defaultDelta: 400 },
+            { id: 'gain_muscle', name: 'Ganar masa muscular', icon: 'dumbbell', desc: 'Superávit controlado + aporte proteico óptimo', defaultDelta: 300 },
+            { id: 'gain_weight', name: 'Ganar peso', icon: 'trending-up', desc: 'Superávit con mayor densidad calórica saludable', defaultDelta: 450 },
+            { id: 'maintain', name: 'Mantener peso', icon: 'scale', desc: 'Equilibrio energético estable (TDEE exacto)', defaultDelta: 0 }
+        ];
+
+        // DEFINICIÓN DE LOS 5 ENFOQUES NUTRICIONALES (MÓDULO PLAN v1.1)
+        const PLAN_APPROACHES = [
+            { id: 'balanced', name: 'Equilibrada', badge: 'General', desc: 'Distribución flexible, variedad alimentaria y adecuación de fibra.' },
+            { id: 'mediterranean', name: 'Mediterránea clásica', badge: 'Cardiosaludable', desc: 'AOVE, frutas, verduras, pescados, huevos, cereales integrales y frutos secos.' },
+            { id: 'high_protein', name: 'Alta en proteínas', badge: 'Saciedad / Músculo', desc: 'Mayor proporción proteica repartida entre las tomas según peso y actividad.' },
+            { id: 'low_carb', name: 'Baja en carbohidratos', badge: 'Control glucémico', desc: 'Reducción planificada de azúcares y almidones sin restricciones extremas.' },
+            { id: 'custom', name: 'Personalizada', badge: 'Control total', desc: 'Configura manualmente calorías, macros, fibra y distribución por comida.' }
+        ];
+
+        // MATRIZ DE COMPATIBILIDAD (OBJETIVO x ENFOQUE)
+        const COMPATIBILITY_MATRIX = {
+            lose: {
+                balanced: { level: 'Alta', msg: 'Combinación muy compatible: permite déficit sostenible con buena adherencia.' },
+                mediterranean: { level: 'Alta', msg: 'Combinación compatible: control energético basado en alimentos frescos y saciantes.' },
+                high_protein: { level: 'Alta', msg: 'Combinación recomendada: ayuda a conservar la masa muscular durante el déficit.' },
+                low_carb: { level: 'Alta', msg: 'Combinación compatible: favorece el control glucémico y la saciedad.' },
+                custom: { level: 'Alta', msg: 'Configuración personalizada sujeta a validación de calorías y mínimos nutricionales.' }
+            },
+            gain_muscle: {
+                balanced: { level: 'Alta', msg: 'Combinación compatible: aporta energía suficiente para entrenar y recuperar.' },
+                mediterranean: { level: 'Alta', msg: 'Combinación compatible: densidad nutricional alta con grasas saludables y proteína.' },
+                high_protein: { level: 'Alta', msg: 'Combinación recomendada: optimiza la síntesis proteica junto al entrenamiento.' },
+                low_carb: { level: 'Condicionada', msg: 'Posible, pero comprueba que tengas energía y glucógeno suficientes para rendir en el entrenamiento.' },
+                custom: { level: 'Alta', msg: 'Asegura alcanzar el superávit moderado y al menos 1.6-2.0 g/kg de proteína.' }
+            },
+            gain_weight: {
+                balanced: { level: 'Alta', msg: 'Combinación compatible: facilita alcanzar el superávit con comidas completas.' },
+                mediterranean: { level: 'Alta', msg: 'Combinación compatible: AOVE, frutos secos y cereales facilitan sumar calorías sanas.' },
+                high_protein: { level: 'Alta', msg: 'Combinación compatible: controla la saciedad para no dificultar el superávit calórico.' },
+                low_carb: { level: 'Condicionada', msg: 'Condicionada: requiere incluir grasas saludables densas para alcanzar el superávit sin restricciones.' },
+                custom: { level: 'Alta', msg: 'Verifica que las calorías manuales superen tu gasto energético diario.' }
+            },
+            maintain: {
+                balanced: { level: 'Alta', msg: 'Combinación ideal para mantener el peso estable y consolidar hábitos.' },
+                mediterranean: { level: 'Alta', msg: 'Patrón de referencia para salud a largo plazo y estabilidad de peso.' },
+                high_protein: { level: 'Alta', msg: 'Compatible: mantiene la composición corporal cubriendo tus requerimientos.' },
+                low_carb: { level: 'Alta', msg: 'Compatible: mantiene el peso estable priorizando proteínas, verduras y grasas sanas.' },
+                custom: { level: 'Alta', msg: 'Configuración libre validada frente a tus necesidades basales.' }
+            }
+        };
+
+        // PLANTILLA BASE DE MENÚ SEMANAL CON 5 TOMAS (Desayuno, Media mañana, Almuerzo, Merienda, Cena)
         const WEEKLY_PLAN_TEMPLATE = {
             Lunes: [
-                { meal: 'Desayuno', title: 'Porridge de avena, chía y kiwi', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f43', grams: 75 }] },
-                { meal: 'Almuerzo', title: 'Pollo a la plancha con arroz y pimientos', items: [{ foodId: 'f1', grams: 180 }, { foodId: 'f4', grams: 80 }, { foodId: 'f42', grams: 100 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Kéfir sin lactosa con nueces', items: [{ foodId: 'f51', grams: 250 }, { foodId: 'f25', grams: 20 }] },
-                { meal: 'Cena', title: 'Tortilla francesa con espinacas y pan espelta', items: [{ foodId: 'f2', grams: 180 }, { foodId: 'f20', grams: 80 }, { foodId: 'f37', grams: 35 }, { foodId: 'f8', grams: 10 }] }
+                { meal: 'Desayuno', title: 'Porridge de avena, chía y kiwi', prep: 'Cocinar la avena con leche sin lactosa 5 min y añadir chía y kiwi troceado.', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f43', grams: 75 }] },
+                { meal: 'Media mañana', title: 'Yogur proteico con nueces', prep: 'Servir frío con las nueces troceadas por encima.', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f25', grams: 15 }] },
+                { meal: 'Almuerzo', title: 'Pollo a la plancha con arroz y pimientos', prep: 'Saltear pechuga de pollo y pimiento rojo en AOVE; acompañar con arroz cocido.', items: [{ foodId: 'f1', grams: 170 }, { foodId: 'f4', grams: 75 }, { foodId: 'f42', grams: 100 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Plátano y onza de chocolate 85%', prep: 'Toma rápida de media tarde.', items: [{ foodId: 'f15', grams: 110 }, { foodId: 'f61', grams: 10 }] },
+                { meal: 'Cena', title: 'Tortilla con espinacas y pan espelta', prep: 'Batir huevos, saltear espinacas y cuajar tortilla; acompañar con tostada.', items: [{ foodId: 'f2', grams: 120 }, { foodId: 'f20', grams: 80 }, { foodId: 'f37', grams: 35 }, { foodId: 'f8', grams: 10 }] }
             ],
             Martes: [
-                { meal: 'Desayuno', title: 'Tostadas de centeno con huevos y naranja', items: [{ foodId: 'f54', grams: 70 }, { foodId: 'f2', grams: 120 }, { foodId: 'f17', grams: 180 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Almuerzo', title: 'Salmón al horno con boniato asado', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f38', grams: 200 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Plátano y Whey Protein Isolate', items: [{ foodId: 'f15', grams: 110 }, { foodId: 'f27', grams: 30 }] },
-                { meal: 'Cena', title: 'Merluza con berenjena asada y patata', items: [{ foodId: 'f10', grams: 180 }, { foodId: 'f41', grams: 150 }, { foodId: 'f22', grams: 120 }, { foodId: 'f8', grams: 10 }] }
+                { meal: 'Desayuno', title: 'Tostadas de espelta con huevos y naranja', prep: 'Tostar pan, añadir huevos revueltos con AOVE y acompañar con naranja.', items: [{ foodId: 'f37', grams: 70 }, { foodId: 'f2', grams: 120 }, { foodId: 'f17', grams: 180 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Media mañana', title: 'Kéfir sin lactosa con fresas', prep: 'Mezclar kéfir frío con fresas laminadas.', items: [{ foodId: 'f51', grams: 200 }, { foodId: 'f46', grams: 100 }] },
+                { meal: 'Almuerzo', title: 'Salmón al horno con boniato y zanahoria', prep: 'Hornear lomo de salmón con rodajas de boniato y zanahoria 20 min a 190°C.', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f38', grams: 180 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Batido Whey Protein Isolate', prep: 'Disolver 1 scoop en agua o bebida fría.', items: [{ foodId: 'f27', grams: 30 }] },
+                { meal: 'Cena', title: 'Merluza con berenjena asada y patata', prep: 'Cocinar merluza a la plancha con berenjena y patata cocida.', items: [{ foodId: 'f10', grams: 180 }, { foodId: 'f41', grams: 150 }, { foodId: 'f22', grams: 120 }, { foodId: 'f8', grams: 10 }] }
             ],
             Miércoles: [
-                { meal: 'Desayuno', title: 'Yogur griego con avena, fresas y chía', items: [{ foodId: 'f50', grams: 250 }, { foodId: 'f6', grams: 40 }, { foodId: 'f46', grams: 100 }, { foodId: 'f29', grams: 10 }] },
-                { meal: 'Almuerzo', title: 'Carne de res magra con quinoa y zanahoria', items: [{ foodId: 'f30', grams: 160 }, { foodId: 'f55', grams: 70 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Manzana verde y almendras', items: [{ foodId: 'f66', grams: 160 }, { foodId: 'f58', grams: 25 }] },
-                { meal: 'Cena', title: 'Ensalada de cottage, remolacha y huevo', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f40', grams: 100 }, { foodId: 'f2', grams: 120 }, { foodId: 'f8', grams: 10 }] }
+                { meal: 'Desayuno', title: 'Yogur griego con avena, fresas y chía', prep: 'Mezclar yogur con copos de avena, chía y fresas.', items: [{ foodId: 'f50', grams: 200 }, { foodId: 'f6', grams: 40 }, { foodId: 'f46', grams: 100 }, { foodId: 'f29', grams: 10 }] },
+                { meal: 'Media mañana', title: 'Kiwi verde y almendras naturales', prep: 'Pelar kiwi y acompañar con almendras.', items: [{ foodId: 'f43', grams: 150 }, { foodId: 'f58', grams: 20 }] },
+                { meal: 'Almuerzo', title: 'Carne de res magra con quinoa y zanahoria', prep: 'Cocer quinoa y acompañar con filete magro a la plancha.', items: [{ foodId: 'f30', grams: 160 }, { foodId: 'f55', grams: 70 }, { foodId: 'f39', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Tostada de espelta con crema de almendra', prep: 'Untar crema 100% almendra sobre pan tostado.', items: [{ foodId: 'f37', grams: 35 }, { foodId: 'f59', grams: 15 }] },
+                { meal: 'Cena', title: 'Ensalada templada de cottage, huevo y pepino', prep: 'Combinar queso cottage, huevo cocido, pepino y AOVE.', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f2', grams: 120 }, { foodId: 'f65', grams: 120 }, { foodId: 'f8', grams: 10 }] }
             ],
             Jueves: [
-                { meal: 'Desayuno', title: 'Leche sin lactosa con avena, miel y plátano', items: [{ foodId: 'f33', grams: 250 }, { foodId: 'f6', grams: 50 }, { foodId: 'f57', grams: 10 }, { foodId: 'f15', grams: 110 }] },
-                { meal: 'Almuerzo', title: 'Pavo salteado con patata y judías verdes', items: [{ foodId: 'f47', grams: 180 }, { foodId: 'f22', grams: 200 }, { foodId: 'f64', grams: 120 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Papaya fresca con yogur proteico', items: [{ foodId: 'f45', grams: 150 }, { foodId: 'f32', grams: 125 }] },
-                { meal: 'Cena', title: 'Sardinas o caballa con pimientos asados', items: [{ foodId: 'f31', grams: 150 }, { foodId: 'f42', grams: 150 }, { foodId: 'f37', grams: 35 }] }
+                { meal: 'Desayuno', title: 'Leche sin lactosa con avena y plátano', prep: 'Calentar leche sin lactosa con avena y añadir plátano en rodajas.', items: [{ foodId: 'f33', grams: 250 }, { foodId: 'f6', grams: 50 }, { foodId: 'f15', grams: 110 }] },
+                { meal: 'Media mañana', title: 'Yogur proteico con semillas de chía', prep: 'Remover chía en el yogur y dejar reposar 10 minutos.', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f29', grams: 10 }] },
+                { meal: 'Almuerzo', title: 'Pavo salteado con patata y judías verdes', prep: 'Saltear pechuga de pavo con judías verdes y patata cocida.', items: [{ foodId: 'f47', grams: 170 }, { foodId: 'f22', grams: 180 }, { foodId: 'f64', grams: 120 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Papaya fresca con coco rallado', prep: 'Trocear papaya y espolvorear coco sin azúcar.', items: [{ foodId: 'f45', grams: 150 }, { foodId: 'f60', grams: 10 }] },
+                { meal: 'Cena', title: 'Sardinas o caballa con pimientos asados', prep: 'Asar pimientos rojos y servir junto al pescado a la plancha.', items: [{ foodId: 'f31', grams: 150 }, { foodId: 'f42', grams: 150 }, { foodId: 'f37', grams: 35 }] }
             ],
             Viernes: [
-                { meal: 'Desayuno', title: 'Tostadas de espelta con mozzarella y kiwi', items: [{ foodId: 'f37', grams: 70 }, { foodId: 'f35', grams: 60 }, { foodId: 'f43', grams: 150 }] },
-                { meal: 'Almuerzo', title: 'Pasta de arroz con pollo y calabaza', items: [{ foodId: 'f36', grams: 80 }, { foodId: 'f1', grams: 170 }, { foodId: 'f56', grams: 120 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Yogur proteico con crema de almendra', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f59', grams: 15 }] },
-                { meal: 'Cena', title: 'Bacalao a la plancha con boniato y pepino', items: [{ foodId: 'f49', grams: 180 }, { foodId: 'f38', grams: 180 }, { foodId: 'f65', grams: 100 }, { foodId: 'f8', grams: 10 }] }
+                { meal: 'Desayuno', title: 'Tostadas de espelta con mozzarella y kiwi', prep: 'Tostar pan, añadir mozzarella fresca y acompañar con kiwi.', items: [{ foodId: 'f37', grams: 70 }, { foodId: 'f35', grams: 60 }, { foodId: 'f43', grams: 150 }] },
+                { meal: 'Media mañana', title: 'Naranja natural y nueces', prep: 'Toma ligera de media mañana.', items: [{ foodId: 'f17', grams: 180 }, { foodId: 'f25', grams: 20 }] },
+                { meal: 'Almuerzo', title: 'Pasta de arroz con pollo y calabaza', prep: 'Cocer pasta de arroz y mezclar con pollo y calabaza salteada.', items: [{ foodId: 'f36', grams: 80 }, { foodId: 'f1', grams: 170 }, { foodId: 'f56', grams: 120 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Yogur proteico con fresas', prep: 'Mezclar yogur alto en proteína con fresas frescas.', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f46', grams: 100 }] },
+                { meal: 'Cena', title: 'Bacalao a la plancha con boniato y pepino', prep: 'Marcar lomo de bacalao con AOVE y acompañar con boniato.', items: [{ foodId: 'f49', grams: 180 }, { foodId: 'f38', grams: 160 }, { foodId: 'f65', grams: 100 }, { foodId: 'f8', grams: 10 }] }
             ],
             Sábado: [
-                { meal: 'Desayuno', title: 'Tortitas de avena, huevo y coco', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f2', grams: 120 }, { foodId: 'f60', grams: 10 }] },
-                { meal: 'Almuerzo', title: 'Carne de res magra con patatas y remolacha', items: [{ foodId: 'f30', grams: 180 }, { foodId: 'f22', grams: 200 }, { foodId: 'f40', grams: 80 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Uvas con chocolate negro 85%', items: [{ foodId: 'f67', grams: 150 }, { foodId: 'f61', grams: 15 }] },
-                { meal: 'Cena', title: 'Revuelto de huevos con berenjena y mozzarella', items: [{ foodId: 'f2', grams: 120 }, { foodId: 'f41', grams: 150 }, { foodId: 'f35', grams: 40 }, { foodId: 'f8', grams: 10 }] }
+                { meal: 'Desayuno', title: 'Tortitas de avena, huevo y coco', prep: 'Triturar avena con huevo y cocinar en sartén antiadherente.', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f2', grams: 120 }, { foodId: 'f60', grams: 10 }] },
+                { meal: 'Media mañana', title: 'Kéfir sin lactosa con plátano', prep: 'Batir o servir kéfir acompañado de plátano.', items: [{ foodId: 'f51', grams: 200 }, { foodId: 'f15', grams: 110 }] },
+                { meal: 'Almuerzo', title: 'Carne de res magra con patatas y calabaza', prep: 'Asar patatas y calabaza; cocinar carne magra a la plancha.', items: [{ foodId: 'f30', grams: 180 }, { foodId: 'f22', grams: 180 }, { foodId: 'f56', grams: 100 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Uvas con chocolate negro 85%', prep: 'Lavar uvas y acompañar con chocolate negro.', items: [{ foodId: 'f67', grams: 150 }, { foodId: 'f61', grams: 15 }] },
+                { meal: 'Cena', title: 'Revuelto de huevos con berenjena y mozzarella', prep: 'Pochar berenjena y cuajar con huevos y mozzarella.', items: [{ foodId: 'f2', grams: 120 }, { foodId: 'f41', grams: 150 }, { foodId: 'f35', grams: 40 }, { foodId: 'f8', grams: 10 }] }
             ],
             Domingo: [
-                { meal: 'Desayuno', title: 'Porridge de avena, chía y naranja', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f17', grams: 180 }] },
-                { meal: 'Almuerzo', title: 'Salmón a la plancha con arroz y espinacas', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f4', grams: 75 }, { foodId: 'f20', grams: 80 }, { foodId: 'f8', grams: 10 }] },
-                { meal: 'Snacks', title: 'Batido Whey Isolate con fresas', items: [{ foodId: 'f27', grams: 30 }, { foodId: 'f46', grams: 150 }] },
-                { meal: 'Cena', title: 'Queso cottage con aguacate, huevo y pan espelta', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f18', grams: 75 }, { foodId: 'f2', grams: 60 }, { foodId: 'f37', grams: 35 }] }
+                { meal: 'Desayuno', title: 'Porridge de avena, chía y naranja', prep: 'Cocer avena en leche sin lactosa con chía y naranja.', items: [{ foodId: 'f6', grams: 50 }, { foodId: 'f33', grams: 250 }, { foodId: 'f29', grams: 12 }, { foodId: 'f17', grams: 180 }] },
+                { meal: 'Media mañana', title: 'Yogur proteico con almendras', prep: 'Toma proteica y saciante.', items: [{ foodId: 'f32', grams: 125 }, { foodId: 'f58', grams: 20 }] },
+                { meal: 'Almuerzo', title: 'Salmón a la plancha con arroz y espinacas', prep: 'Cocinar salmón y acompañar con arroz y espinacas salteadas.', items: [{ foodId: 'f9', grams: 160 }, { foodId: 'f4', grams: 75 }, { foodId: 'f20', grams: 80 }, { foodId: 'f8', grams: 10 }] },
+                { meal: 'Merienda', title: 'Batido Whey Isolate con fresas', prep: 'Batir proteína con fresas y agua fría.', items: [{ foodId: 'f27', grams: 30 }, { foodId: 'f46', grams: 120 }] },
+                { meal: 'Cena', title: 'Queso cottage con aguacate, huevo y pan espelta', prep: 'Tostada con aguacate, huevo cocido y queso cottage.', items: [{ foodId: 'f34', grams: 150 }, { foodId: 'f18', grams: 75 }, { foodId: 'f2', grams: 60 }, { foodId: 'f37', grams: 35 }] }
             ]
         };
 
-        // LISTA DE COMPRA DETALLADA CON CAMPOS SEPARADOS (PRODUCTO, CANTIDAD, TIENDA, PRECIO)
+        // LISTA DE COMPRA INTACTA
         const DEFAULT_SHOPPING_ITEMS = [
-            // 1. Grasas y Semillas
             { id: 'sg1', cat: '1. Grasas y Semillas', name: 'Aceite de oliva virgen extra', qty: '250 ml', price: 2.50, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sg2', cat: '1. Grasas y Semillas', name: 'Nueces', qty: '150 g', price: 1.80, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sg3', cat: '1. Grasas y Semillas', name: 'Crema de almendra 100 %', qty: '100 g', price: 2.50, store: 'Herbolario', toBuy: true, checked: false },
             { id: 'sg4', cat: '1. Grasas y Semillas', name: 'Semillas de chía', qty: '100 g', price: 1.50, store: 'Mercadona', toBuy: true, checked: false },
-
-            // 2. Proteínas
             { id: 'sp1', cat: '2. Proteínas', name: 'Huevos', qty: '6 uds', price: 1.65, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sp2', cat: '2. Proteínas', name: 'Pollo', qty: '500 g', price: 3.50, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sp3', cat: '2. Proteínas', name: 'Pavo', qty: '500 g', price: 3.10, store: 'Mercadona', toBuy: true, checked: false },
@@ -965,24 +1120,18 @@
             { id: 'sp10', cat: '2. Proteínas', name: 'Leche', qty: '1 L', price: 0.95, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sp11', cat: '2. Proteínas', name: 'Queso Cottage', qty: '200 g', price: 1.25, store: 'Lidl', toBuy: true, checked: false },
             { id: 'sp12', cat: '2. Proteínas', name: 'Queso Mozzarella', qty: '200 g', price: 1.65, store: 'Lidl', toBuy: true, checked: false },
-
-            // 3. Carbohidratos
             { id: 'sc1', cat: '3. Carbohidratos', name: 'Arroz', qty: '500 g', price: 0.65, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sc2', cat: '3. Carbohidratos', name: 'Avena', qty: '400 g', price: 0.85, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sc3', cat: '3. Carbohidratos', name: 'Pasta Integral', qty: '250 g', price: 0.80, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sc4', cat: '3. Carbohidratos', name: 'Pan Integral o Masa Madre', qty: '1 paq', price: 1.35, store: 'Panadería / Lidl', toBuy: true, checked: false },
             { id: 'sc5', cat: '3. Carbohidratos', name: 'Patatas', qty: '750 g', price: 0.85, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sc6', cat: '3. Carbohidratos', name: 'Boniatos', qty: '500 g', price: 0.90, store: 'Frutería', toBuy: true, checked: false },
-
-            // 4. Verduras
             { id: 'sv1', cat: '4. Verduras', name: 'Zanahorias', qty: '400 g', price: 0.55, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sv2', cat: '4. Verduras', name: 'Espinacas', qty: '300 g', price: 1.15, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sv3', cat: '4. Verduras', name: 'Remolacha', qty: '300 g', price: 1.00, store: 'Mercadona', toBuy: true, checked: false },
             { id: 'sv4', cat: '4. Verduras', name: 'Berenjena', qty: '300 g', price: 1.00, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sv5', cat: '4. Verduras', name: 'Pimentón', qty: '2 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sv6', cat: '4. Verduras', name: 'Pepino', qty: '2 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
-
-            // 5. Frutas
             { id: 'sf1', cat: '5. Frutas', name: 'Kiwis', qty: '6 uds', price: 2.20, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sf2', cat: '5. Frutas', name: 'Plátanos', qty: '5 uds', price: 1.15, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sf3', cat: '5. Frutas', name: 'Naranjas', qty: '4 uds', price: 2.00, store: 'Frutería', toBuy: true, checked: false },
@@ -991,15 +1140,12 @@
             { id: 'sf6', cat: '5. Frutas', name: 'Manzana Verde', qty: '3 uds', price: 1.10, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sf7', cat: '5. Frutas', name: 'Piña', qty: '1 ud', price: 2.30, store: 'Frutería', toBuy: true, checked: false },
             { id: 'sf8', cat: '5. Frutas', name: 'Uvas', qty: '300 g', price: 1.50, store: 'Frutería', toBuy: true, checked: false },
-
-            // 6. Suplementos
             { id: 'ss1', cat: '6. Suplementos', name: 'Whey Protein', qty: '1 dosis/sem', price: 5.00, store: 'Online / Tienda', toBuy: true, checked: false },
             { id: 'ss2', cat: '6. Suplementos', name: 'Creatina', qty: '35 g/sem', price: 3.50, store: 'Online / Tienda', toBuy: true, checked: false },
             { id: 'ss3', cat: '6. Suplementos', name: 'Vitaminas', qty: '7 caps/sem', price: 2.50, store: 'Farmacia / Online', toBuy: true, checked: false },
             { id: 'ss4', cat: '6. Suplementos', name: 'Magnesio', qty: '7 caps/sem', price: 1.50, store: 'Farmacia / Online', toBuy: true, checked: false }
         ];
 
-        // PROTOCOLO DE SUPLEMENTACIÓN PRECARGADO
         const DEFAULT_SUPPLEMENTS = [
             { id: 'sup1', name: 'Whey Protein Isolate', dose: '1 scoop (30 g)', timing: 'Pre / Post Entreno', kcal: 115, prot: 25.2, carb: 0.8, fat: 0.5 },
             { id: 'sup2', name: 'Creatina Monohidrato', dose: '5 g diarios', timing: 'Pre / Post Entreno', kcal: 0, prot: 0, carb: 0, fat: 0 },
@@ -1010,15 +1156,38 @@
             { id: 'sup7', name: 'Multivitamínico', dose: '1 comprimido', timing: 'Mañana / Desayuno', kcal: 0, prot: 0, carb: 0, fat: 0 }
         ];
 
-        // 2. ESTADO GLOBAL DE LA APLICACIÓN (Persistente en localStorage)
+        // 2. ESTADO GLOBAL DE LA APLICACIÓN
         let appState = {
             currentDate: getLocalTodayStr(),
             theme: 'light',
             selectedPlanDay: 'Lunes',
             dietType: 'balanced',
+            planConfig: {
+                step: 1,
+                wizardOpen: false,
+                objective: 'lose', // lose, gain_muscle, gain_weight, maintain
+                kcalDelta: 400,    // configurable déficit o superávit
+                approach: 'balanced', // balanced, mediterranean, high_protein, low_carb, custom
+                lowCarbLimit: 110, // g/día configurables para enfoque bajo en carbohidratos
+                mealsPerDay: 5,    // 3, 4 o 5 tomas
+                customMacros: {
+                    kcal: 2000,
+                    prot: 140,
+                    carb: 200,
+                    fat: 65,
+                    fiber: 30
+                },
+                ibs: {
+                    enabled: false,
+                    subtype: 'SII-M',
+                    phase: 'none',
+                    triggers: ''
+                }
+            },
+            activeWeeklyPlan: JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE)),
             customWeeklyPlan: JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE)),
-            shoppingPeriod: 1, // 1 = Semanal, 2 = Quincenal, 4 = Mensual
-            shoppingOnlyToBuy: false, // false = ver todos, true = ocultar los que no se van a comprar
+            shoppingPeriod: 1,
+            shoppingOnlyToBuy: false,
             weeklyBudget: 110.00,
             exclusions: {
                 lactose: false,
@@ -1034,7 +1203,7 @@
                 weight: 76.0,
                 targetWeight: 72.0,
                 activity: 1.55,
-                goal: 'lose' // lose, maintain, gain
+                goal: 'lose'
             },
             targets: {
                 bmr: 1724,
@@ -1048,11 +1217,8 @@
             },
             foods: [...DEFAULT_FOODS],
             supplements: [...DEFAULT_SUPPLEMENTS],
-            // Registro diario indexado por fecha: { "2026-12-06": { meals: [], water: 0, takenSupplements: [] } }
             dailyLogs: {},
-            // Historial de peso: [ { date: "2026-12-06", weight: 76.0 } ]
             weightHistory: [],
-            // Lista de compras activa
             shoppingList: [...DEFAULT_SHOPPING_ITEMS]
         };
 
@@ -1066,17 +1232,16 @@
         // 3. INICIALIZACIÓN Y PERSISTENCIA LOCAL
         window.onload = function () {
             loadState();
-            // Forzar siempre la fecha local real al iniciar la app
             appState.currentDate = getLocalTodayStr();
             applyTheme(appState.theme);
             setupDatePicker();
             populateProfileForm();
             calculateNutritionalTargets();
+            runPlanSelfTests();
             renderAll();
             registerPWA();
         };
 
-        // Detectar cambio de día cuando la PWA vuelve de segundo plano en el móvil
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
                 const realToday = getLocalTodayStr();
@@ -1105,12 +1270,28 @@
                 try {
                     const parsed = JSON.parse(saved);
                     appState = { ...appState, ...parsed };
-                    // Siempre actualizar currentDate al día real actual
                     appState.currentDate = getLocalTodayStr();
                     const customFoods = (appState.foods || []).filter(f => f.id && (f.id.startsWith('custom_') || f.id.startsWith('recipe_')));
                     appState.foods = [...customFoods, ...DEFAULT_FOODS];
                     if (!appState.exclusions) {
                         appState.exclusions = { lactose: false, gluten: false, nuts: false, fish: false };
+                    }
+                    // Migración segura para planConfig v1.1
+                    if (!appState.planConfig) {
+                        appState.planConfig = {
+                            step: 1,
+                            wizardOpen: false,
+                            objective: appState.profile.goal === 'gain' ? 'gain_muscle' : (appState.profile.goal || 'lose'),
+                            kcalDelta: 400,
+                            approach: appState.dietType || 'balanced',
+                            lowCarbLimit: 110,
+                            mealsPerDay: 5,
+                            customMacros: { kcal: 2000, prot: 140, carb: 200, fat: 65, fiber: 30 },
+                            ibs: { enabled: false, subtype: 'SII-M', phase: 'none', triggers: '' }
+                        };
+                    }
+                    if (!appState.activeWeeklyPlan) {
+                        appState.activeWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
                     }
                     if (!appState.customWeeklyPlan) {
                         appState.customWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
@@ -1140,25 +1321,70 @@
             return appState.dailyLogs[dateStr];
         }
 
-        // 4. MOTOR DE CÁLCULOS NUTRICIONALES (Mifflin-St Jeor)
+        // 4. MOTOR DE CÁLCULOS NUTRICIONALES (Soporta los 4 objetivos + enfoque seleccionado)
         function calculateNutritionalTargets() {
             const p = appState.profile;
+            const cfg = appState.planConfig || {};
+            // Sincronizar objetivo entre perfil y plan
+            let goal = p.goal === 'gain' ? 'gain_muscle' : p.goal;
+            if (cfg.objective) {
+                goal = cfg.objective;
+                p.goal = goal;
+            }
+
             let bmr = (10 * p.weight) + (6.25 * p.height) - (5 * p.age);
             bmr += (p.sex === 'male') ? 5 : -161;
             bmr = Math.round(bmr);
 
             const tdee = Math.round(bmr * p.activity);
+            const delta = Math.abs(parseInt(cfg.kcalDelta) || 400);
 
             let targetKcal = tdee;
-            if (p.goal === 'lose') targetKcal = Math.max(1200, tdee - 400);
-            if (p.goal === 'gain') targetKcal = tdee + 300;
+            let protFactor = 1.8;
+            let fatRatio = 0.27;
 
-            const protGrams = Math.round(p.weight * (p.goal === 'lose' ? 2.0 : 1.8));
-            const fatGrams = Math.round((targetKcal * 0.27) / 9);
-            const remainingKcal = Math.max(0, targetKcal - (protGrams * 4) - (fatGrams * 9));
-            const carbGrams = Math.round(remainingKcal / 4);
+            if (goal === 'lose') {
+                targetKcal = Math.max(1200, tdee - delta);
+                protFactor = 2.0; // Preservar masa muscular
+            } else if (goal === 'gain_muscle') {
+                targetKcal = tdee + delta;
+                protFactor = 2.0; // Síntesis proteica
+            } else if (goal === 'gain_weight') {
+                // Independiente de ganar masa muscular: no asume entrenamiento de fuerza
+                targetKcal = tdee + delta;
+                protFactor = 1.6;
+                fatRatio = 0.30; // Mayor densidad calórica
+            } else {
+                // maintain
+                targetKcal = tdee;
+                protFactor = 1.7;
+            }
 
-            const fiberGrams = Math.max(25, Math.round((targetKcal / 1000) * 14));
+            // Ajustes según enfoque nutricional activo
+            const approach = cfg.approach || appState.dietType || 'balanced';
+            if (approach === 'high_protein') {
+                protFactor = Math.min(2.3, protFactor + 0.25);
+            }
+
+            let protGrams = Math.round(p.weight * protFactor);
+            let fatGrams = Math.round((targetKcal * fatRatio) / 9);
+            let carbGrams = Math.round(Math.max(40, (targetKcal - (protGrams * 4) - (fatGrams * 9)) / 4));
+
+            if (approach === 'low_carb') {
+                const limitC = Math.max(50, Math.min(180, parseInt(cfg.lowCarbLimit) || 110));
+                carbGrams = limitC;
+                const remForFat = Math.max(0, targetKcal - (protGrams * 4) - (carbGrams * 4));
+                fatGrams = Math.round(remForFat / 9);
+            } else if (approach === 'custom' && cfg.customMacros) {
+                targetKcal = parseInt(cfg.customMacros.kcal) || targetKcal;
+                protGrams = parseInt(cfg.customMacros.prot) || protGrams;
+                carbGrams = parseInt(cfg.customMacros.carb) || carbGrams;
+                fatGrams = parseInt(cfg.customMacros.fat) || fatGrams;
+            }
+
+            const fiberGrams = (approach === 'custom' && cfg.customMacros && cfg.customMacros.fiber)
+                ? parseInt(cfg.customMacros.fiber)
+                : Math.max(25, Math.round((targetKcal / 1000) * 14));
             const waterMl = Math.round(p.weight * 35);
 
             appState.targets = {
@@ -1180,7 +1406,7 @@
             if (waterEl) waterEl.textContent = `${waterMl} ml`;
         }
 
-        // 5. ACCIONES DE HIDRATACIÓN Y DIARIO ALIMENTARIO
+        // 5. ACCIONES DE HIDRATACIÓN Y DIARIO ALIMENTARIO (INTACTAS)
         function addWater(ml) {
             const log = getDayLog(appState.currentDate);
             log.water = Math.max(0, log.water + ml);
@@ -1208,7 +1434,6 @@
                 name: selectedFoodItem.name,
                 grams: grams,
                 displayMeasure: displayMeasure,
-                // Guardar copia exacta de nutrientes consumidos
                 kcal: Math.round(selectedFoodItem.kcal * ratio),
                 prot: +(selectedFoodItem.prot * ratio).toFixed(1),
                 carb: +(selectedFoodItem.carb * ratio).toFixed(1),
@@ -1233,29 +1458,24 @@
             showToast('Alimento eliminado del diario');
         }
 
-        // 6. CÁLCULO DEL DAILY NUTRITION SCORE (0 - 100)
+        // 6. DAILY NUTRITION SCORE
         function calculateNutritionScore(totals, targets) {
             if (totals.kcal === 0 && totals.water === 0) return 0;
-
-            // Función auxiliar: premia acercarse al 100%, penaliza tanto quedarse corto como pasarse mucho
             const calcAccuracy = (actual, target) => {
                 if (target === 0) return 1;
                 const ratio = actual / target;
-                if (ratio <= 1) return ratio; // 0 a 1
-                // Penalización suave si se pasa del objetivo
+                if (ratio <= 1) return ratio;
                 return Math.max(0, 1 - (ratio - 1) * 1.5);
             };
-
-            const kcalScore = calcAccuracy(totals.kcal, targets.kcal) * 35; // 35% peso
-            const protScore = calcAccuracy(totals.prot, targets.prot) * 25; // 25% peso
-            const carbScore = calcAccuracy(totals.carb, targets.carb) * 15; // 15% peso
-            const fatScore  = calcAccuracy(totals.fat, targets.fat)   * 10; // 10% peso
-            const waterScore = Math.min(1, totals.water / targets.water) * 15; // 15% peso
-
+            const kcalScore = calcAccuracy(totals.kcal, targets.kcal) * 35;
+            const protScore = calcAccuracy(totals.prot, targets.prot) * 25;
+            const carbScore = calcAccuracy(totals.carb, targets.carb) * 15;
+            const fatScore  = calcAccuracy(totals.fat, targets.fat)   * 10;
+            const waterScore = Math.min(1, totals.water / targets.water) * 15;
             return Math.min(100, Math.round(kcalScore + protScore + carbScore + fatScore + waterScore));
         }
 
-        // 7. MOTOR DE RECOMENDACIONES BASADO EN REGLAS
+        // 7. MOTOR DE RECOMENDACIONES
         function generateSmartRecommendation(totals, targets) {
             if (totals.kcal === 0) {
                 return "Aún no hay registros hoy. Empieza añadiendo tu desayuno o registrando un vaso de agua para activar el seguimiento.";
@@ -1282,7 +1502,7 @@
             return `Vas por buen camino: llevas el ${Math.round(kcalPct * 100)}% de tus calorías y ${Math.round(totals.prot)}g de proteína.`;
         }
 
-        // 8. RENDERIZADO DE INTERFAZ
+        // 8. RENDERIZADO GENERAL
         function renderAll() {
             renderDashboard();
             renderDiary();
@@ -1296,7 +1516,6 @@
             const log = getDayLog(appState.currentDate);
             const t = appState.targets;
 
-            // Sumar totales del día
             const totals = log.meals.reduce((acc, item) => {
                 acc.kcal += item.kcal;
                 acc.prot += item.prot;
@@ -1306,7 +1525,6 @@
                 return acc;
             }, { kcal: 0, prot: 0, carb: 0, fat: 0, fiber: 0, water: log.water });
 
-            // Actualizar textos Calorías
             document.getElementById('dash-kcal-consumed').textContent = Math.round(totals.kcal);
             document.getElementById('dash-kcal-target').textContent = t.kcal;
             const kcalPct = Math.min(100, Math.round((totals.kcal / t.kcal) * 100));
@@ -1316,7 +1534,6 @@
             const rem = t.kcal - Math.round(totals.kcal);
             document.getElementById('dash-kcal-remaining').textContent = rem >= 0 ? `Restantes: ${rem} kcal` : `Exceso: ${Math.abs(rem)} kcal`;
 
-            // Cambiar color barra si se excede
             const barEl = document.getElementById('dash-kcal-bar');
             if (totals.kcal > t.kcal * 1.05) {
                 barEl.className = "h-full bg-rose-500 rounded-full transition-all duration-500";
@@ -1324,7 +1541,6 @@
                 barEl.className = "h-full bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full transition-all duration-500";
             }
 
-            // Macros
             document.getElementById('dash-prot-val').textContent = Math.round(totals.prot);
             document.getElementById('dash-prot-target').textContent = t.prot;
             document.getElementById('dash-prot-bar').style.width = `${Math.min(100, (totals.prot / t.prot) * 100)}%`;
@@ -1337,22 +1553,18 @@
             document.getElementById('dash-fat-target').textContent = t.fat;
             document.getElementById('dash-fat-bar').style.width = `${Math.min(100, (totals.fat / t.fat) * 100)}%`;
 
-            // Fibra
             document.getElementById('dash-fiber-val').textContent = totals.fiber.toFixed(1);
             document.getElementById('dash-fiber-target').textContent = t.fiber;
 
-            // Agua
             document.getElementById('dash-water-val').textContent = totals.water;
             document.getElementById('dash-water-target').textContent = t.water;
             const waterPct = Math.min(100, Math.round((totals.water / t.water) * 100));
             document.getElementById('dash-water-bar').style.width = `${waterPct}%`;
             document.getElementById('dash-water-percent').textContent = `${Math.round((totals.water / t.water) * 100)}%`;
 
-            // Score y Recomendación
             document.getElementById('dash-score').textContent = calculateNutritionScore(totals, t);
             document.getElementById('ai-recommendation-text').textContent = generateSmartRecommendation(totals, t);
 
-            // Tarjetas rápidas de Peso y Suplementos en Inicio
             const p = appState.profile;
             const heightM = p.height / 100;
             const bmi = (p.weight / (heightM * heightM)).toFixed(1);
@@ -1414,7 +1626,7 @@
             }).join('');
         }
 
-        // ================= LÓGICA DE SUPLEMENTACIÓN (FASE 3) =================
+        // SUPLEMENTACIÓN (INTACTA)
         function renderSupplementsInDiary() {
             const listEl = document.getElementById('diary-supplements-list');
             if (!listEl) return;
@@ -1463,9 +1675,7 @@
             const entryMarkerId = `sup_entry_${supId}`;
 
             if (idx === -1) {
-                // Marcar como tomado
                 log.takenSupplements.push(supId);
-                // Si aporta calorías o macros, añadirlo automáticamente al diario (en Snacks) sin duplicar
                 if (sup.kcal > 0 || sup.prot > 0 || sup.fat > 0) {
                     log.meals = log.meals.filter(m => m.id !== entryMarkerId);
                     log.meals.push({
@@ -1484,7 +1694,6 @@
                 }
                 showToast(`${sup.name} registrado`);
             } else {
-                // Desmarcar
                 log.takenSupplements.splice(idx, 1);
                 log.meals = log.meals.filter(m => m.id !== entryMarkerId);
                 showToast(`${sup.name} desmarcado`);
@@ -1497,11 +1706,9 @@
         function openAddSupplementModal() {
             document.getElementById('supplement-modal').classList.remove('hidden');
         }
-
         function closeAddSupplementModal() {
             document.getElementById('supplement-modal').classList.add('hidden');
         }
-
         function saveNewSupplement(e) {
             e.preventDefault();
             const name = document.getElementById('sup-name').value.trim();
@@ -1509,25 +1716,14 @@
             const timing = document.getElementById('sup-timing').value;
             const kcal = parseFloat(document.getElementById('sup-kcal').value) || 0;
             const prot = parseFloat(document.getElementById('sup-prot').value) || 0;
-
             if (!name) return;
-            appState.supplements.push({
-                id: 'sup_' + Date.now(),
-                name,
-                dose,
-                timing,
-                kcal,
-                prot,
-                carb: 0,
-                fat: 0
-            });
+            appState.supplements.push({ id: 'sup_' + Date.now(), name, dose, timing, kcal, prot, carb: 0, fat: 0 });
             saveState();
             closeAddSupplementModal();
             e.target.reset();
             renderAll();
             showToast(`Suplemento "${name}" añadido`);
         }
-
         function deleteSupplementFromProtocol(supId) {
             appState.supplements = appState.supplements.filter(s => s.id !== supId);
             const log = getDayLog(appState.currentDate);
@@ -1538,20 +1734,17 @@
             showToast('Suplemento eliminado del protocolo');
         }
 
+        // PROGRESO CORPORAL (INTACTO)
         function renderProgress() {
             const p = appState.profile;
             document.getElementById('prog-current-weight').textContent = `${p.weight} kg`;
             document.getElementById('prog-target-weight').textContent = `${p.targetWeight} kg`;
-            
-            // Cálculo IMC
             const heightM = p.height / 100;
             const bmi = (p.weight / (heightM * heightM)).toFixed(1);
             document.getElementById('prog-bmi').textContent = bmi;
 
-            // Lista Historial
             const listEl = document.getElementById('weight-history-list');
             const sorted = [...appState.weightHistory].sort((a, b) => b.date.localeCompare(a.date));
-            
             listEl.innerHTML = sorted.map(entry => `
                 <div class="flex justify-between items-center text-xs py-2 border-b border-slate-100 dark:border-slate-800 last:border-none">
                     <span class="text-slate-500 font-medium">${entry.date}</span>
@@ -1559,20 +1752,16 @@
                 </div>
             `).join('');
 
-            // Gráfico SVG simple y responsivo
             const chartEl = document.getElementById('weight-chart-container');
             const chronological = [...appState.weightHistory].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
-            
             if (chronological.length < 2) {
                 chartEl.innerHTML = `<p class="text-xs text-slate-400 text-center">Registra al menos 2 pesajes en días distintos para ver tu curva de evolución.</p>`;
                 return;
             }
-
             const weights = chronological.map(d => d.weight);
             const minW = Math.min(...weights) - 1;
             const maxW = Math.max(...weights) + 1;
             const range = maxW - minW || 1;
-
             const width = 300;
             const height = 120;
             const points = chronological.map((d, i) => {
@@ -1587,10 +1776,7 @@
                     ${chronological.map((d, i) => {
                         const x = (i / (chronological.length - 1)) * (width - 40) + 20;
                         const y = height - (((d.weight - minW) / range) * (height - 40) + 20);
-                        return `
-                            <circle cx="${x}" cy="${y}" r="4" fill="#10b981" />
-                            <text x="${x}" y="${y - 8}" font-size="9" font-weight="bold" fill="currentColor" text-anchor="middle">${d.weight}</text>
-                        `;
+                        return `<circle cx="${x}" cy="${y}" r="4" fill="#10b981" /><text x="${x}" y="${y - 8}" font-size="9" font-weight="bold" fill="currentColor" text-anchor="middle">${d.weight}</text>`;
                     }).join('')}
                 </svg>
             `;
@@ -1603,15 +1789,12 @@
                 return;
             }
             appState.profile.weight = val;
-            
-            // Actualizar o añadir registro en la fecha actual
             const existingIdx = appState.weightHistory.findIndex(w => w.date === appState.currentDate);
             if (existingIdx >= 0) {
                 appState.weightHistory[existingIdx].weight = val;
             } else {
                 appState.weightHistory.push({ date: appState.currentDate, weight: val });
             }
-
             calculateNutritionalTargets();
             populateProfileForm();
             saveState();
@@ -1620,65 +1803,233 @@
             showToast(`Peso actualizado: ${val} kg`);
         }
 
-        // 9. MODALES DE ALIMENTOS
-        function openFoodModal(meal) {
-            setModalMeal(meal);
-            selectedFoodItem = null;
-            document.getElementById('food-quantity-panel').classList.add('hidden');
-            document.getElementById('food-search-input').value = '';
-            filterFoods();
-            document.getElementById('food-modal').classList.remove('hidden');
+        // ================= MOTOR DEL MÓDULO PLAN v1.1 =================
+        function openPlanWizard() {
+            appState.planConfig.wizardOpen = !appState.planConfig.wizardOpen;
+            renderPlan();
+            lucide.createIcons();
         }
 
-        function closeFoodModal() {
-            document.getElementById('food-modal').classList.add('hidden');
+        function setPlanWizardStep(stepNum) {
+            appState.planConfig.step = stepNum;
+            appState.planConfig.wizardOpen = true;
+            renderPlan();
+            lucide.createIcons();
         }
 
-        function setModalMeal(meal) {
-            selectedModalMeal = meal;
-            document.getElementById('modal-meal-label').textContent = meal;
-            document.querySelectorAll('.meal-pill').forEach(btn => {
-                if (btn.textContent === meal) {
-                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-brand-600', 'shadow-sm');
-                } else {
-                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-brand-600', 'shadow-sm');
-                }
-            });
+        function selectPlanObjective(objId) {
+            const obj = PLAN_OBJECTIVES.find(o => o.id === objId);
+            if (!obj) return;
+            appState.planConfig.objective = objId;
+            appState.planConfig.kcalDelta = obj.defaultDelta;
+            appState.profile.goal = objId;
+            calculateNutritionalTargets();
+            populateProfileForm();
+            renderPlan();
+            lucide.createIcons();
         }
 
-        // ================= LÓGICA DE PLANIFICACIÓN SEMANAL (FASE 2 + DIETA PERSONALIZADA) =================
-        function getActivePlanSource() {
-            if (appState.dietType === 'custom') {
-                if (!appState.customWeeklyPlan) {
-                    appState.customWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
-                }
-                return appState.customWeeklyPlan;
+        function onPlanDeltaChange(val) {
+            appState.planConfig.kcalDelta = parseInt(val) || 400;
+            calculateNutritionalTargets();
+            renderPlan();
+            lucide.createIcons();
+        }
+
+        function selectPlanApproach(appId) {
+            appState.planConfig.approach = appId;
+            appState.dietType = appId;
+            if (appId === 'custom' && (!appState.planConfig.customMacros || !appState.planConfig.customMacros.kcal)) {
+                appState.planConfig.customMacros = { ...appState.targets };
             }
-            return WEEKLY_PLAN_TEMPLATE;
+            calculateNutritionalTargets();
+            renderPlan();
+            lucide.createIcons();
         }
 
-        function getDietMultiplier() {
-            const type = appState.dietType || 'balanced';
-            if (type === 'high_protein') return { prot: 1.25, carb: 0.85, fat: 0.95 };
-            if (type === 'low_carb') return { prot: 1.15, carb: 0.55, fat: 1.2 };
-            return { prot: 1.0, carb: 1.0, fat: 1.0 };
+        function updateLowCarbLimit(val) {
+            appState.planConfig.lowCarbLimit = Math.max(50, Math.min(180, parseInt(val) || 110));
+            calculateNutritionalTargets();
+            renderPlan();
+            lucide.createIcons();
         }
 
-        function changeDietType() {
-            appState.dietType = document.getElementById('plan-diet-type').value;
+        function updateCustomPlanMacro(field, val) {
+            if (!appState.planConfig.customMacros) {
+                appState.planConfig.customMacros = { ...appState.targets };
+            }
+            appState.planConfig.customMacros[field] = Math.max(0, parseInt(val) || 0);
+            calculateNutritionalTargets();
+            renderPlan();
+            lucide.createIcons();
+        }
+
+        function validateCustomNutritionTargets() {
+            const cm = appState.planConfig.customMacros || appState.targets;
+            const bmr = appState.targets.bmr;
+            const warnings = [];
+            const macroKcal = (cm.prot * 4) + (cm.carb * 4) + (cm.fat * 9);
+
+            if (cm.kcal < Math.round(bmr * 0.85)) {
+                warnings.push(`Calorías (${cm.kcal} kcal) muy por debajo de tu metabolismo basal (${bmr} kcal).`);
+            }
+            if (cm.prot < Math.round(appState.profile.weight * 1.0)) {
+                warnings.push(`Proteína baja (${cm.prot}g) para tu peso corporal (${appState.profile.weight}kg).`);
+            }
+            if (cm.prot > Math.round(appState.profile.weight * 2.8)) {
+                warnings.push(`Aporte proteico elevado (${cm.prot}g): requiere valoración profesional.`);
+            }
+            if (cm.fat < 35) {
+                warnings.push(`Grasas demasiado bajas (${cm.fat}g): mínimo recomendado 35-40g/día.`);
+            }
+            if (Math.abs(macroKcal - cm.kcal) > 120) {
+                warnings.push(`Desajuste: tus macros suman ${macroKcal} kcal frente a ${cm.kcal} kcal objetivo.`);
+            }
+            return warnings;
+        }
+
+        function syncPlanExclusions() {
+            appState.exclusions = {
+                lactose: document.getElementById('plan-excl-lactose').checked,
+                gluten: document.getElementById('plan-excl-gluten').checked,
+                nuts: document.getElementById('plan-excl-nuts').checked,
+                fish: document.getElementById('plan-excl-fish').checked
+            };
+            populateProfileForm();
             saveState();
             renderPlan();
             lucide.createIcons();
-            showToast(appState.dietType === 'custom' ? 'Dieta Personalizada activada' : 'Enfoque de dieta actualizado');
         }
 
-        function cloneCurrentToCustom() {
-            appState.customWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
-            appState.dietType = 'custom';
+        function togglePlanIBS() {
+            appState.planConfig.ibs.enabled = document.getElementById('plan-ibs-enabled').checked;
             saveState();
             renderPlan();
             lucide.createIcons();
-            showToast('Plantilla base copiada a tu Dieta Personalizada');
+        }
+
+        function savePlanAdaptations() {
+            appState.planConfig.ibs.subtype = document.getElementById('plan-ibs-subtype').value;
+            appState.planConfig.ibs.phase = document.getElementById('plan-ibs-phase').value;
+            appState.planConfig.ibs.triggers = document.getElementById('plan-ibs-triggers').value;
+            saveState();
+        }
+
+        function savePlanMealsCount() {
+            appState.planConfig.mealsPerDay = parseInt(document.getElementById('plan-meals-count').value) || 5;
+            saveState();
+            renderPlan();
+            lucide.createIcons();
+        }
+
+        // Evaluación inteligente de compatibilidad Objetivo x Enfoque + Adaptaciones
+        function evaluatePlanCompatibility() {
+            const obj = appState.planConfig.objective || 'lose';
+            const app = appState.planConfig.approach || 'balanced';
+            const base = (COMPATIBILITY_MATRIX[obj] && COMPATIBILITY_MATRIX[obj][app])
+                ? { ...COMPATIBILITY_MATRIX[obj][app] }
+                : { level: 'Alta', msg: 'Combinación compatible.' };
+
+            // Reglas adicionales de seguridad
+            if (app === 'high_protein' && appState.targets.prot > appState.profile.weight * 2.5) {
+                base.level = 'Condicionada';
+                base.msg += ' ⚠️ Aporte proteico alto: consulta valoración profesional si existe patología renal previa.';
+            }
+            if (app === 'custom') {
+                const warns = validateCustomNutritionTargets();
+                if (warns.length > 0) {
+                    base.level = 'Condicionada';
+                    base.msg = warns[0];
+                }
+            }
+            return base;
+        }
+
+        // Generador inteligente de menú adaptado a objetivo, enfoque, alergias e IBS
+        function buildAdaptedWeeklyPlan() {
+            const cfg = appState.planConfig;
+            const excl = appState.exclusions || {};
+            const ibs = cfg.ibs || {};
+            const targetKcal = appState.targets.kcal;
+            const baseReferenceKcal = 1850; // Calorías promedio de la plantilla base
+            const scaleFactor = Math.max(0.65, Math.min(1.65, targetKcal / baseReferenceKcal));
+
+            const generated = {};
+            Object.entries(WEEKLY_PLAN_TEMPLATE).forEach(([day, meals]) => {
+                // Filtrar tomas según número de comidas configurado
+                let selectedMeals = meals;
+                if (cfg.mealsPerDay === 3) {
+                    selectedMeals = meals.filter(m => ['Desayuno', 'Almuerzo', 'Cena'].includes(m.meal));
+                } else if (cfg.mealsPerDay === 4) {
+                    selectedMeals = meals.filter(m => ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'].includes(m.meal));
+                }
+
+                generated[day] = selectedMeals.map(m => {
+                    const adaptedItems = m.items.map(it => {
+                        let food = appState.foods.find(f => f.id === it.foodId);
+                        if (!food) return null;
+
+                        // 1. Prioridad máxima: Alergias e Intolerancias (Sustitución segura automática)
+                        if (excl.lactose && food.cat === 'Lácteos' && !food.name.toLowerCase().includes('sin lactosa')) {
+                            food = appState.foods.find(f => f.id === 'f32') || food; // Yogur proteico sin lactosa
+                        }
+                        if (excl.gluten && (food.id === 'f52' || food.id === 'f54' || food.id === 'f37')) {
+                            food = appState.foods.find(f => f.id === 'f36') || food; // Pasta de arroz sin gluten
+                        }
+                        if (excl.nuts && (food.id === 'f25' || food.id === 'f58' || food.id === 'f59')) {
+                            food = appState.foods.find(f => f.id === 'f29') || food; // Semillas de chía
+                        }
+                        if (excl.fish && food.cat === 'Pescados') {
+                            food = appState.foods.find(f => f.id === 'f47') || food; // Pechuga de pavo
+                        }
+
+                        // 2. Reglas SII / FODMAP temporal (sin excluir todo innecesariamente)
+                        if (ibs.enabled && ibs.phase === 'restriction' && food.fodmap === 'high') {
+                            if (food.cat === 'Frutas') food = appState.foods.find(f => f.id === 'f43') || food; // Kiwi bajo FODMAP
+                            if (food.cat === 'Verduras') food = appState.foods.find(f => f.id === 'f39') || food; // Zanahoria
+                            if (food.cat === 'Cereales') food = appState.foods.find(f => f.id === 'f4') || food; // Arroz
+                        }
+
+                        // 3. Adaptación por Enfoque Nutricional
+                        let grams = Math.round(it.grams * scaleFactor);
+                        if (cfg.approach === 'low_carb' && ['Cereales', 'Tubérculos'].includes(food.cat)) {
+                            grams = Math.max(25, Math.round(grams * 0.45));
+                        } else if (cfg.approach === 'low_carb' && ['Aceites', 'Frutos secos'].includes(food.cat)) {
+                            grams = Math.round(grams * 1.25);
+                        } else if (cfg.approach === 'high_protein' && ['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) {
+                            grams = Math.round(grams * 1.2);
+                        } else if (cfg.objective === 'gain_weight' && ['Aceites', 'Frutos secos', 'Cereales'].includes(food.cat)) {
+                            grams = Math.round(grams * 1.15);
+                        }
+
+                        // Redondeo limpio a múltiplos de 5g
+                        grams = Math.max(5, Math.round(grams / 5) * 5);
+                        return { foodId: food.id, grams };
+                    }).filter(Boolean);
+
+                    return {
+                        meal: m.meal,
+                        title: m.title,
+                        prep: m.prep || 'Preparación saludable respetando tus tolerancias.',
+                        items: adaptedItems
+                    };
+                });
+            });
+
+            return generated;
+        }
+
+        function confirmAndGenerateWeeklyPlan() {
+            calculateNutritionalTargets();
+            const newPlan = buildAdaptedWeeklyPlan();
+            appState.activeWeeklyPlan = newPlan;
+            if (appState.planConfig.approach === 'custom') {
+                appState.customWeeklyPlan = JSON.parse(JSON.stringify(newPlan));
+            }
+            appState.planConfig.wizardOpen = false;
+            saveState();
+            renderAll();
+            showToast('¡Menú semanal generado y guardado correctamente!');
         }
 
         function selectPlanDay(day) {
@@ -1688,19 +2039,166 @@
         }
 
         function renderPlan() {
-            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
             const tabsEl = document.getElementById('plan-days-tabs');
             if (!tabsEl) return;
 
-            const currentType = appState.dietType || 'balanced';
-            document.getElementById('plan-diet-type').value = currentType;
-
-            const customBanner = document.getElementById('custom-plan-banner');
-            if (customBanner) {
-                if (currentType === 'custom') customBanner.classList.remove('hidden');
-                else customBanner.classList.add('hidden');
+            const cfg = appState.planConfig;
+            const wizardPanel = document.getElementById('plan-wizard-panel');
+            if (wizardPanel) {
+                if (cfg.wizardOpen) wizardPanel.classList.remove('hidden');
+                else wizardPanel.classList.add('hidden');
             }
 
+            // Actualizar botones de los 4 pasos
+            [1, 2, 3, 4].forEach(s => {
+                const btn = document.getElementById(`step-btn-${s}`);
+                const panel = document.getElementById(`plan-step-${s}`);
+                if (!btn || !panel) return;
+                if (cfg.step === s) {
+                    btn.className = 'plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-extrabold text-center bg-brand-600 text-white shadow-sm';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'plan-step-btn py-1.5 px-1 rounded-xl text-[11px] font-bold text-center text-slate-500';
+                    panel.classList.add('hidden');
+                }
+            });
+
+            // RENDER PASO 1: 4 OBJETIVOS
+            document.getElementById('plan-step1-kcal-badge').textContent = `${appState.targets.kcal} kcal/día`;
+            const objGrid = document.getElementById('plan-objectives-grid');
+            objGrid.innerHTML = PLAN_OBJECTIVES.map(o => {
+                const active = cfg.objective === o.id;
+                return `
+                    <button type="button" onclick="selectPlanObjective('${o.id}')" class="p-3 rounded-2xl border text-left transition-all ${active ? 'bg-brand-50 dark:bg-brand-500/15 border-brand-500 ring-1 ring-brand-500' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/60 dark:border-slate-800'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <i data-lucide="${o.icon}" class="w-4 h-4 ${active ? 'text-brand-600' : 'text-slate-400'}"></i>
+                            ${active ? '<span class="w-2 h-2 rounded-full bg-brand-500"></span>' : ''}
+                        </div>
+                        <p class="text-xs font-extrabold leading-tight">${o.name}</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">${o.desc}</p>
+                    </button>
+                `;
+            }).join('');
+
+            const deltaBox = document.getElementById('plan-delta-config');
+            if (cfg.objective === 'maintain') {
+                deltaBox.classList.add('hidden');
+            } else {
+                deltaBox.classList.remove('hidden');
+                const isLose = cfg.objective === 'lose';
+                document.getElementById('plan-delta-label').textContent = isLose ? 'Déficit energético:' : 'Superávit energético:';
+                document.getElementById('plan-delta-value').textContent = `${isLose ? '-' : '+'}${cfg.kcalDelta} kcal`;
+                document.getElementById('plan-delta-slider').value = cfg.kcalDelta;
+                document.getElementById('plan-delta-hint').textContent = isLose
+                    ? 'Déficit moderado para reducir grasa conservando masa muscular.'
+                    : (cfg.objective === 'gain_weight'
+                        ? 'Superávit progresivo con mayor densidad calórica saludable (no requiere entreno de fuerza).'
+                        : 'Superávit controlado para favorecer síntesis muscular.');
+            }
+
+            // RENDER PASO 2: 5 ENFOQUES + COMPATIBILIDAD
+            const appList = document.getElementById('plan-approaches-list');
+            appList.innerHTML = PLAN_APPROACHES.map(a => {
+                const active = cfg.approach === a.id;
+                return `
+                    <div onclick="selectPlanApproach('${a.id}')" class="p-3 rounded-2xl border cursor-pointer transition-all ${active ? 'bg-brand-50 dark:bg-brand-500/15 border-brand-500' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/60 dark:border-slate-800'}">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold">${a.name}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${a.badge}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${a.desc}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const paramsBox = document.getElementById('plan-approach-params');
+            if (cfg.approach === 'low_carb') {
+                paramsBox.classList.remove('hidden');
+                paramsBox.innerHTML = `
+                    <div class="flex justify-between text-xs">
+                        <span class="font-bold">Límite de Carbohidratos (No cetogénico):</span>
+                        <span class="font-extrabold text-brand-600">${cfg.lowCarbLimit} g/día</span>
+                    </div>
+                    <input type="range" min="60" max="160" step="10" value="${cfg.lowCarbLimit}" oninput="updateLowCarbLimit(this.value)" class="w-full accent-brand-600">
+                    <p class="text-[10px] text-slate-400">Mantiene fibra y micronutrientes sin restricciones extremas.</p>
+                `;
+            } else if (cfg.approach === 'custom') {
+                paramsBox.classList.remove('hidden');
+                const cm = cfg.customMacros || appState.targets;
+                const warns = validateCustomNutritionTargets();
+                paramsBox.innerHTML = `
+                    <span class="text-[11px] font-extrabold uppercase text-slate-400 block">Objetivos Manuales Validados</span>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block">Calorías (kcal)</label>
+                            <input type="number" value="${cm.kcal}" onchange="updateCustomPlanMacro('kcal', this.value)" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block">Proteínas (g)</label>
+                            <input type="number" value="${cm.prot}" onchange="updateCustomPlanMacro('prot', this.value)" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block">Carbohidratos (g)</label>
+                            <input type="number" value="${cm.carb}" onchange="updateCustomPlanMacro('carb', this.value)" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block">Grasas (g)</label>
+                            <input type="number" value="${cm.fat}" onchange="updateCustomPlanMacro('fat', this.value)" class="w-full bg-white dark:bg-slate-900 rounded-lg px-2 py-1.5 font-bold">
+                        </div>
+                    </div>
+                    ${warns.length > 0 ? `<div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 text-[11px] font-semibold">⚠️ ${warns.join(' ')}</div>` : `<p class="text-[10px] text-emerald-600 font-bold">✓ Valores coherentes con tus requerimientos</p>`}
+                `;
+            } else {
+                paramsBox.classList.add('hidden');
+            }
+
+            // Motor de Compatibilidad
+            const compat = evaluatePlanCompatibility();
+            const compatBox = document.getElementById('plan-compatibility-box');
+            if (compat.level === 'Alta') {
+                compatBox.className = 'p-3 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 text-xs space-y-1';
+                compatBox.innerHTML = `<div class="font-extrabold flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Compatibilidad: ALTA</div><p class="text-[11px] leading-snug">${compat.msg}</p>`;
+            } else {
+                compatBox.className = 'p-3 rounded-2xl border border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs space-y-1';
+                compatBox.innerHTML = `<div class="font-extrabold flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> Compatibilidad: CONDICIONADA</div><p class="text-[11px] leading-snug">${compat.msg}</p>`;
+            }
+
+            // RENDER PASO 3: ADAPTACIONES E IBS
+            const excl = appState.exclusions || {};
+            document.getElementById('plan-excl-lactose').checked = !!excl.lactose;
+            document.getElementById('plan-excl-gluten').checked = !!excl.gluten;
+            document.getElementById('plan-excl-nuts').checked = !!excl.nuts;
+            document.getElementById('plan-excl-fish').checked = !!excl.fish;
+
+            const ibs = cfg.ibs || { enabled: false, subtype: 'SII-M', phase: 'none', triggers: '' };
+            document.getElementById('plan-ibs-enabled').checked = !!ibs.enabled;
+            const ibsDetails = document.getElementById('plan-ibs-details');
+            if (ibs.enabled) {
+                ibsDetails.classList.remove('hidden');
+                document.getElementById('plan-ibs-subtype').value = ibs.subtype || 'SII-M';
+                document.getElementById('plan-ibs-phase').value = ibs.phase || 'none';
+                document.getElementById('plan-ibs-triggers').value = ibs.triggers || '';
+            } else {
+                ibsDetails.classList.add('hidden');
+            }
+            document.getElementById('plan-meals-count').value = cfg.mealsPerDay || 5;
+
+            // RENDER PASO 4: RESUMEN ANTES DE GENERAR
+            const objObj = PLAN_OBJECTIVES.find(o => o.id === cfg.objective) || PLAN_OBJECTIVES[0];
+            const appObj = PLAN_APPROACHES.find(a => a.id === cfg.approach) || PLAN_APPROACHES[0];
+            document.getElementById('plan-generation-summary').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-400">Objetivo:</span><span class="font-bold">${objObj.name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Enfoque:</span><span class="font-bold">${appObj.name} (${compat.level})</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Metas Diarias:</span><span class="font-extrabold text-brand-600">${appState.targets.kcal} kcal • ${appState.targets.prot}g P • ${appState.targets.carb}g C • ${appState.targets.fat}g G</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Estructura:</span><span class="font-bold">${cfg.mealsPerDay} comidas/día (Lunes a Domingo)</span></div>
+                ${ibs.enabled ? `<div class="text-[11px] text-amber-600 font-semibold pt-1">✓ Adaptación SII (${ibs.subtype}) aplicada</div>` : ''}
+            `;
+
+            // RENDER MENÚ SEMANAL ACTIVO (Lunes a Domingo)
+            document.getElementById('plan-active-badge').textContent = `${appObj.name} • ${objObj.name}`;
+            document.getElementById('plan-target-summary').textContent = `${appState.targets.kcal} kcal • ${appState.targets.prot}g P`;
+
+            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
             tabsEl.innerHTML = days.map(day => {
                 const isSelected = day === appState.selectedPlanDay;
                 return `
@@ -1710,31 +2208,24 @@
                 `;
             }).join('');
 
-            const planSource = getActivePlanSource();
+            const planSource = appState.activeWeeklyPlan || WEEKLY_PLAN_TEMPLATE;
             const dayMeals = planSource[appState.selectedPlanDay] || [];
-            const mult = getDietMultiplier();
-            let dayTotalKcal = 0;
-            let dayTotalProt = 0;
+            let dayTotalKcal = 0, dayTotalProt = 0;
 
             const container = document.getElementById('plan-meals-container');
             container.innerHTML = dayMeals.map((m, idx) => {
-                let mealKcal = 0;
-                let mealProt = 0;
-                const resolvedItems = m.items.map(it => {
+                let mealKcal = 0, mealProt = 0, mealCarb = 0, mealFat = 0, mealFiber = 0;
+                const resolvedItems = m.items.map((it, itemIdx) => {
                     const food = appState.foods.find(f => f.id === it.foodId);
                     if (!food) return null;
-                    let adjGrams = it.grams;
-                    if (currentType !== 'custom') {
-                        if (['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) {
-                            adjGrams = Math.round(it.grams * mult.prot);
-                        } else if (['Cereales', 'Tubérculos'].includes(food.cat)) {
-                            adjGrams = Math.round(it.grams * mult.carb);
-                        }
-                    }
-                    const ratio = adjGrams / 100;
+                    const ratio = it.grams / 100;
                     mealKcal += Math.round(food.kcal * ratio);
                     mealProt += +(food.prot * ratio).toFixed(1);
-                    return { food, grams: adjGrams };
+                    mealCarb += +(food.carb * ratio).toFixed(1);
+                    mealFat += +(food.fat * ratio).toFixed(1);
+                    mealFiber += +((food.fiber || 0) * ratio).toFixed(1);
+                    const exclWarn = checkFoodExclusionWarning(food);
+                    return { food, grams: it.grams, itemIdx, exclWarn };
                 }).filter(Boolean);
 
                 dayTotalKcal += mealKcal;
@@ -1748,46 +2239,82 @@
                                 <h3 class="text-sm font-extrabold leading-snug">${m.title}</h3>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="openEditPlanModal('${appState.selectedPlanDay}', ${idx})" title="Editar o personalizar comida" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                <button onclick="openEditPlanModal('${appState.selectedPlanDay}', ${idx})" title="Sustituir ingredientes o editar receta" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                                    <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
                                 </button>
                                 <span class="text-xs font-extrabold bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">${mealKcal} kcal</span>
                             </div>
                         </div>
-                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1">
+
+                        <!-- Ingredientes con opción de sustitución directa -->
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
                             ${resolvedItems.map(ri => `
-                                <li class="flex justify-between">
-                                    <span>• ${ri.food.name}</span>
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">${ri.grams}g</span>
+                                <li class="flex justify-between items-center gap-2 bg-slate-50 dark:bg-slate-800/40 px-2.5 py-1.5 rounded-xl">
+                                    <span class="truncate flex-1">• ${ri.food.name} ${ri.exclWarn ? `<span class="text-[10px] text-rose-500 font-bold">(⚠️ ${ri.exclWarn})</span>` : ''}</span>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="font-bold text-slate-700 dark:text-slate-200">${ri.grams}g</span>
+                                        <button onclick="openSubstituteIngredient('${appState.selectedPlanDay}', ${idx}, ${ri.itemIdx})" title="Sustituir este ingrediente" class="text-[10px] font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-1.5 py-0.5 rounded">
+                                            Cambiar
+                                        </button>
+                                    </div>
                                 </li>
                             `).join('')}
                         </ul>
+
+                        <!-- Preparación y Desglose completo de Macros + Fibra -->
+                        ${m.prep ? `<p class="text-[11px] text-slate-400 italic leading-snug">👨‍🍳 ${m.prep}</p>` : ''}
+                        <div class="flex flex-wrap gap-2 text-[10px] font-bold text-slate-500 pt-1">
+                            <span class="text-blue-600 dark:text-blue-400">P: ${Math.round(mealProt)}g</span>
+                            <span>•</span>
+                            <span class="text-amber-600 dark:text-amber-400">C: ${Math.round(mealCarb)}g</span>
+                            <span>•</span>
+                            <span class="text-rose-600 dark:text-rose-400">G: ${Math.round(mealFat)}g</span>
+                            <span>•</span>
+                            <span class="text-emerald-600 dark:text-emerald-400">Fibra: ${mealFiber.toFixed(1)}g</span>
+                        </div>
+
                         <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
-                            <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">Proteína: ${Math.round(mealProt)}g</span>
+                            <span class="text-[10px] text-slate-400">Confirmación manual requerida</span>
                             <button onclick="logPlannedMealToDiary(${idx})" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
-                                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Enviar al Diario de Hoy
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Confirmar en Diario de Hoy
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            document.getElementById('plan-day-macros').textContent = `${dayTotalKcal} kcal • ${Math.round(dayTotalProt)}g Proteína`;
+            document.getElementById('plan-day-macros').textContent = `${dayTotalKcal} kcal • ${Math.round(dayTotalProt)}g P`;
+        }
+
+        // SUSTITUCIÓN DE INGREDIENTES Y RECETAS (Recalcula receta, comida, día, semana y lista de compras)
+        let substitutingItemIndex = null;
+
+        function openSubstituteIngredient(day, mealIdx, itemIdx) {
+            substitutingItemIndex = itemIdx;
+            openEditPlanModal(day, mealIdx);
+            const currentItem = editingPlanDraft.items[itemIdx];
+            const food = appState.foods.find(f => f.id === currentItem.foodId);
+            document.getElementById('edit-plan-search-label').textContent = `Sustituir "${food ? food.name : 'ingrediente'}" por:`;
+            // Pre-filtrar por categoría equivalente
+            if (food) {
+                document.getElementById('edit-plan-search').value = food.cat;
+                filterPlanFoods();
+            }
         }
 
         function openEditPlanModal(day, mealIdx) {
-            // Si aún no estaba en modo personalizada, clonamos la dieta actual a personalizada para editar sobre ella
-            if (appState.dietType !== 'custom') {
-                appState.customWeeklyPlan = JSON.parse(JSON.stringify(WEEKLY_PLAN_TEMPLATE));
-                appState.dietType = 'custom';
-            }
             editingPlanDay = day;
             editingPlanMealIdx = mealIdx;
-            editingPlanDraft = JSON.parse(JSON.stringify(appState.customWeeklyPlan[day][mealIdx]));
+            const source = appState.activeWeeklyPlan || WEEKLY_PLAN_TEMPLATE;
+            editingPlanDraft = JSON.parse(JSON.stringify(source[day][mealIdx]));
 
             document.getElementById('edit-plan-subtitle').textContent = `${day} • ${editingPlanDraft.meal}`;
             document.getElementById('edit-plan-title').value = editingPlanDraft.title;
-            document.getElementById('edit-plan-search').value = '';
+            document.getElementById('edit-plan-prep').value = editingPlanDraft.prep || '';
+            if (substitutingItemIndex === null) {
+                document.getElementById('edit-plan-search').value = '';
+                document.getElementById('edit-plan-search-label').textContent = 'Añadir Ingrediente Compatible';
+            }
 
             renderEditPlanDraftItems();
             filterPlanFoods();
@@ -1796,21 +2323,29 @@
         }
 
         function closeEditPlanModal() {
+            substitutingItemIndex = null;
             document.getElementById('edit-plan-modal').classList.add('hidden');
         }
 
         function renderEditPlanDraftItems() {
             const container = document.getElementById('edit-plan-current-items');
+            let totKcal = 0, totProt = 0;
             if (!editingPlanDraft || editingPlanDraft.items.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Sin ingredientes. Añade alimentos desde abajo.</p>`;
+                document.getElementById('edit-plan-live-macros').textContent = '0 kcal';
                 return;
             }
             container.innerHTML = editingPlanDraft.items.map((it, idx) => {
                 const food = appState.foods.find(f => f.id === it.foodId);
                 const name = food ? food.name : 'Alimento';
+                if (food) {
+                    totKcal += (food.kcal * it.grams) / 100;
+                    totProt += (food.prot * it.grams) / 100;
+                }
+                const isTargetSub = substitutingItemIndex === idx;
                 return `
-                    <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 rounded-xl">
-                        <span class="text-xs font-semibold truncate flex-1">${name}</span>
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${isTargetSub ? 'bg-brand-50 dark:bg-brand-500/20 border border-brand-500' : 'bg-slate-50 dark:bg-slate-800/70'}">
+                        <span class="text-xs font-semibold truncate flex-1">${isTargetSub ? '🔄 ' : ''}${name}</span>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <input type="number" min="1" max="2000" value="${it.grams}" onchange="updateDraftItemGrams(${idx}, this.value)" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-center">
                             <span class="text-[11px] text-slate-400">g</span>
@@ -1821,91 +2356,136 @@
                     </div>
                 `;
             }).join('');
+            document.getElementById('edit-plan-live-macros').textContent = `${Math.round(totKcal)} kcal • ${Math.round(totProt)}g P`;
             lucide.createIcons();
         }
 
         function updateDraftItemGrams(idx, val) {
             editingPlanDraft.items[idx].grams = Math.max(1, parseInt(val) || 100);
+            renderEditPlanDraftItems();
         }
 
         function removeDraftItem(idx) {
             editingPlanDraft.items.splice(idx, 1);
+            if (substitutingItemIndex === idx) substitutingItemIndex = null;
             renderEditPlanDraftItems();
         }
 
         function filterPlanFoods() {
             const q = document.getElementById('edit-plan-search').value.toLowerCase();
-            const matches = appState.foods.filter(f => f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q)).slice(0, 20);
-            const resultsEl = document.getElementById('edit-plan-food-results');
+            // Filtrar respetando alergias/intolerancias
+            const matches = appState.foods.filter(f => {
+                const matchText = f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
+                const warn = checkFoodExclusionWarning(f);
+                return matchText && !warn;
+            }).slice(0, 20);
 
+            const resultsEl = document.getElementById('edit-plan-food-results');
             resultsEl.innerHTML = matches.map(f => `
                 <div onclick="addFoodToDraftPlan('${f.id}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-brand-50 dark:hover:bg-brand-500/10 cursor-pointer flex justify-between items-center">
-                    <span class="text-xs font-semibold truncate pr-2">${f.name}</span>
-                    <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400 shrink-0">+ Añadir</span>
+                    <div>
+                        <span class="text-xs font-semibold block">${f.name}</span>
+                        <span class="text-[10px] text-slate-400">${f.kcal} kcal • ${f.prot}g P (100g)</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400 shrink-0">${substitutingItemIndex !== null ? '🔄 Sustituir' : '+ Añadir'}</span>
                 </div>
             `).join('');
         }
 
         function addFoodToDraftPlan(foodId) {
-            const food = appState.foods.find(f => f.id === foodId);
-            const defaultG = food && food.unitGrams ? food.unitGrams : 100;
-            editingPlanDraft.items.push({ foodId, grams: defaultG });
+            const newFood = appState.foods.find(f => f.id === foodId);
+            if (!newFood) return;
+
+            if (substitutingItemIndex !== null && editingPlanDraft.items[substitutingItemIndex]) {
+                // Sustitución isocalórica aproximada para mantener coherencia energética
+                const oldItem = editingPlanDraft.items[substitutingItemIndex];
+                const oldFood = appState.foods.find(f => f.id === oldItem.foodId);
+                let newGrams = newFood.unitGrams || 100;
+                if (oldFood && oldFood.kcal > 0 && newFood.kcal > 0) {
+                    const targetKcal = (oldFood.kcal * oldItem.grams) / 100;
+                    newGrams = Math.max(10, Math.round(((targetKcal / newFood.kcal) * 100) / 5) * 5);
+                }
+                editingPlanDraft.items[substitutingItemIndex] = { foodId, grams: newGrams };
+                substitutingItemIndex = null;
+                document.getElementById('edit-plan-search-label').textContent = 'Añadir Ingrediente Compatible';
+                showToast(`Sustituido por ${newFood.name} (${newGrams}g)`);
+            } else {
+                const defaultG = newFood.unitGrams ? newFood.unitGrams : 100;
+                editingPlanDraft.items.push({ foodId, grams: defaultG });
+            }
             renderEditPlanDraftItems();
         }
 
         function saveEditedPlanMeal() {
             const newTitle = document.getElementById('edit-plan-title').value.trim();
+            const newPrep = document.getElementById('edit-plan-prep').value.trim();
             if (newTitle) editingPlanDraft.title = newTitle;
+            editingPlanDraft.prep = newPrep;
 
+            appState.activeWeeklyPlan[editingPlanDay][editingPlanMealIdx] = editingPlanDraft;
             appState.customWeeklyPlan[editingPlanDay][editingPlanMealIdx] = editingPlanDraft;
             saveState();
             closeEditPlanModal();
             renderPlan();
             lucide.createIcons();
-            showToast('Guardado en tu Dieta Personalizada');
+            showToast('Receta actualizada. Pulsa "Sincronizar Compras" si deseas actualizar tu lista.');
         }
 
         function logPlannedMealToDiary(mealIndex) {
-            const planSource = getActivePlanSource();
+            const planSource = appState.activeWeeklyPlan || WEEKLY_PLAN_TEMPLATE;
             const dayMeals = planSource[appState.selectedPlanDay] || [];
             const planned = dayMeals[mealIndex];
             if (!planned) return;
 
-            const currentType = appState.dietType || 'balanced';
-            const mult = getDietMultiplier();
+            // Mapear tomas de 5 comidas a las 4 secciones del Diario sin alterar el Diario
+            const diaryMealMap = {
+                'Desayuno': 'Desayuno',
+                'Media mañana': 'Snacks',
+                'Almuerzo': 'Almuerzo',
+                'Merienda': 'Snacks',
+                'Cena': 'Cena'
+            };
+            const targetDiaryMeal = diaryMealMap[planned.meal] || 'Snacks';
             const log = getDayLog(appState.currentDate);
 
             planned.items.forEach(it => {
                 const food = appState.foods.find(f => f.id === it.foodId);
                 if (!food) return;
-                let adjGrams = it.grams;
-                if (currentType !== 'custom') {
-                    if (['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.prot);
-                    if (['Cereales', 'Tubérculos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.carb);
-                }
-
-                const ratio = adjGrams / 100;
+                const ratio = it.grams / 100;
                 log.meals.push({
                     id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    meal: planned.meal,
+                    meal: targetDiaryMeal,
                     foodId: food.id,
                     name: food.name,
-                    grams: adjGrams,
-                    displayMeasure: `${adjGrams}g`,
+                    grams: it.grams,
+                    displayMeasure: `${it.grams}g`,
                     kcal: Math.round(food.kcal * ratio),
                     prot: +(food.prot * ratio).toFixed(1),
                     carb: +(food.carb * ratio).toFixed(1),
                     fat: +(food.fat * ratio).toFixed(1),
-                    fiber: +(food.fiber * ratio).toFixed(1)
+                    fiber: +((food.fiber || 0) * ratio).toFixed(1)
                 });
             });
 
             saveState();
             renderAll();
-            showToast(`"${planned.title}" añadido a tu Diario de hoy`);
+            showToast(`"${planned.title}" confirmado en tu Diario (${targetDiaryMeal})`);
         }
 
-        // ================= LÓGICA DE LISTA DE COMPRAS EDITABLE (PERIODOS, TIENDA Y PRECIO REAL) =================
+        // PRUEBAS AUTOMATIZADAS DE VERIFICACIÓN DEL MÓDULO PLAN v1.1
+        function runPlanSelfTests() {
+            const objectives = ['lose', 'gain_muscle', 'gain_weight', 'maintain'];
+            const approaches = ['balanced', 'mediterranean', 'high_protein', 'low_carb', 'custom'];
+            objectives.forEach(o => {
+                approaches.forEach(a => {
+                    if (!COMPATIBILITY_MATRIX[o] || !COMPATIBILITY_MATRIX[o][a]) {
+                        console.error(`Fallo matriz compatibilidad: ${o} x ${a}`);
+                    }
+                });
+            });
+        }
+
+        // ================= LÓGICA DE LISTA DE COMPRAS (INTACTA) =================
         function changeShoppingPeriod() {
             appState.shoppingPeriod = parseInt(document.getElementById('shop-period-select').value) || 1;
             saveState();
@@ -1915,25 +2495,17 @@
 
         function generateShoppingListFromPlan() {
             const totalsMap = {};
-            const currentType = appState.dietType || 'balanced';
-            const mult = getDietMultiplier();
-            const planSource = getActivePlanSource();
+            const planSource = appState.activeWeeklyPlan || WEEKLY_PLAN_TEMPLATE;
 
             Object.values(planSource).forEach(dayMeals => {
                 dayMeals.forEach(m => {
                     m.items.forEach(it => {
                         const food = appState.foods.find(f => f.id === it.foodId);
                         if (!food) return;
-                        let adjGrams = it.grams;
-                        if (currentType !== 'custom') {
-                            if (['Carnes', 'Pescados', 'Huevos', 'Suplementos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.prot);
-                            if (['Cereales', 'Tubérculos'].includes(food.cat)) adjGrams = Math.round(it.grams * mult.carb);
-                        }
-
                         if (!totalsMap[food.id]) {
                             totalsMap[food.id] = { food, totalGrams: 0 };
                         }
-                        totalsMap[food.id].totalGrams += adjGrams;
+                        totalsMap[food.id].totalGrams += it.grams;
                     });
                 });
             });
@@ -1956,7 +2528,7 @@
 
             saveState();
             switchTab('shopping');
-            showToast('Lista generada desde tu menú semanal');
+            showToast('Lista de compras actualizada desde tu Plan Semanal');
         }
 
         function loadDefaultHabitualShopping() {
@@ -2030,7 +2602,6 @@
                 return it;
             });
 
-            // Solo sumamos al total los productos marcados para comprar (toBuy === true)
             const activeItems = allItems.filter(i => i.toBuy);
             const baseTotal = activeItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
             const totalCost = baseTotal * period;
@@ -2047,7 +2618,6 @@
             bar.style.width = `${pct}%`;
             bar.className = totalCost > budget ? "h-full bg-rose-500 rounded-full transition-all duration-300" : "h-full bg-brand-500 rounded-full transition-all duration-300";
 
-            // Filtrar si el usuario activó "Solo seleccionados"
             const visibleList = onlyToBuy ? activeItems : allItems;
 
             if (visibleList.length === 0) {
@@ -2060,7 +2630,6 @@
                 return;
             }
 
-            // Agrupar por categoría
             const grouped = visibleList.reduce((acc, item) => {
                 if (!acc[item.cat]) acc[item.cat] = [];
                 acc[item.cat].push(item);
@@ -2081,26 +2650,16 @@
                             const rowOpacity = item.toBuy ? '' : 'opacity-45';
                             return `
                             <div class="py-2.5 first:pt-1 last:pb-0 space-y-1.5 transition-opacity ${rowOpacity}">
-                                <!-- Fila 1: Incluir en compra + Producto + Cantidad separada + Carrito -->
                                 <div class="flex items-center justify-between gap-1.5">
-                                    <!-- Botón para marcar/desmarcar si entra en esta compra -->
                                     <button onclick="toggleItemToBuy('${item.id}')" title="${item.toBuy ? 'Incluido en esta compra (toca para quitar)' : 'No incluido (toca para elegir)'}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition-colors flex items-center gap-1 ${item.toBuy ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
                                         ${item.toBuy ? '✓ Comprar' : '+ Elegir'}
                                     </button>
-
-                                    <!-- Campo Producto -->
                                     <input type="text" value="${item.name}" onchange="updateShoppingField('${item.id}', 'name', this.value)" class="flex-1 min-w-0 bg-transparent text-xs font-bold outline-none focus:bg-slate-100 dark:focus:bg-slate-800 rounded px-1 ${item.checked ? 'line-through text-slate-400' : ''}">
-
-                                    <!-- Campo Cantidad Separado -->
                                     <input type="text" value="${item.qty}" placeholder="Cant." onchange="updateShoppingField('${item.id}', 'qty', this.value)" class="w-20 bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-center text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-brand-500 shrink-0">
-
-                                    <!-- Checkbox En Carrito -->
                                     <button onclick="toggleShoppingItem('${item.id}')" title="Marcar como ya echado al carrito" class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${item.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
                                         ${item.checked ? '<i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>' : ''}
                                     </button>
                                 </div>
-
-                                <!-- Fila 2: Supermercado + Precio real + Eliminar -->
                                 <div class="flex items-center justify-between gap-2 pl-12">
                                     <div class="flex items-center gap-1 flex-1 min-w-0">
                                         <i data-lucide="store" class="w-3 h-3 text-slate-400 shrink-0"></i>
@@ -2131,7 +2690,6 @@
                 lucide.createIcons();
             }
         }
-
         function updateShoppingField(id, field, val) {
             const item = appState.shoppingList.find(i => i.id === id);
             if (item) {
@@ -2139,27 +2697,23 @@
                 saveState();
             }
         }
-
         function updateShoppingPrice(id, val) {
             const item = appState.shoppingList.find(i => i.id === id);
             const period = appState.shoppingPeriod || 1;
             if (item) {
                 const entered = Math.max(0, parseFloat(val) || 0);
-                // Guardamos siempre el precio unitario semanal para mantener la proporción al cambiar de periodo
                 item.price = +(entered / period).toFixed(4);
                 saveState();
                 renderShopping();
                 lucide.createIcons();
             }
         }
-
         function deleteShoppingItem(id) {
             appState.shoppingList = appState.shoppingList.filter(i => i.id !== id);
             saveState();
             renderShopping();
             lucide.createIcons();
         }
-
         function addShoppingItemManual(e) {
             e.preventDefault();
             const name = document.getElementById('shop-new-name').value.trim();
@@ -2185,7 +2739,6 @@
             lucide.createIcons();
             showToast('Producto añadido a la lista');
         }
-
         function editWeeklyBudget() {
             const current = appState.weeklyBudget || 110;
             const next = current === 110 ? 125 : current === 125 ? 150 : current === 150 ? 90 : 110;
@@ -2196,6 +2749,29 @@
             showToast(`Presupuesto semanal base ajustado a ${next},00 €`);
         }
 
+        // MODALES DE ALIMENTOS Y RECETAS
+        function openFoodModal(meal) {
+            setModalMeal(meal);
+            selectedFoodItem = null;
+            document.getElementById('food-quantity-panel').classList.add('hidden');
+            document.getElementById('food-search-input').value = '';
+            filterFoods();
+            document.getElementById('food-modal').classList.remove('hidden');
+        }
+        function closeFoodModal() {
+            document.getElementById('food-modal').classList.add('hidden');
+        }
+        function setModalMeal(meal) {
+            selectedModalMeal = meal;
+            document.getElementById('modal-meal-label').textContent = meal;
+            document.querySelectorAll('.meal-pill').forEach(btn => {
+                if (btn.textContent === meal) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-brand-600', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-brand-600', 'shadow-sm');
+                }
+            });
+        }
         function filterFoods() {
             const query = document.getElementById('food-search-input').value.toLowerCase();
             const filtered = appState.foods.filter(f => f.name.toLowerCase().includes(query) || f.cat.toLowerCase().includes(query));
@@ -2216,7 +2792,6 @@
                 </div>
             `}).join('');
         }
-
         function checkFoodExclusionWarning(food) {
             const excl = appState.exclusions || {};
             const nameL = food.name.toLowerCase();
@@ -2226,29 +2801,17 @@
             if (excl.fish && food.cat === 'Pescados') return 'Pescado';
             return null;
         }
-
         function selectFoodForEntry(foodId) {
             selectedFoodItem = appState.foods.find(f => f.id === foodId);
             if (!selectedFoodItem) return;
-            
             document.getElementById('food-quantity-panel').classList.remove('hidden');
             document.getElementById('selected-food-name').textContent = selectedFoodItem.name;
-            
-            // Actualizar etiqueta de unidad específica del alimento
             const unitSelect = document.getElementById('food-unit-select');
             const unitOption = unitSelect.querySelector('option[value="unit"]');
-            if (selectedFoodItem.unitName) {
-                unitOption.textContent = `${selectedFoodItem.unitName} (${selectedFoodItem.unitGrams}g)`;
-            } else {
-                unitOption.textContent = `Unidad (100g)`;
-            }
-
-            // Seleccionar automáticamente la unidad más natural para ese alimento
-            const prefUnit = selectedFoodItem.defaultUnit || 'g';
-            unitSelect.value = prefUnit;
+            unitOption.textContent = selectedFoodItem.unitName ? `${selectedFoodItem.unitName} (${selectedFoodItem.unitGrams}g)` : `Unidad (100g)`;
+            unitSelect.value = selectedFoodItem.defaultUnit || 'g';
             onUnitChange();
         }
-
         function onUnitChange() {
             const unit = document.getElementById('food-unit-select').value;
             const qtyInput = document.getElementById('food-qty-input');
@@ -2269,17 +2832,14 @@
             }
             updateFoodPreview();
         }
-
         function setQuickQty(val) {
             document.getElementById('food-qty-input').value = val;
             updateFoodPreview();
         }
-
         function getCalculatedGrams() {
             if (!selectedFoodItem) return 0;
             const qty = parseFloat(document.getElementById('food-qty-input').value) || 0;
             const unit = document.getElementById('food-unit-select').value;
-
             if (unit === 'g') return Math.round(qty);
             if (unit === 'unit') return Math.round(qty * (selectedFoodItem.unitGrams || 100));
             if (unit === 'tbsp') return Math.round(qty * 10);
@@ -2287,7 +2847,6 @@
             if (unit === 'portion') return Math.round(qty * 150);
             return Math.round(qty);
         }
-
         function updateFoodPreview() {
             if (!selectedFoodItem) return;
             const grams = getCalculatedGrams();
@@ -2295,14 +2854,12 @@
             document.getElementById('selected-food-preview').textContent = `${kcal} kcal`;
             document.getElementById('selected-food-grams-equiv').textContent = `Equivale a ${grams} g/ml`;
         }
-
         function openCustomFoodModal() {
             document.getElementById('custom-food-modal').classList.remove('hidden');
         }
         function closeCustomFoodModal() {
             document.getElementById('custom-food-modal').classList.add('hidden');
         }
-
         function saveCustomFood(e) {
             e.preventDefault();
             const newFood = {
@@ -2322,7 +2879,6 @@
             showToast(`"${newFood.name}" guardado en tu catálogo`);
         }
 
-        // ================= LÓGICA DE RECETAS PROPIAS (FASE 4) =================
         function openRecipeModal() {
             recipeDraftItems = [];
             document.getElementById('recipe-name-input').value = '';
@@ -2332,16 +2888,13 @@
             document.getElementById('recipe-modal').classList.remove('hidden');
             lucide.createIcons();
         }
-
         function closeRecipeModal() {
             document.getElementById('recipe-modal').classList.add('hidden');
         }
-
         function filterRecipeFoods() {
             const q = document.getElementById('recipe-food-search').value.toLowerCase();
             const matches = appState.foods.filter(f => !f.id.startsWith('recipe_') && (f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q))).slice(0, 20);
             const resultsEl = document.getElementById('recipe-food-results');
-
             resultsEl.innerHTML = matches.map(f => `
                 <div onclick="addIngredientToRecipe('${f.id}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-purple-50 dark:hover:bg-purple-500/10 cursor-pointer flex justify-between items-center">
                     <span class="text-xs font-semibold truncate pr-2">${f.name}</span>
@@ -2349,28 +2902,23 @@
                 </div>
             `).join('');
         }
-
         function addIngredientToRecipe(foodId) {
             const food = appState.foods.find(f => f.id === foodId);
             if (!food) return;
             recipeDraftItems.push({ foodId, grams: food.unitGrams || 100 });
             renderRecipeDraft();
         }
-
         function updateRecipeIngredientGrams(idx, val) {
             recipeDraftItems[idx].grams = Math.max(1, parseInt(val) || 100);
             renderRecipeDraft();
         }
-
         function removeRecipeIngredient(idx) {
             recipeDraftItems.splice(idx, 1);
             renderRecipeDraft();
         }
-
         function renderRecipeDraft() {
             const container = document.getElementById('recipe-draft-items');
             let totKcal = 0, totProt = 0, totCarb = 0, totFat = 0;
-
             if (recipeDraftItems.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 italic py-1">Añade ingredientes desde el buscador de abajo.</p>`;
             } else {
@@ -2396,18 +2944,15 @@
                     `;
                 }).join('');
             }
-
             document.getElementById('recipe-macro-summary').textContent = `${Math.round(totKcal)} kcal • ${Math.round(totProt)}g P • ${Math.round(totCarb)}g C • ${Math.round(totFat)}g G`;
             lucide.createIcons();
         }
-
         function saveCustomRecipe() {
             const name = document.getElementById('recipe-name-input').value.trim();
             if (!name || recipeDraftItems.length === 0) {
                 showToast('Escribe un nombre y añade al menos 1 ingrediente');
                 return;
             }
-
             let totGrams = 0, totKcal = 0, totProt = 0, totCarb = 0, totFat = 0, totFiber = 0;
             recipeDraftItems.forEach(it => {
                 const f = appState.foods.find(x => x.id === it.foodId);
@@ -2420,8 +2965,6 @@
                 totFat += f.fat * r;
                 totFiber += (f.fiber || 0) * r;
             });
-
-            // Normalizamos a valores por 100g pero con unitName = 'receta completa' de totGrams
             const factor100 = 100 / (totGrams || 100);
             const newRecipeFood = {
                 id: 'recipe_' + Date.now(),
@@ -2436,14 +2979,13 @@
                 unitGrams: totGrams,
                 defaultUnit: 'unit'
             };
-
             appState.foods.unshift(newRecipeFood);
             saveState();
             closeRecipeModal();
             showToast(`Receta "${name}" guardada en tu catálogo`);
         }
 
-        // 10. PERFIL Y NAVEGACIÓN
+        // PERFIL Y NAVEGACIÓN
         function populateProfileForm() {
             const p = appState.profile;
             document.getElementById('prof-name').value = p.name;
@@ -2453,7 +2995,8 @@
             document.getElementById('prof-weight').value = p.weight;
             document.getElementById('prof-target-weight').value = p.targetWeight;
             document.getElementById('prof-activity').value = p.activity;
-            document.getElementById('prof-goal').value = p.goal;
+            const goalVal = p.goal === 'gain' ? 'gain_muscle' : p.goal;
+            document.getElementById('prof-goal').value = goalVal;
 
             const excl = appState.exclusions || {};
             document.getElementById('excl-lactose').checked = !!excl.lactose;
@@ -2464,6 +3007,7 @@
 
         function saveProfile(e) {
             e.preventDefault();
+            const newGoal = document.getElementById('prof-goal').value;
             appState.profile = {
                 name: document.getElementById('prof-name').value,
                 sex: document.getElementById('prof-sex').value,
@@ -2472,8 +3016,9 @@
                 weight: parseFloat(document.getElementById('prof-weight').value),
                 targetWeight: parseFloat(document.getElementById('prof-target-weight').value),
                 activity: parseFloat(document.getElementById('prof-activity').value),
-                goal: document.getElementById('prof-goal').value
+                goal: newGoal
             };
+            appState.planConfig.objective = newGoal;
             appState.exclusions = {
                 lactose: document.getElementById('excl-lactose').checked,
                 gluten: document.getElementById('excl-gluten').checked,
@@ -2483,25 +3028,7 @@
             calculateNutritionalTargets();
             saveState();
             renderAll();
-            showToast('Perfil y exclusiones guardados');
-        }
-
-        function saveProfile(e) {
-            e.preventDefault();
-            appState.profile = {
-                name: document.getElementById('prof-name').value,
-                sex: document.getElementById('prof-sex').value,
-                age: parseInt(document.getElementById('prof-age').value),
-                height: parseInt(document.getElementById('prof-height').value),
-                weight: parseFloat(document.getElementById('prof-weight').value),
-                targetWeight: parseFloat(document.getElementById('prof-target-weight').value),
-                activity: parseFloat(document.getElementById('prof-activity').value),
-                goal: document.getElementById('prof-goal').value
-            };
-            calculateNutritionalTargets();
-            saveState();
-            renderAll();
-            showToast('Objetivos nutricionales recalculados');
+            showToast('Perfil y objetivos guardados');
         }
 
         function switchTab(tabName) {
@@ -2521,11 +3048,10 @@
                 activeBtn.classList.remove('text-slate-400');
                 activeBtn.classList.add('text-brand-600', 'dark:text-brand-400');
             }
-            
             renderAll();
         }
 
-        // 11. UTILIDADES, TEMA, FECHA, EXPORTACIÓN Y PWA
+        // UTILIDADES
         function setupDatePicker() {
             const picker = document.getElementById('date-picker');
             if (!picker) return;
@@ -2605,7 +3131,6 @@
         }
 
         function registerPWA() {
-            // Generación dinámica del Manifest PWA en un único archivo
             const manifest = {
                 name: "NutriTrack AI",
                 short_name: "NutriTrack",
